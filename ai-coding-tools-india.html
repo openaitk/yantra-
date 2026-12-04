@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Claude Code, Cursor, Cline &amp; Codex in India with UPI | apikeys.in</title>
+<meta name="description" content="Setup guides for AI coding tools with one Yantra API key: Claude Code, Cline, Roo Code, Continue, Codex CLI, Cursor and Open WebUI. Pay with UPI from ₹10.">
+<link rel="canonical" href="https://apikeys.in/ai-coding-tools-india.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use Claude Code, Cursor, Cline &amp; Codex in India with UPI | apikeys.in">
+<meta property="og:description" content="Setup guides for AI coding tools with one Yantra API key: Claude Code, Cline, Roo Code, Continue, Codex CLI, Cursor and Open WebUI. Pay with UPI from ₹10.">
+<meta property="og:url" content="https://apikeys.in/ai-coding-tools-india.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an international credit card?", "acceptedAnswer": {"@type": "Answer", "text": "No. Yantra is paid with UPI from ₹10. Your API key works in every tool on this page."}}, {"@type": "Question", "name": "Which tool should I start with?", "acceptedAnswer": {"@type": "Answer", "text": "If you use VS Code, start with Cline or Roo Code: they're free and every request uses your key. If you prefer the terminal, try Claude Code or Codex CLI."}}, {"@type": "Question", "name": "Can one key work in several tools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but it's better to create one key per tool. Then you can see each tool's usage separately and set a credit limit on each."}}]}</script>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#5b6476;--line:#e3e7ef;--brand:#4f46e5;--brand-ink:#fff;--soft:#eef0ff;--code:#0f172a;--code-ink:#e2e8f0;--warn:#fff7e6;--warn-line:#f5c66b;--ok:#e9f9ef;--ok-line:#7fd3a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--brand)}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:920px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:18px;margin-right:auto}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--ink)}
+.nav a.cta{background:var(--brand);color:var(--brand-ink);padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:10px}.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:720px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--soft);color:var(--brand);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+h2{font-size:24px;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.vals{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;align-items:center}
+.vals .k{color:var(--muted);font-size:14px}
+.vals code{font-size:14px;word-break:break-all}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 48px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps>li p{margin:4px 0 8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef1f6;padding:1px 6px;border-radius:5px;font-size:.92em}
+.pre{position:relative;margin:10px 0}
+.pre pre{background:var(--code);color:var(--code-ink);padding:16px;border-radius:10px;overflow-x:auto;margin:0;font-size:14px;line-height:1.55}
+.pre pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.pre .lbl{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.copy{position:absolute;right:8px;bottom:8px;background:#334155;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer}
+.copy:hover{background:#475569}
+.note{border-radius:10px;padding:14px 16px;margin:14px 0;border:1px solid}
+.note.warn{background:var(--warn);border-color:var(--warn-line)}
+.note.ok{background:var(--ok);border-color:var(--ok-line)}
+.note p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tool{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--brand);transform:translateY(-2px)}
+.tool .t{font-weight:700;font-size:18px}.tool .d{color:var(--muted);font-size:15px;margin-top:4px}
+.tool .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);padding:2px 8px;border-radius:6px}
+.bigcta{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:26px;margin:40px 0 10px}
+.bigcta h2{margin:0 0 6px;color:#fff}.bigcta p{margin:0 0 16px;opacity:.92}
+.bigcta a{display:inline-block;background:#fff;color:#4f46e5;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+.related{display:flex;gap:10px;flex-wrap:wrap}.related a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
+@media(max-width:560px){.vals{grid-template-columns:1fr}.vals .k{margin-top:6px}.nav a.l{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav">
+<a class="logo" href="index.html">apikeys.in</a>
+<a class="l" href="models.html">Models</a>
+<a class="l" href="docs.html">Docs</a>
+<a class="l" href="ai-coding-tools-india.html">Coding tools</a>
+<a class="cta" href="index.html#signup">Get API key</a>
+</nav></header>
+<main>
+<div class="crumb"><a href="index.html">Home</a> › <a href="ai-coding-tools-india.html">AI coding tools</a></div>
+<h1>AI coding tools with UPI payment</h1>
+<p class="lede">Use Claude Code, Cline, Cursor, Codex and more with one API key — and pay in rupees with UPI. No international card, no dollar subscription.</p>
+<div class="pills"><span class="pill">7 tools</span><span class="pill">One API key</span><span class="pill">UPI from ₹10</span></div>
+<h2>Pick your tool</h2><div class="grid"><a class="tool" href="claude-code-india.html"><div class="t">Claude Code</div><div class="d">Anthropic&#x27;s terminal coding agent, using Yantra&#x27;s Anthropic-format API.</div><span class="tag">Terminal</span></a><a class="tool" href="cline-india.html"><div class="t">Cline</div><div class="d">Free coding agent for VS Code. Reads your project, edits files, runs commands.</div><span class="tag">VS Code</span></a><a class="tool" href="roo-code-india.html"><div class="t">Roo Code</div><div class="d">VS Code agent with Code, Architect and Debug modes.</div><span class="tag">VS Code</span></a><a class="tool" href="continue-india.html"><div class="t">Continue</div><div class="d">Chat and inline edits in VS Code and JetBrains.</div><span class="tag">VS Code · JetBrains</span></a><a class="tool" href="codex-cli-india.html"><div class="t">Codex CLI</div><div class="d">OpenAI&#x27;s terminal coding agent. No ChatGPT plan needed.</div><span class="tag">Terminal</span></a><a class="tool" href="cursor-india.html"><div class="t">Cursor</div><div class="d">Use your own key in Cursor&#x27;s Chat and Agent.</div><span class="tag">Editor</span></a><a class="tool" href="open-webui-india.html"><div class="t">Open WebUI</div><div class="d">Self-hosted ChatGPT-style app for you or your team.</div><span class="tag">Self-hosted</span></a></div><h2>The same three values work everywhere</h2><p>Every tool on this page connects with the same details. Only Claude Code is different: it uses Yantra's Anthropic-format endpoint, explained in its own guide.</p><div class="card"><div class="vals"><div class="k">Base URL</div><div><code>https://api.aitklabs.in/v1</code></div><div class="k">API key</div><div><code>yk_live_... (from your dashboard)</code></div><div class="k">Example model</div><div><code>anthropic/claude-sonnet-5-5</code></div></div></div><h2>Why use Yantra for this</h2>
+<div class="tbl"><table>
+<tr><th>What you get</th><th>Why it matters</th></tr>
+<tr><td>Pay with UPI, from ₹10</td><td>No international card needed. Indian debit cards and UPI work.</td></tr>
+<tr><td>Prices in rupees</td><td>You see the rupee cost per request in your dashboard. No surprise forex charges.</td></tr>
+<tr><td>One key, many models</td><td>Claude, GPT, Gemini, DeepSeek, Qwen, GLM and more. Switch by changing the model id.</td></tr>
+<tr><td>Spending limits per key</td><td>Give a key a credit limit or expiry so an agent can't run up a big bill.</td></tr>
+</table></div>
+<h2>Frequently asked questions</h2>
+<details><summary>Do I need an international credit card?</summary><p>No. Yantra is paid with UPI from ₹10. Your API key works in every tool on this page.</p></details><details><summary>Which tool should I start with?</summary><p>If you use VS Code, start with Cline or Roo Code: they're free and every request uses your key. If you prefer the terminal, try Claude Code or Codex CLI.</p></details><details><summary>Can one key work in several tools?</summary><p>Yes, but it's better to create one key per tool. Then you can see each tool's usage separately and set a credit limit on each.</p></details>
+
+<div class="bigcta">
+<h2>Get your API key in two minutes</h2>
+<p>Sign up, top up from ₹10 with UPI, and paste one key into any tool on this page.</p>
+<a href="index.html#signup">Create free account →</a>
+</div>
+</main>
+<footer>© apikeys.in · Prices shown in rupees · <a href="docs.html">API docs</a> · <a href="models.html">All models</a></footer>
+<script>
+document.querySelectorAll('.pre').forEach(function(box){
+  var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
+  b.addEventListener('click',function(){
+    var t=box.querySelector('code').innerText;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+  });
+  box.appendChild(b);
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+</script>
+</body>
+</html>

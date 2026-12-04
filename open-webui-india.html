@@ -1,94 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Open WebUI with an OpenAI-Compatible API in India — UPI | Yantra AI</title>
-<meta name="description" content="Connect Open WebUI to Yantra and get a private ChatGPT-style app with Claude, GPT, Gemini and DeepSeek. Pay per use in rupees with UPI.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Open WebUI with Claude, GPT &amp; Gemini — pay with UPI | apikeys.in</title>
+<meta name="description" content="Connect Open WebUI to Yantra AI for a self-hosted ChatGPT-style app with Claude, GPT, Gemini and more. Pay in rupees with UPI from ₹10.">
 <link rel="canonical" href="https://apikeys.in/open-webui-india.html">
-<link rel="alternate" hreflang="en-IN" href="https://apikeys.in/open-webui-india.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Run Open WebUI with Claude, GPT and Gemini from India">
-<meta property="og:description" content="Connect Open WebUI to Yantra and get a private ChatGPT-style app with Claude, GPT, Gemini and DeepSeek. Pay per use in rupees with UPI.">
+<meta property="og:title" content="Use Open WebUI with Claude, GPT &amp; Gemini — pay with UPI | apikeys.in">
+<meta property="og:description" content="Connect Open WebUI to Yantra AI for a self-hosted ChatGPT-style app with Claude, GPT, Gemini and more. Pay in rupees with UPI from ₹10.">
 <meta property="og:url" content="https://apikeys.in/open-webui-india.html">
-<meta property="og:image" content="https://apikeys.in/assets/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an international credit card?","acceptedAnswer":{"@type":"Answer","text":"No. You pay with UPI in Indian rupees. The minimum top-up is ₹10."}},{"@type":"Question","name":"Is this the official provider API?","acceptedAnswer":{"@type":"Answer","text":"No. Yantra AI is an independent gateway. It routes your request to the model provider and bills you in rupees."}},{"@type":"Question","name":"Which models work for agent and tool-calling features?","acceptedAnswer":{"@type":"Answer","text":"Use a model tagged for tools, such as anthropic/claude-sonnet-5-5 or deepseek/deepseek-v4-flash. The models page shows which models support tools."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apikeys.in/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://apikeys.in/guides.html"},{"@type":"ListItem","position":3,"name":"Run Open WebUI with Claude, GPT and Gemini from India","item":"https://apikeys.in/open-webui-india.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Run Open WebUI with Claude, GPT and Gemini from India","description":"Connect Open WebUI to Yantra and get a private ChatGPT-style app with Claude, GPT, Gemini and DeepSeek. Pay per use in rupees with UPI.","dateModified":"2026-11-28","inLanguage":"en-IN","author":{"@type":"Person","name":"Aditya Sunil Borgaonkar"},"publisher":{"@type":"Organization","name":"Yantra AI","url":"https://apikeys.in/"},"mainEntityOfPage":"https://apikeys.in/open-webui-india.html"}</script>
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can my team share one Open WebUI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open WebUI has user accounts. All chats use the admin's connection, so give it a dedicated Yantra key with a credit limit."}}, {"@type": "Question", "name": "Is it like ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Open WebUI is a self-hosted chat interface similar to ChatGPT. With Yantra, you can switch between Claude, GPT, Gemini and others in the same chat app."}}, {"@type": "Question", "name": "Can I run it on a small server?", "acceptedAnswer": {"@type": "Answer", "text": "Open WebUI itself is light because the models run on Yantra, not your machine. A small VPS or a home server is enough."}}]}, {"@context": "https://schema.org", "@type": "HowTo", "name": "Use Open WebUI with UPI payment", "step": [{"@type": "HowToStep", "position": 1, "name": "Get your Yantra API key"}, {"@type": "HowToStep", "position": 2, "name": "Open the admin connections page"}, {"@type": "HowToStep", "position": 3, "name": "Add an OpenAI connection"}, {"@type": "HowToStep", "position": 4, "name": "Choose which models to show"}, {"@type": "HowToStep", "position": 5, "name": "Verify and save"}]}]</script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
- --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
-.wrap{max-width:780px;margin:0 auto;padding:0 22px}
-.top{background:var(--card);border-bottom:1px solid var(--border);padding:14px 0}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#00d4ff,#9d4edd);
- display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--fd)}
-.bn{font-family:var(--fd);font-weight:800;font-size:17px;color:var(--text)}
-.bn span{color:var(--cyan)}
-main{padding:30px 0 60px}
-.crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
-h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
-.by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
-.mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
-.lead{font-size:16px;color:var(--text2);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px 16px}
-.kpi .l{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-bottom:5px}
-.kpi .v{font-family:var(--fd);font-weight:800;font-size:20px;letter-spacing:-.5px}
-h2{font-family:var(--fd);font-weight:700;font-size:19px;margin:28px 0 10px}
-p{color:var(--text2);margin-bottom:13px}
-pre{background:#0d1528;color:#e2eaff;border-radius:12px;padding:16px;overflow-x:auto;
- font-family:var(--fm);font-size:12.5px;line-height:1.6;margin-bottom:14px}
-.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin:14px 0 6px}
-.alt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;
- text-decoration:none;display:block;transition:all .2s}
-.alt:hover{border-color:var(--cyan);transform:translateY(-2px)}
-.alt-k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-bottom:4px}
-.alt-n{display:block;font-family:var(--fd);font-weight:700;font-size:15px;color:var(--text);margin-bottom:3px}
-.alt-p{display:block;font-family:var(--fm);font-size:11.5px;color:var(--text2)}
-.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--cyan),#005599);
- color:#fff;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:15px;
- padding:13px 24px;border-radius:12px;margin:8px 0 4px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.tag{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
- padding:4px 9px;border-radius:6px;background:rgba(0,105,184,.09);color:var(--cyan)}
-footer{border-top:1px solid var(--border);padding:24px 0 50px;text-align:center;font-size:13px;color:var(--text3)}
-footer a{color:var(--text2);text-decoration:none;margin:0 7px}
-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:13.5px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}td.n{font-family:var(--fm);white-space:nowrap}tr:last-child td{border-bottom:none}.scroll{overflow-x:auto}ul.l{margin:0 0 14px 20px;color:var(--text2)}ul.l li{margin-bottom:6px}h3.q{font-family:var(--fd);font-size:16px;margin:14px 0 4px}</style>
-<script src="/assets/yk.js" defer></script>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#5b6476;--line:#e3e7ef;--brand:#4f46e5;--brand-ink:#fff;--soft:#eef0ff;--code:#0f172a;--code-ink:#e2e8f0;--warn:#fff7e6;--warn-line:#f5c66b;--ok:#e9f9ef;--ok-line:#7fd3a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--brand)}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:920px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:18px;margin-right:auto}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--ink)}
+.nav a.cta{background:var(--brand);color:var(--brand-ink);padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:10px}.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:720px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--soft);color:var(--brand);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+h2{font-size:24px;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.vals{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;align-items:center}
+.vals .k{color:var(--muted);font-size:14px}
+.vals code{font-size:14px;word-break:break-all}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 48px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps>li p{margin:4px 0 8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef1f6;padding:1px 6px;border-radius:5px;font-size:.92em}
+.pre{position:relative;margin:10px 0}
+.pre pre{background:var(--code);color:var(--code-ink);padding:16px;border-radius:10px;overflow-x:auto;margin:0;font-size:14px;line-height:1.55}
+.pre pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.pre .lbl{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.copy{position:absolute;right:8px;bottom:8px;background:#334155;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer}
+.copy:hover{background:#475569}
+.note{border-radius:10px;padding:14px 16px;margin:14px 0;border:1px solid}
+.note.warn{background:var(--warn);border-color:var(--warn-line)}
+.note.ok{background:var(--ok);border-color:var(--ok-line)}
+.note p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tool{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--brand);transform:translateY(-2px)}
+.tool .t{font-weight:700;font-size:18px}.tool .d{color:var(--muted);font-size:15px;margin-top:4px}
+.tool .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);padding:2px 8px;border-radius:6px}
+.bigcta{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:26px;margin:40px 0 10px}
+.bigcta h2{margin:0 0 6px;color:#fff}.bigcta p{margin:0 0 16px;opacity:.92}
+.bigcta a{display:inline-block;background:#fff;color:#4f46e5;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+.related{display:flex;gap:10px;flex-wrap:wrap}.related a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
+@media(max-width:560px){.vals{grid-template-columns:1fr}.vals .k{margin-top:6px}.nav a.l{display:none}}
+</style>
 </head>
 <body>
-<div class="top"><div class="wrap"><a class="brand" href="index.html"><span class="mark">य</span><span class="bn">Yantra <span>AI</span></span></a></div></div>
-<main><div class="wrap">
-  <div class="crumb"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Run Open WebUI with Claude, GPT and Gemini from India</div>
-  <h1>Run Open WebUI with Claude, GPT and Gemini from India</h1>
-  <p class="lead">Open WebUI is a self-hosted chat app. Connect it to Yantra and you get your own ChatGPT-style interface where every model is pay-per-use in rupees, with no monthly subscription.</p>
-  <a class="cta" href="dashboard.html">Get your API key →</a>
-<h2>Connect it</h2>
-<p>If you already run Open WebUI, open <b>Admin Panel → Settings → Connections</b>, add an OpenAI API connection with the URL <span style="font-family:var(--fm)">https://api.aitklabs.in/v1</span> and your Yantra key, and save. Models appear in the model picker.</p>
-<p>Starting fresh with Docker? This runs it with Yantra already connected:</p>
-<pre>docker run -d -p 3000:8080 \
+<header class="top"><nav class="nav">
+<a class="logo" href="index.html">apikeys.in</a>
+<a class="l" href="models.html">Models</a>
+<a class="l" href="docs.html">Docs</a>
+<a class="l" href="ai-coding-tools-india.html">Coding tools</a>
+<a class="cta" href="index.html#signup">Get API key</a>
+</nav></header>
+<main>
+<div class="crumb"><a href="index.html">Home</a> › <a href="ai-coding-tools-india.html">AI coding tools</a> › Open WebUI</div>
+<h1>Use Open WebUI with UPI payment</h1>
+<p class="lede">Run your own ChatGPT-style chat app with Open WebUI, connected to Claude, GPT, Gemini and more through Yantra — paid in rupees with UPI.</p>
+<div class="pills"><span class="pill">Self-hosted chat</span><span class="pill">Setup: 5 minutes</span><span class="pill">OpenAI API connection</span></div>
+<h2>Why use Yantra for this</h2>
+<div class="tbl"><table>
+<tr><th>What you get</th><th>Why it matters</th></tr>
+<tr><td>Pay with UPI, from ₹10</td><td>No international card needed. Indian debit cards and UPI work.</td></tr>
+<tr><td>Prices in rupees</td><td>You see the rupee cost per request in your dashboard. No surprise forex charges.</td></tr>
+<tr><td>One key, many models</td><td>Claude, GPT, Gemini, DeepSeek, Qwen, GLM and more. Switch by changing the model id.</td></tr>
+<tr><td>Spending limits per key</td><td>Give a key a credit limit or expiry so an agent can't run up a big bill.</td></tr>
+</table></div><h2>Setup</h2><ol class="steps"><li><h3>Get your Yantra API key</h3><p>Sign up at <a href="index.html">apikeys.in</a>, add balance with UPI (from ₹10), then open the dashboard and create a key. It starts with <code>yk_live_</code>. Treat it like a password.</p></li><li><h3>Open the admin connections page</h3><p>Sign in to Open WebUI as an admin and go to <b>Admin Panel → Settings → Connections</b>.</p></li><li><h3>Add an OpenAI connection</h3><p>Under <b>OpenAI API</b>, click <b>+</b> (Add Connection) and enter:</p><div class="card"><div class="vals"><div class="k">Base URL</div><div><code>https://api.aitklabs.in/v1</code></div><div class="k">API key</div><div><code>yk_live_... (from your dashboard)</code></div></div></div><p>Leave the provider type as <b>Default</b>.</p></li><li><h3>Choose which models to show</h3><p>Yantra lists hundreds of models. In <b>Model IDs</b>, add only the ones you want (e.g. <code>anthropic/claude-sonnet-5-5</code>, <code>openai/gpt-4o-mini</code>) so the model picker stays clean.</p></li><li><h3>Verify and save</h3><p>Click <b>Verify Connection</b> (saving alone doesn't test it), then <b>Save</b>. Your Yantra models now appear in the chat model picker.</p></li></ol><h2>Starting a new Open WebUI with Docker</h2><p>If you're installing fresh, you can pass the connection as environment variables:</p><div class="pre"><div class="lbl">Terminal</div><pre><code>docker run -d -p 3000:8080 \
   -e OPENAI_API_BASE_URL=https://api.aitklabs.in/v1 \
-  -e OPENAI_API_KEY=yk_live_xxxxxxxxxxxx \
+  -e OPENAI_API_KEY=yk_live_YOUR_KEY \
   -v open-webui:/app/backend/data \
-  --name open-webui ghcr.io/open-webui/open-webui:main</pre>
-<p>Open <span style="font-family:var(--fm)">http://localhost:3000</span> and create the first (admin) account.</p>
-<h2>Why use it this way</h2>
-<ul class="l"><li>One chat app for every model, so you can compare answers by switching the model in the picker.</li><li>You pay only for tokens you use, instead of a monthly subscription for each AI service.</li><li>Create a separate Yantra key with a credit limit for the app, and share the app with a team or class without sharing your main key.</li></ul>
-<h2>What it costs</h2>
-<p>Coding tools send a lot of text with every request (your open files and the conversation so far), so cost depends on the model you pick. As a rough guide, a typical request of about 8,000 tokens in and 800 tokens out costs around ₹0.37 on DeepSeek V4 Flash (-&gt; V4.1) and around ₹2.61 on Claude Sonnet 5.5. That is roughly 273 requests versus 38 requests for ₹100. Your real numbers will differ, and the <a href="dashboard.html">dashboard</a> shows the exact cost of every call.</p><h2>Keep spending under control</h2>
-<ul class="l"><li>Create a <b>separate key for this tool</b> in the dashboard and give it a credit limit (for example ₹200 a month). If the tool loops, the key stops and the rest of your balance is safe.</li><li>Top up small. The minimum is ₹10 by UPI, and unused balance stays in your account.</li><li>Use <span style="font-family:var(--fm)">deepseek/deepseek-v4-flash</span> for everyday edits and a stronger model such as <span style="font-family:var(--fm)">anthropic/claude-sonnet-5-5</span> only for hard problems.</li></ul>
-<h2>Frequently asked questions</h2><h3 class="q">Do I need an international credit card?</h3><p>No. You pay with UPI in Indian rupees. The minimum top-up is ₹10.</p><h3 class="q">Is this the official provider API?</h3><p>No. Yantra AI is an independent gateway. It routes your request to the model provider and bills you in rupees.</p><h3 class="q">Which models work for agent and tool-calling features?</h3><p>Use a model tagged for tools, such as anthropic/claude-sonnet-5-5 or deepseek/deepseek-v4-flash. The <a href="models.html">models page</a> shows which models support tools.</p>
-<h2>Keep reading</h2><div class="alts"><a class="alt" href="cheapest-llm-api-india.html"><span class="alt-n">Cheapest LLM APIs in India</span><span class="alt-p">Ranked by price in ₹</span></a><a class="alt" href="llm-api-pricing-india.html"><span class="alt-n">LLM API pricing in India</span><span class="alt-p">Popular models in ₹</span></a><a class="alt" href="n8n-openai-india.html"><span class="alt-n">Use it in n8n</span><span class="alt-p">Step by step</span></a><a class="alt" href="docs.html"><span class="alt-n">API documentation</span><span class="alt-p">Endpoints, routing, errors</span></a></div>
-  <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Prices are in Indian rupees per 1M tokens, taken from the live Yantra catalogue on 2026-11-28, and can change. Yantra AI is an independent gateway and is not affiliated with or endorsed by OpenAI, Anthropic, Google, DeepSeek, Cursor, Cline, Continue, Aider, LangChain, Open WebUI or any other company named here. Product names are used only to describe compatibility, and menu names in third-party tools can change between versions.</p>
-</div></main>
-<footer><div class="wrap"><a href="index.html">Home</a>·<a href="models.html">Models</a>·<a href="guides.html">Guides</a>·<a href="docs.html">Docs</a>·<a href="status.html">Status</a>·<a href="legal/terms.html">Terms</a><div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div></div></footer>
+  --name open-webui --restart always \
+  ghcr.io/open-webui/open-webui:main</code></pre></div><p>Then open <code>http://localhost:3000</code> and create the admin account.</p><div class="note ok"><p><b>Picking a model:</b> every model on the <a href="models.html">models page</a> works. Use the full id including the provider prefix, for example <code>anthropic/claude-sonnet-5-5</code> or <code>openai/gpt-4o-mini</code>. Strong models write better code; cheaper ones are fine for small edits.</p></div><h2>If something goes wrong</h2><div class="tbl"><table><tr><th>Problem</th><th>Fix</th></tr><tr><td><code>401</code> / invalid API key</td><td>Check the key starts with <code>yk_live_</code> and has no spaces. Make sure it hasn't expired or hit its credit limit in the dashboard.</td></tr><tr><td><code>402</code> / insufficient balance</td><td>Top up your wallet with UPI. Agents use many requests, so keep some balance.</td></tr><tr><td>Model not found</td><td>Copy the exact id from the <a href="models.html">models page</a>, including the provider prefix.</td></tr><tr><td>Verify fails</td><td>Check the URL is <code>https://api.aitklabs.in/v1</code> with <code>/v1</code> and no trailing path.</td></tr><tr><td>Too many models in the picker</td><td>Add a Model IDs filter on the connection so only your chosen models show.</td></tr></table></div>
+<h2>Frequently asked questions</h2>
+<details><summary>Can my team share one Open WebUI?</summary><p>Yes. Open WebUI has user accounts. All chats use the admin's connection, so give it a dedicated Yantra key with a credit limit.</p></details><details><summary>Is it like ChatGPT?</summary><p>Open WebUI is a self-hosted chat interface similar to ChatGPT. With Yantra, you can switch between Claude, GPT, Gemini and others in the same chat app.</p></details><details><summary>Can I run it on a small server?</summary><p>Open WebUI itself is light because the models run on Yantra, not your machine. A small VPS or a home server is enough.</p></details>
+<h2>Other tools</h2><div class="related"><a href="claude-code-india.html">Claude Code</a><a href="cline-india.html">Cline</a><a href="roo-code-india.html">Roo Code</a><a href="continue-india.html">Continue</a><a href="codex-cli-india.html">Codex CLI</a><a href="cursor-india.html">Cursor</a></div>
+<div class="bigcta">
+<h2>Get your API key in two minutes</h2>
+<p>Sign up, top up from ₹10 with UPI, and paste one key into any tool on this page.</p>
+<a href="index.html#signup">Create free account →</a>
+</div>
+</main>
+<footer>© apikeys.in · Prices shown in rupees · <a href="docs.html">API docs</a> · <a href="models.html">All models</a></footer>
+<script>
+document.querySelectorAll('.pre').forEach(function(box){
+  var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
+  b.addEventListener('click',function(){
+    var t=box.querySelector('code').innerText;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+  });
+  box.appendChild(b);
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+</script>
 </body>
 </html>

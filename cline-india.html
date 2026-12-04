@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Cline in VS Code with UPI payment — Claude &amp; GPT in rupees | apikeys.in</title>
+<meta name="description" content="Set up the Cline coding agent in VS Code with Yantra AI. Pay with UPI from ₹10, no international card. Use Claude, GPT, Gemini and more with one key.">
+<link rel="canonical" href="https://apikeys.in/cline-india.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use Cline in VS Code with UPI payment — Claude &amp; GPT in rupees | apikeys.in">
+<meta property="og:description" content="Set up the Cline coding agent in VS Code with Yantra AI. Pay with UPI from ₹10, no international card. Use Claude, GPT, Gemini and more with one key.">
+<meta property="og:url" content="https://apikeys.in/cline-india.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cline free?", "acceptedAnswer": {"@type": "Answer", "text": "Cline itself is free and open source. You only pay Yantra for the tokens it uses, from your rupee wallet."}}, {"@type": "Question", "name": "Which model is best for Cline?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Sonnet and GPT models handle Cline's tool use most reliably. Try a cheaper model for small tasks and switch when you need more power."}}, {"@type": "Question", "name": "Can I limit how much Cline spends?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Create a separate API key for Cline in your dashboard and give it a credit limit."}}]}, {"@context": "https://schema.org", "@type": "HowTo", "name": "Use Cline with UPI payment", "step": [{"@type": "HowToStep", "position": 1, "name": "Get your Yantra API key"}, {"@type": "HowToStep", "position": 2, "name": "Install Cline"}, {"@type": "HowToStep", "position": 3, "name": "Open Cline settings"}, {"@type": "HowToStep", "position": 4, "name": "Choose OpenAI Compatible"}, {"@type": "HowToStep", "position": 5, "name": "Set model details (recommended)"}, {"@type": "HowToStep", "position": 6, "name": "Start a task"}]}]</script>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#5b6476;--line:#e3e7ef;--brand:#4f46e5;--brand-ink:#fff;--soft:#eef0ff;--code:#0f172a;--code-ink:#e2e8f0;--warn:#fff7e6;--warn-line:#f5c66b;--ok:#e9f9ef;--ok-line:#7fd3a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--brand)}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:920px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:18px;margin-right:auto}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--ink)}
+.nav a.cta{background:var(--brand);color:var(--brand-ink);padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:10px}.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:720px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.pill{background:var(--soft);color:var(--brand);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+h2{font-size:24px;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.vals{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;align-items:center}
+.vals .k{color:var(--muted);font-size:14px}
+.vals code{font-size:14px;word-break:break-all}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 48px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps>li p{margin:4px 0 8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef1f6;padding:1px 6px;border-radius:5px;font-size:.92em}
+.pre{position:relative;margin:10px 0}
+.pre pre{background:var(--code);color:var(--code-ink);padding:16px;border-radius:10px;overflow-x:auto;margin:0;font-size:14px;line-height:1.55}
+.pre pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.pre .lbl{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.copy{position:absolute;right:8px;bottom:8px;background:#334155;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer}
+.copy:hover{background:#475569}
+.note{border-radius:10px;padding:14px 16px;margin:14px 0;border:1px solid}
+.note.warn{background:var(--warn);border-color:var(--warn-line)}
+.note.ok{background:var(--ok);border-color:var(--ok-line)}
+.note p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tool{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--brand);transform:translateY(-2px)}
+.tool .t{font-weight:700;font-size:18px}.tool .d{color:var(--muted);font-size:15px;margin-top:4px}
+.tool .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);padding:2px 8px;border-radius:6px}
+.bigcta{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:26px;margin:40px 0 10px}
+.bigcta h2{margin:0 0 6px;color:#fff}.bigcta p{margin:0 0 16px;opacity:.92}
+.bigcta a{display:inline-block;background:#fff;color:#4f46e5;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+.related{display:flex;gap:10px;flex-wrap:wrap}.related a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:24px 16px}
+@media(max-width:560px){.vals{grid-template-columns:1fr}.vals .k{margin-top:6px}.nav a.l{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav">
+<a class="logo" href="index.html">apikeys.in</a>
+<a class="l" href="models.html">Models</a>
+<a class="l" href="docs.html">Docs</a>
+<a class="l" href="ai-coding-tools-india.html">Coding tools</a>
+<a class="cta" href="index.html#signup">Get API key</a>
+</nav></header>
+<main>
+<div class="crumb"><a href="index.html">Home</a> › <a href="ai-coding-tools-india.html">AI coding tools</a> › Cline</div>
+<h1>Use Cline with UPI payment</h1>
+<p class="lede">Cline is a free, open-source coding agent for VS Code. Connect it to Yantra and pay for Claude, GPT and other models in rupees with UPI — no international card needed.</p>
+<div class="pills"><span class="pill">VS Code extension</span><span class="pill">Setup: 3 minutes</span><span class="pill">OpenAI Compatible</span></div>
+<h2>Why use Yantra for this</h2>
+<div class="tbl"><table>
+<tr><th>What you get</th><th>Why it matters</th></tr>
+<tr><td>Pay with UPI, from ₹10</td><td>No international card needed. Indian debit cards and UPI work.</td></tr>
+<tr><td>Prices in rupees</td><td>You see the rupee cost per request in your dashboard. No surprise forex charges.</td></tr>
+<tr><td>One key, many models</td><td>Claude, GPT, Gemini, DeepSeek, Qwen, GLM and more. Switch by changing the model id.</td></tr>
+<tr><td>Spending limits per key</td><td>Give a key a credit limit or expiry so an agent can't run up a big bill.</td></tr>
+</table></div><h2>Setup</h2><ol class="steps"><li><h3>Get your Yantra API key</h3><p>Sign up at <a href="index.html">apikeys.in</a>, add balance with UPI (from ₹10), then open the dashboard and create a key. It starts with <code>yk_live_</code>. Treat it like a password.</p></li><li><h3>Install Cline</h3><p>In VS Code, open Extensions (<code>Ctrl+Shift+X</code>), search <b>Cline</b> and install it. It also works in Cursor, Windsurf and VSCodium.</p></li><li><h3>Open Cline settings</h3><p>Click the Cline icon in the sidebar, then the ⚙️ settings icon at the top of the panel.</p></li><li><h3>Choose OpenAI Compatible</h3><p>Set <b>API Provider</b> to <b>OpenAI Compatible</b>. Then fill in:</p><div class="card"><div class="vals"><div class="k">Base URL</div><div><code>https://api.aitklabs.in/v1</code></div><div class="k">API key</div><div><code>yk_live_... (from your dashboard)</code></div><div class="k">Example model</div><div><code>anthropic/claude-sonnet-5-5</code></div></div></div></li><li><h3>Set model details (recommended)</h3><p>Open <b>Model Configuration</b>. Set the context window and max output tokens shown on the model's page, and turn on image support if the model accepts images. This lets Cline track context correctly.</p></li><li><h3>Start a task</h3><p>Close settings and type a task, e.g. <i>“Add input validation to the signup form”</i>. Cline will read files, propose edits and ask before running commands.</p></li></ol><div class="note ok"><p><b>Picking a model:</b> every model on the <a href="models.html">models page</a> works. Use the full id including the provider prefix, for example <code>anthropic/claude-sonnet-5-5</code> or <code>openai/gpt-4o-mini</code>. Strong models write better code; cheaper ones are fine for small edits.</p></div><h2>If something goes wrong</h2><div class="tbl"><table><tr><th>Problem</th><th>Fix</th></tr><tr><td><code>401</code> / invalid API key</td><td>Check the key starts with <code>yk_live_</code> and has no spaces. Make sure it hasn't expired or hit its credit limit in the dashboard.</td></tr><tr><td><code>402</code> / insufficient balance</td><td>Top up your wallet with UPI. Agents use many requests, so keep some balance.</td></tr><tr><td>Model not found</td><td>Copy the exact id from the <a href="models.html">models page</a>, including the provider prefix.</td></tr><tr><td>Cline stops halfway or says the output was cut</td><td>Raise <b>Max Output Tokens</b> in Model Configuration, or use a model with a bigger output limit.</td></tr><tr><td>Connection error</td><td>Check the Base URL is exactly <code>https://api.aitklabs.in/v1</code> — with <code>/v1</code>, and no <code>/chat/completions</code> on the end.</td></tr></table></div>
+<h2>Frequently asked questions</h2>
+<details><summary>Is Cline free?</summary><p>Cline itself is free and open source. You only pay Yantra for the tokens it uses, from your rupee wallet.</p></details><details><summary>Which model is best for Cline?</summary><p>Claude Sonnet and GPT models handle Cline's tool use most reliably. Try a cheaper model for small tasks and switch when you need more power.</p></details><details><summary>Can I limit how much Cline spends?</summary><p>Yes. Create a separate API key for Cline in your dashboard and give it a credit limit.</p></details>
+<h2>Other tools</h2><div class="related"><a href="claude-code-india.html">Claude Code</a><a href="roo-code-india.html">Roo Code</a><a href="continue-india.html">Continue</a><a href="codex-cli-india.html">Codex CLI</a><a href="cursor-india.html">Cursor</a><a href="open-webui-india.html">Open WebUI</a></div>
+<div class="bigcta">
+<h2>Get your API key in two minutes</h2>
+<p>Sign up, top up from ₹10 with UPI, and paste one key into any tool on this page.</p>
+<a href="index.html#signup">Create free account →</a>
+</div>
+</main>
+<footer>© apikeys.in · Prices shown in rupees · <a href="docs.html">API docs</a> · <a href="models.html">All models</a></footer>
+<script>
+document.querySelectorAll('.pre').forEach(function(box){
+  var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';
+  b.addEventListener('click',function(){
+    var t=box.querySelector('code').innerText;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+  });
+  box.appendChild(b);
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+</script>
+</body>
+</html>
