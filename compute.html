@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU compute (beta) — Yantra AI</title>
+<meta name="description" content="Rent a GPU by the hour and pay with your Yantra wallet.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --card2:#f4f6fa; --line:#e3e8f0; --line2:#cfd7e3;
+  --ink:#0f172a; --mut:#5a6578; --dim:#8792a6;
+  --cyan:#0b6cff; --cyan2:#0a56cc; --green:#0a9d5c; --amber:#b57a00; --red:#d92d4b; --saffron:#e8710a;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --disp:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1220; --card:#131b2e; --card2:#18223a; --line:#26324d; --line2:#33425f;
+    --ink:#e8edf7; --mut:#9aa7bf; --dim:#6f7d97; --cyan:#4c9bff; --cyan2:#7db4ff; --green:#33c585; --amber:#e5b13a; --red:#ff6b81; --saffron:#f59b45;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+.hide{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+header{padding:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .back{font-size:14px;color:var(--mut)}
+h1{font-family:var(--disp);font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+h1 .beta{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--saffron);border:1px solid var(--saffron);border-radius:20px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.lede{color:var(--mut);margin:6px 0 18px;max-width:62ch}
+.wallet{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.wallet .v{font-family:var(--mono);font-weight:700;font-size:20px}
+.wallet .l{font-size:13px;color:var(--mut)}
+.wallet .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid transparent;white-space:nowrap;min-height:40px}
+.btn-pri{background:var(--cyan);color:#fff}
+.btn-pri:hover{background:var(--cyan2)}
+.btn-pri[disabled]{opacity:.55;cursor:not-allowed}
+.btn-line{border-color:var(--line2);background:var(--card)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-red{border-color:var(--red);color:var(--red);background:transparent}
+.btn-red:hover{background:var(--red);color:#fff}
+.notice{border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:14px}
+.notice b{font-weight:600}
+.notice.info{border-left-color:var(--cyan)}
+.notice.bad{border-left-color:var(--red)}
+section{margin-top:26px}
+h2{font-family:var(--disp);font-size:20px;font-weight:600;margin-bottom:10px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:6px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.rule b{display:block;font-size:14px;margin-bottom:2px}
+.rule span{color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;font-weight:600;color:var(--mut);background:var(--card2)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+td .gpu{font-weight:600}
+td .sub{color:var(--mut);font-size:12.5px}
+.price{font-family:var(--mono);font-weight:700}
+.tablewrap{overflow-x:auto;border-radius:12px}
+.tablewrap table{min-width:620px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.card .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card .name{font-weight:600}
+.pill{font-size:12px;font-weight:600;border-radius:20px;padding:2px 10px;border:1px solid var(--line2);color:var(--mut)}
+.pill.run{color:var(--green);border-color:var(--green)}
+.pill.load,.pill.stop{color:var(--amber);border-color:var(--amber)}
+.pill.end{color:var(--dim)}
+.card .sp{flex:1}
+.kv{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--mut)}
+.kv b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.ssh{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ssh code{font-family:var(--mono);font-size:13px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all;flex:1;min-width:200px}
+.empty{color:var(--mut);padding:18px;text-align:center;background:var(--card);border:1px dashed var(--line2);border-radius:12px}
+/* launch dialog */
+.scrim{position:fixed;inset:0;background:rgba(8,12,22,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+@media(min-width:640px){.scrim{align-items:center}}
+.dlg{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 18px}
+@media(min-width:640px){.dlg{border-radius:16px}}
+.dlg h3{font-family:var(--disp);font-size:20px;margin-bottom:4px}
+.field{margin-top:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.field textarea{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:vertical}
+.field .hint{font-size:12.5px;color:var(--mut);margin-top:4px}
+.sum{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.sum b{font-family:var(--mono)}
+.err{color:var(--red);font-size:13.5px;margin-top:10px;min-height:20px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90vw}
+@media (prefers-reduced-motion: no-preference){.pill.run::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="dashboard.html">&larr; Dashboard</a>
+    <a class="back" href="docs.html">Docs</a>
+  </header>
+
+  <h1>GPU compute<span class="beta">Beta</span></h1>
+  <p class="lede">Rent one GPU machine by the hour and log in over SSH. You pay from your Yantra wallet in rupees, billed by the minute while the machine is running.</p>
+
+  <div id="signin" class="notice bad hide"><b>Sign in first.</b> This page uses your Yantra account. <a href="dashboard.html">Open the dashboard</a>, sign in, then come back.</div>
+  <div id="closed" class="notice info hide"><b>GPU compute is not open yet.</b> We are testing it with a small group. It will show up here when it opens.</div>
+
+  <div id="main" class="hide">
+    <div class="wallet">
+      <div><div class="l">Wallet</div><div class="v" id="bal">—</div></div>
+      <div class="sp"></div>
+      <a class="btn btn-line" href="dashboard.html">Top up with UPI</a>
+    </div>
+    <div id="gate" class="notice hide"></div>
+
+    <div class="rules">
+      <div class="rule"><b>Billed by the minute</b><span>The clock starts when the machine is running, not while it is loading.</span></div>
+      <div class="rule"><b>Stops itself</b><span>It ends automatically when your wallet has under 15 minutes left, or after <span id="maxh">72</span> hours.</span></div>
+      <div class="rule"><b>Data is deleted</b><span>Ending a machine erases its disk. Copy your files out first.</span></div>
+    </div>
+
+    <section>
+      <h2>Your machines</h2>
+      <div id="mine"><div class="empty">Loading…</div></div>
+    </section>
+
+    <section>
+      <h2>Available GPUs</h2>
+      <p class="lede" style="margin-top:0" id="offerHint">The cheapest machines right now. Each price is the rupees per hour you will be billed, shown before you rent.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>GPU</th><th class="num">VRAM</th><th class="num">CPU / RAM</th><th>Location</th><th class="num">₹ / hour</th><th></th></tr></thead>
+        <tbody id="offers"><tr><td colspan="6" class="empty">Loading machines…</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+</div>
+
+<div id="scrim" class="scrim hide" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <form class="dlg" id="dlg" autocomplete="off">
+    <h3 id="dtitle">Rent this machine</h3>
+    <div class="lede" id="dsub" style="margin:2px 0 0"></div>
+    <div class="field"><label for="f-image">Software</label><select id="f-image"></select>
+      <div class="hint">What the machine starts with. You can install anything else over SSH.</div></div>
+    <div class="field"><label for="f-disk">Disk (GB)</label><input id="f-disk" type="number" min="10" step="5" inputmode="numeric"></div>
+    <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" type="text" maxlength="40" placeholder="training run 1"></div>
+    <div class="field"><label for="f-key">Your SSH public key</label>
+      <textarea id="f-key" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop"></textarea>
+      <div class="hint">It is how you log in. Never paste a private key. To make one, run <span style="font-family:var(--mono)">ssh-keygen -t ed25519</span> and paste the contents of the <span style="font-family:var(--mono)">.pub</span> file.</div></div>
+    <div class="sum" id="dsum"></div>
+    <div class="err" id="derr" role="alert"></div>
+    <div class="acts"><button type="button" class="btn btn-line" id="dcancel">Cancel</button><button type="submit" class="btn btn-pri" id="dgo">Rent machine</button></div>
+  </form>
+</div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  var BASE = 'https://api.aitklabs.in';
+  var mem = {};
+  var store = {
+    get:function(k){ try{return localStorage.getItem(k);}catch(e){return mem[k]||null;} },
+    set:function(k,v){ try{localStorage.setItem(k,v);}catch(e){mem[k]=v;} }
+  };
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+  function inr(n){ return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.remove('hide'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.add('hide');},4500); }
+
+  function api(path, opts){
+    opts = opts||{};
+    var headers = {'Content-Type':'application/json'};
+    var tk = store.get('yantra.jwt'); if(tk) headers['Authorization']='Bearer '+tk;
+    var team = store.get('yantra.team'); if(team) headers['X-Yantra-Team']=team;
+    return fetch(BASE+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(res){
+      return res.text().then(function(t){
+        var d; try{d=t?JSON.parse(t):{};}catch(e){d={};}
+        if(!res.ok){ var e=new Error((d.error&&d.error.message)||('Request failed ('+res.status+')')); e.status=res.status; e.type=d.error&&d.error.type; throw e; }
+        return d;
+      });
+    });
+  }
+
+  var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null;
+
+  function refreshWallet(){
+    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; $('bal').textContent=inr(BAL/100); }).catch(function(){});
+  }
+
+  function gateNote(){
+    var g=$('gate'); g.classList.add('hide');
+    if(!STATUS) return;
+    if(STATUS.requires_top_up){
+      g.innerHTML=''; g.appendChild(el('b',null,'To rent a GPU: '));
+      g.appendChild(document.createTextNode('you need at least one real top-up (welcome credit and coupons do not count), a verified email, and a wallet that covers '+STATUS.min_balance_hours+' hours of the machine you pick.'));
+      g.classList.remove('hide');
+    }
+  }
+
+  function renderOffers(){
+    var tb=$('offers'); tb.textContent='';
+    if(!OFFERS.length){ var r=el('tr'), td=el('td','empty','No machines match right now. Try again in a minute.'); td.colSpan=6; r.appendChild(td); tb.appendChild(r); return; }
+    OFFERS.forEach(function(o){
+      var r=el('tr');
+      var a=el('td'); a.appendChild(el('div','gpu',o.gpu_name)); a.appendChild(el('div','sub',o.reliability+'% reliable · '+o.download_mbps+' Mbps down')); r.appendChild(a);
+      r.appendChild(el('td','num',o.gpu_ram_gb+' GB'));
+      r.appendChild(el('td','num',o.cpu_cores+' cores / '+o.ram_gb+' GB'));
+      r.appendChild(el('td',null,o.location||'—'));
+      r.appendChild(el('td','num price',inr(o.price_inr_hr)));
+      var b=el('td'); var btn=el('button','btn btn-pri','Rent'); btn.type='button'; btn.addEventListener('click',function(){ openDialog(o); }); b.appendChild(btn); r.appendChild(b);
+      tb.appendChild(r);
+    });
+  }
+
+  function reasonText(r){
+    return ({user:'Ended by you',low_balance:'Ended: wallet ran low',max_runtime:'Ended: maximum run time',start_timeout:'Could not start (not charged)',start_failed:'Could not start (not charged)',provider_ended:'The host ended it',launch_failed:'Could not start (not charged)',launch_lost:'Could not start (not charged)'})[r]||'';
+  }
+
+  function renderMine(){
+    var box=$('mine'); box.textContent='';
+    if(!MINE.length){ box.appendChild(el('div','empty','You have no machines yet. Pick a GPU below.')); return; }
+    MINE.forEach(function(m){
+      var c=el('div','card'); var top=el('div','top');
+      top.appendChild(el('span','name',m.gpu_name+(m.label?' · '+m.label:'')));
+      var cls={running:'run',loading:'load',creating:'load',stopping:'stop',ended:'end',failed:'end'}[m.status]||'end';
+      var word={running:'Running',loading:'Starting',creating:'Starting',stopping:'Stopping',ended:'Ended',failed:'Failed'}[m.status]||m.status;
+      top.appendChild(el('span','pill '+cls,word)); top.appendChild(el('span','sp'));
+      if(['running','loading','creating','stopping'].indexOf(m.status)>=0){
+        var end=el('button','btn btn-red','End machine'); end.type='button'; end.addEventListener('click',function(){ endMachine(m); }); top.appendChild(end);
+      }
+      c.appendChild(top);
+      var kv=el('div','kv');
+      [['Rate',inr(m.price_inr_hr)+'/hr'],['Run time',m.uptime_min+' min'],['Billed so far',inr(m.billed_inr)]].forEach(function(p){ var s=el('span',null,p[0]+' '); s.appendChild(el('b',null,p[1])); kv.appendChild(s); });
+      c.appendChild(kv);
+      if(m.status!=='running' && m.end_reason){ c.appendChild(el('div','kv',reasonText(m.end_reason))); }
+      if(m.ssh){
+        var row=el('div','ssh'); row.appendChild(el('code',null,m.ssh.command));
+        var cp=el('button','btn btn-line','Copy'); cp.type='button';
+        cp.addEventListener('click',function(){ try{ navigator.clipboard.writeText(m.ssh.command).then(function(){toast('Copied');}); }catch(e){ toast('Select and copy the command'); } });
+        row.appendChild(cp); c.appendChild(row);
+      } else if(m.status==='loading'||m.status==='creating'){
+        c.appendChild(el('div','kv','Starting up. This usually takes 1 to 5 minutes. You are not billed until it is running.'));
+      }
+      box.appendChild(c);
+    });
+  }
+
+  function loadMine(){
+    return api('/app/compute/instances').then(function(d){ MINE=d.instances||[]; renderMine();
+      var live=MINE.some(function(m){return ['running','loading','creating','stopping'].indexOf(m.status)>=0;});
+      clearTimeout(pollT); pollT=setTimeout(function(){ loadMine().then(refreshWallet); }, live?15000:60000);
+    }).catch(function(e){ $('mine').textContent=''; $('mine').appendChild(el('div','empty',e.message)); });
+  }
+
+  function loadOffers(){
+    return api('/app/compute/offers').then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
+      .catch(function(e){ var tb=$('offers'); tb.textContent=''; var r=el('tr'), td=el('td','empty',e.message); td.colSpan=6; r.appendChild(td); tb.appendChild(r); });
+  }
+
+  /* ---- launch dialog ---- */
+  function summary(){
+    if(!picked) return;
+    var disk=parseInt($('f-disk').value,10)||STATUS.default_disk_gb;
+    var need=picked.price_inr_hr*STATUS.min_balance_hours;
+    var s=$('dsum'); s.textContent='';
+    s.appendChild(document.createTextNode('Price '));
+    s.appendChild(el('b',null,inr(picked.price_inr_hr)+' per hour'));
+    s.appendChild(document.createTextNode(' for '+picked.gpu_name+' with a '+disk+' GB disk. Your wallet must hold at least '));
+    s.appendChild(el('b',null,inr(need)));
+    s.appendChild(document.createTextNode(' ('+STATUS.min_balance_hours+' hours) to start. You have '+inr(BAL/100)+'.'));
+  }
+  function openDialog(o){
+    picked=o; $('derr').textContent='';
+    $('dsub').textContent=o.gpu_name+' · '+o.gpu_ram_gb+' GB VRAM · '+o.cpu_cores+' CPU cores · '+o.ram_gb+' GB RAM';
+    var sel=$('f-image'); sel.textContent='';
+    (STATUS.images||[]).forEach(function(k){ var op=el('option',null,k==='base'?'Base (Ubuntu + CUDA)':k==='pytorch'?'PyTorch (CUDA)':k); op.value=k; sel.appendChild(op); });
+    $('f-disk').value=STATUS.default_disk_gb; $('f-disk').max=STATUS.max_disk_gb;
+    $('f-key').value=store.get('yantra.sshpub')||'';
+    $('dgo').disabled=false; $('dgo').textContent='Rent machine';
+    summary(); $('scrim').classList.remove('hide'); $('f-key').focus();
+  }
+  function closeDialog(){ $('scrim').classList.add('hide'); picked=null; }
+  $('dcancel').addEventListener('click',closeDialog);
+  $('scrim').addEventListener('click',function(e){ if(e.target===$('scrim')) closeDialog(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !$('scrim').classList.contains('hide')) closeDialog(); });
+  $('f-disk').addEventListener('input',summary);
+  $('dlg').addEventListener('submit',function(e){
+    e.preventDefault(); if(!picked) return;
+    var key=$('f-key').value.trim();
+    if(/PRIVATE KEY/i.test(key)){ $('derr').textContent='That looks like a private key. Never paste it. Paste the public key (the .pub file).'; return; }
+    var go=$('dgo'); go.disabled=true; go.textContent='Starting…'; $('derr').textContent='';
+    store.set('yantra.sshpub',key);
+    api('/app/compute/instances',{method:'POST',body:{offer_id:picked.offer_id,image:$('f-image').value,disk_gb:parseInt($('f-disk').value,10)||STATUS.default_disk_gb,label:$('f-label').value,ssh_key:key}})
+      .then(function(){ closeDialog(); toast('Machine requested. It shows below once it starts.'); loadMine(); refreshWallet(); })
+      .catch(function(err){
+        go.disabled=false; go.textContent='Rent machine'; $('derr').textContent=err.message;
+        if(err.type==='offer_gone') loadOffers();
+      });
+  });
+
+  function endMachine(m){
+    if(!window.confirm('End this machine? Its disk is erased and billing stops.')) return;
+    api('/app/compute/instances/'+encodeURIComponent(m.id)+'/terminate',{method:'POST',body:{}})
+      .then(function(){ toast('Machine ended.'); loadMine(); refreshWallet(); })
+      .catch(function(e){ toast(e.message); });
+  }
+
+  /* ---- boot ---- */
+  function boot(){
+    if(!store.get('yantra.jwt')){ $('signin').classList.remove('hide'); return; }
+    api('/app/compute/status').then(function(s){
+      STATUS=s;
+      if(!s.enabled){ $('closed').classList.remove('hide'); return; }
+      $('maxh').textContent=s.max_hours; $('main').classList.remove('hide'); gateNote();
+      refreshWallet(); loadMine(); loadOffers();
+    }).catch(function(e){
+      if(e.status===401){ $('signin').classList.remove('hide'); }
+      else { $('closed').classList.remove('hide'); }
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
