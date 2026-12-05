@@ -4,169 +4,329 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GPU compute (beta) — Yantra AI</title>
-<meta name="description" content="Rent a GPU by the hour and pay with your Yantra wallet.">
+<title>GPU compute — Yantra AI</title>
+<meta name="description" content="Rent a GPU by the hour and pay from your Yantra wallet.">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f8fb; --card:#ffffff; --card2:#f4f6fa; --line:#e3e8f0; --line2:#cfd7e3;
-  --ink:#0f172a; --mut:#5a6578; --dim:#8792a6;
-  --cyan:#0b6cff; --cyan2:#0a56cc; --green:#0a9d5c; --amber:#b57a00; --red:#d92d4b; --saffron:#e8710a;
+  /* LIGHT (white) THEME. Every variable the stylesheet uses is defined here. */
+  --bg:#f6f8fb; --bg2:#f1f4f9; --bg3:#e9eef5;
+  --card:#ffffff; --card2:#f4f6fa;
+  --line:#e3e8f0; --border:#e3e8f0; --border2:#cfd7e3;
+  --ink:#0f172a; --text:#0f172a; --mut:#5a6578; --text2:#5a6578; --muted:#5a6578; --dim:#8792a6; --text3:#8792a6;
+  --brand-c:#0b6cff; --brand-p:#7c3aed;
+  --cyan:#0b6cff; --cyan2:#0a56cc;
+  --green:#0a9d5c; --purple:#7c3aed; --pink:#e11d74; --amber:#d99a00;
+  --saffron:#e8710a;
+  --glow-c:rgba(11,108,255,0.12); --glow-g:rgba(10,157,92,0.10); --glow-p:rgba(124,58,237,0.12);
+  --red:#d92d4b;
   --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --disp:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c1220; --card:#131b2e; --card2:#18223a; --line:#26324d; --line2:#33425f;
-    --ink:#e8edf7; --mut:#9aa7bf; --dim:#6f7d97; --cyan:#4c9bff; --cyan2:#7db4ff; --green:#33c585; --amber:#e5b13a; --red:#ff6b81; --saffron:#f59b45;
-  }
+  --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  background-image:radial-gradient(1200px 600px at 80% -10%,rgba(11,108,255,.05),transparent 60%),
+                   radial-gradient(900px 500px at -10% 110%,rgba(124,58,237,.04),transparent 60%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
 a{color:var(--cyan);text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+input,select{font-family:inherit}
+.mono{font-family:var(--mono)}
 .hide{display:none!important}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
-header{padding:18px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header .back{font-size:14px;color:var(--mut)}
-h1{font-family:var(--disp);font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
-h1 .beta{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--saffron);border:1px solid var(--saffron);border-radius:20px;padding:2px 9px;margin-left:8px;vertical-align:middle}
-.lede{color:var(--mut);margin:6px 0 18px;max-width:62ch}
-.wallet{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
-.wallet .v{font-family:var(--mono);font-weight:700;font-size:20px}
-.wallet .l{font-size:13px;color:var(--mut)}
-.wallet .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid transparent;white-space:nowrap;min-height:40px}
-.btn-pri{background:var(--cyan);color:#fff}
-.btn-pri:hover{background:var(--cyan2)}
-.btn-pri[disabled]{opacity:.55;cursor:not-allowed}
-.btn-line{border-color:var(--line2);background:var(--card)}
-.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
-.btn-red{border-color:var(--red);color:var(--red);background:transparent}
-.btn-red:hover{background:var(--red);color:#fff}
-.notice{border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:14px}
-.notice b{font-weight:600}
-.notice.info{border-left-color:var(--cyan)}
-.notice.bad{border-left-color:var(--red)}
-section{margin-top:26px}
-h2{font-family:var(--disp);font-size:20px;font-weight:600;margin-bottom:10px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:6px}
-.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
-.rule b{display:block;font-size:14px;margin-bottom:2px}
-.rule span{color:var(--mut)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:12.5px;font-weight:600;color:var(--mut);background:var(--card2)}
-tr:last-child td{border-bottom:none}
-td.num,th.num{text-align:right;font-family:var(--mono)}
-td .gpu{font-weight:600}
-td .sub{color:var(--mut);font-size:12.5px}
-.price{font-family:var(--mono);font-weight:700}
-.tablewrap{overflow-x:auto;border-radius:12px}
-.tablewrap table{min-width:620px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.card .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.card .name{font-weight:600}
-.pill{font-size:12px;font-weight:600;border-radius:20px;padding:2px 10px;border:1px solid var(--line2);color:var(--mut)}
-.pill.run{color:var(--green);border-color:var(--green)}
-.pill.load,.pill.stop{color:var(--amber);border-color:var(--amber)}
-.pill.end{color:var(--dim)}
-.card .sp{flex:1}
-.kv{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--mut)}
-.kv b{color:var(--ink);font-family:var(--mono);font-weight:600}
-.ssh{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ssh code{font-family:var(--mono);font-size:13px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all;flex:1;min-width:200px}
-.empty{color:var(--mut);padding:18px;text-align:center;background:var(--card);border:1px dashed var(--line2);border-radius:12px}
-/* launch dialog */
-.scrim{position:fixed;inset:0;background:rgba(8,12,22,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-@media(min-width:640px){.scrim{align-items:center}}
-.dlg{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 18px}
-@media(min-width:640px){.dlg{border-radius:16px}}
-.dlg h3{font-family:var(--disp);font-size:20px;margin-bottom:4px}
-.field{margin-top:14px}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
-.field textarea{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:vertical}
-.field .hint{font-size:12.5px;color:var(--mut);margin-top:4px}
-.sum{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
-.sum b{font-family:var(--mono)}
+.sf{color:var(--saffron)} .cy{color:var(--cyan)} .gr{color:var(--green)} .mut{color:var(--mut)} .dim{color:var(--dim)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;
+  font-weight:600;font-size:14px;transition:.15s;border:1px solid transparent;white-space:nowrap}
+.btn-pri{background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#fff;box-shadow:0 6px 18px rgba(11,108,255,.25)}
+.btn-pri:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,108,255,.32)}
+.btn-saf{background:linear-gradient(135deg,var(--saffron),#f08a1c);color:#fff;box-shadow:0 6px 18px rgba(232,113,10,.25)}
+.btn-saf:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);background:var(--card2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn-danger{border-color:rgba(217,45,75,.35);color:var(--red);background:rgba(217,45,75,.06)}
+.btn-danger:hover{background:rgba(217,45,75,.12)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* ---------- inputs ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px;font-weight:500;letter-spacing:.02em}
+.inp{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);font-size:14px;transition:.15s}
+.inp:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(11,108,255,.14)}
+.inp.mono{font-size:13px}
+
+/* ---------- card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pad{padding:22px}
+
+/* ================= AUTH SCREEN ================= */
+#auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-card{width:100%;max-width:420px}
+.brand{display:flex;align-items:center;gap:11px;justify-content:center;margin-bottom:26px}
+.glyph{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--purple));
+  display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:24px;color:#fff}
+.brand b{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:-.01em}
+.tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:4px;margin-bottom:20px}
+.tabs button{flex:1;padding:9px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mut);transition:.15s}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.msg{padding:10px 13px;border-radius:9px;font-size:13px;margin-bottom:14px}
+.msg.err{background:rgba(217,45,75,.08);border:1px solid rgba(217,45,75,.28);color:#a8142f}
+.msg.ok{background:rgba(10,157,92,.08);border:1px solid rgba(10,157,92,.28);color:#07683c}
+.subtle{text-align:center;font-size:13px;color:var(--dim);margin-top:16px}
+.endpoint-row{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* ================= APP SCREEN ================= */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.topbar .brand{margin:0;gap:9px}
+.topbar .glyph{width:32px;height:32px;font-size:18px;border-radius:8px}
+.topbar .brand b{font-size:17px}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav button{padding:8px 14px;border-radius:9px;font-size:14px;font-weight:500;color:var(--mut);transition:.15s}
+.nav button:hover{color:var(--ink)}
+.nav button.on{background:var(--card2);color:var(--cyan)}
+.spacer{flex:1}
+.bal-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 13px}
+.bal-pill .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.bal-pill .amt{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--green)}
+.acct{position:relative}
+.acct-btn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.menu{position:absolute;right:0;top:44px;width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 14px 40px rgba(15,23,42,.14)}
+.menu .em{padding:10px 12px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line);margin-bottom:6px;word-break:break-all}
+.menu button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--ink);transition:.12s}
+.menu button:hover{background:var(--card2)}
+
+main{padding:30px 0 80px}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.view-head h1{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.02em}
+.view-head p{color:var(--mut);font-size:14px;margin-top:3px}
+
+/* verify banner */
+.vbanner{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(255,153,51,.12),rgba(255,153,51,.04));
+  border:1px solid rgba(255,153,51,.32);border-radius:12px;padding:14px 18px;margin-bottom:22px;flex-wrap:wrap}
+.vbanner .ic{font-size:20px}
+.vbanner .tx{flex:1;min-width:200px;font-size:14px}
+.vbanner .tx b{color:var(--saffron)}
+
+/* stat grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.stat .v{font-family:var(--mono);font-size:26px;font-weight:700}
+.stat .v.cy{color:var(--cyan)} .stat .v.gr{color:var(--green)} .stat .v.sf{color:var(--saffron)} .stat .v.pu{color:var(--purple)}
+
+/* tables / lists */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .grow{flex:1;min-width:0}
+.row .t1{font-weight:600;font-size:14px}
+.row .t2{font-size:12.5px;color:var(--dim);margin-top:2px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;font-family:var(--mono)}
+.tag.green{background:rgba(10,157,92,.12);color:var(--green)}
+.tag.dim{background:var(--card2);color:var(--mut)}
+.tag.red{background:rgba(217,45,75,.10);color:var(--red)}
+.role-member .nav button[data-view="billing"],.role-member .js-addcredits{display:none!important}
+.ws-sw{padding:8px 10px;border-bottom:1px solid var(--line)}
+.ws-sw .ws-l{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:4px 0}
+.ws-sw button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+.ws-sw button.on{font-weight:700;color:var(--cyan)}
+.team-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.team-form .field{margin:0;flex:1;min-width:200px}
+.empty{text-align:center;padding:46px 20px;color:var(--dim)}
+.empty .big{font-size:30px;margin-bottom:10px;opacity:.6}
+
+.codebox{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:15px 16px;font-family:var(--mono);
+  font-size:12.5px;color:var(--mut);overflow-x:auto;white-space:pre;position:relative}
+.copy-ic{position:absolute;top:10px;right:10px}
+
+/* billing packs */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:18px}
+.pack{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;transition:.15s}
+.pack:hover{border-color:var(--saffron);transform:translateY(-2px)}
+.pack.on{border-color:var(--saffron);background:rgba(255,153,51,.08)}
+.pack .amt{font-family:var(--mono);font-size:22px;font-weight:700}
+.pack .sub{font-size:11px;color:var(--dim);margin-top:4px}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.42);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:22px}
+.overlay.on{display:flex}
+.modal{width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+.modal h3{font-family:var(--disp);font-size:20px;font-weight:700;margin-bottom:6px}
+.modal .sub{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.warnote{display:flex;gap:10px;background:rgba(255,190,11,.08);border:1px solid rgba(255,190,11,.28);border-radius:10px;padding:12px;font-size:12.5px;color:#7a5200;margin-top:14px}
+
+/* qr */
+#sim-qr{display:flex;justify-content:center;padding:16px;background:#fff;border-radius:12px;width:fit-content;margin:6px auto 14px}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);
+  border:1px solid var(--line);border-radius:11px;padding:12px 20px;font-size:14px;z-index:90;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.good{border-color:rgba(0,255,136,.4)} .toast.bad{border-color:rgba(255,84,112,.4)}
+
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media(max-width:640px){
+  .topbar .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px 12px}
+  .brand{order:1}
+  .bal-pill{order:2;margin-left:auto}
+  .acct{order:3}
+  .spacer{display:none}
+  .nav{order:4;width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .nav button{white-space:nowrap;flex:0 0 auto}
+  .bal-pill .lbl{display:none}
+  .view-head h1{font-size:22px}
+  #usage-charts-grid{grid-template-columns:1fr!important}
+}
+
+/* ---------- get started ---------- */
+.gs{padding:22px;margin-bottom:6px}
+.gs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.gs-head h2{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.gs-head p{color:var(--mut);font-size:13.5px;margin-top:3px}
+.gs-prog{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.gs-bar{width:120px;height:6px;border-radius:6px;background:var(--bg3);overflow:hidden}
+.gs-bar i{display:block;height:100%;width:0;background:var(--green);border-radius:6px;transition:width .4s}
+.gs-steps{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+.gs-step{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.gs-step.done{background:rgba(10,157,92,.06);border-color:rgba(10,157,92,.25)}
+.gs-dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--card)}
+.gs-step.done .gs-dot{background:var(--green);border-color:var(--green)}
+.gs-step.done .gs-dot::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.gs-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gs-body b{font-size:14.5px}
+.gs-body span{font-size:13px;color:var(--mut)}
+.gs-step.done .btn{display:none}
+.gs-tabs{display:flex;gap:4px;margin-bottom:8px}
+.gs-tabs button{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);border:1px solid transparent}
+.gs-tabs button[aria-selected="true"]{background:var(--card);border-color:var(--line);color:var(--cyan)}
+.gs-code .codebox{white-space:pre;overflow-x:auto;font-size:12.5px;line-height:1.6;padding-right:70px}
+.gs-run{margin-top:12px}
+.gs-keyrow{margin-bottom:10px}
+.gs-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gs-hint{font-size:12.5px;color:var(--dim)}
+.gs-out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px}
+.gs-out.err{border-color:rgba(217,45,75,.35);background:rgba(217,45,75,.04)}
+#gs-out-text{font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.gs-meta{margin-top:8px;font:500 12px var(--mono);color:var(--dim)}
+.gs-meta a{font-family:var(--sans);font-weight:600}
+.gs.compact .gs-steps,.gs.compact .gs-prog{display:none}
+@media(max-width:560px){.gs{padding:16px}.gs-step{flex-wrap:wrap}.gs-step .btn{width:100%}.gs-bar{width:90px}}
+
+.auth-tag{text-align:center;color:var(--mut);font-size:14px;margin:-4px 0 16px}
+.pw-wrap{position:relative}
+.pw-wrap .inp{padding-right:64px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;color:var(--cyan);padding:6px 10px;border-radius:8px}
+.pw-toggle:hover{background:var(--bg3)}
+.pw-toggle:focus-visible,.gs-tabs button:focus-visible,.btn:focus-visible,.inp:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.field-hint{font-size:12px;color:var(--dim);margin-top:6px}
+.ck-next{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- GPU compute page ---------- */
+.ginfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.ginfo .stat .t{font-size:14px;color:var(--mut);line-height:1.45}
+.ginfo .stat .k{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.sect{margin-bottom:24px}
+.sect h2{font-family:var(--disp);font-size:18px;font-weight:700;margin-bottom:4px}
+.sect .sub{color:var(--mut);font-size:13.5px;margin-bottom:6px}
+.row .price{font-family:var(--mono);font-weight:700;font-size:15px;white-space:nowrap}
+.row .price small{font-weight:500;color:var(--dim);font-size:12px}
+.row.wrapr{flex-wrap:wrap}
+.sshline{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;width:100%}
+.sshline code{font-family:var(--mono);font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;word-break:break-all;flex:1;min-width:220px}
+.tag.amber{background:rgba(217,154,0,.13);color:#9a6a00}
+.sumbox{margin-top:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.sumbox b{font-family:var(--mono)}
 .err{color:var(--red);font-size:13.5px;margin-top:10px;min-height:20px}
-.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90vw}
-@media (prefers-reduced-motion: no-preference){.pill.run::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;animation:pulse 1.8s ease-in-out infinite}}
-@keyframes pulse{50%{opacity:.35}}
+textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:vertical}
+.hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+@media(max-width:640px){.row.offer{flex-wrap:wrap}.row.offer .grow{flex-basis:100%}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="back" href="dashboard.html">&larr; Dashboard</a>
-    <a class="back" href="docs.html">Docs</a>
+<div id="app-screen">
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><div class="glyph">य</div><b>Yantra AI</b></div>
+      <nav class="nav">
+        <button onclick="location.href='dashboard.html'">Overview</button>
+        <button onclick="location.href='dashboard.html#keys'">API Keys</button>
+        <button onclick="location.href='dashboard.html#billing'">Billing</button>
+        <button onclick="location.href='dashboard.html#usage'">Usage</button>
+        <button onclick="location.href='dashboard.html#team'">Team</button>
+        <button class="on">GPU compute</button>
+      </nav>
+      <div class="spacer"></div>
+      <div class="bal-pill"><span class="lbl">Balance</span><span class="amt" id="top-balance">₹0.00</span></div>
+    </div>
   </header>
 
-  <h1>GPU compute<span class="beta">Beta</span></h1>
-  <p class="lede">Rent one GPU machine by the hour and log in over SSH. You pay from your Yantra wallet in rupees, billed by the minute while the machine is running.</p>
+  <main class="wrap">
+    <div class="view-head"><div><h1>GPU compute</h1><p>Rent one GPU machine by the hour and log in over SSH. Billed by the minute from your wallet.</p></div>
+      <a class="btn btn-saf" href="dashboard.html#billing">+ Add credits</a></div>
 
-  <div id="signin" class="notice bad hide"><b>Sign in first.</b> This page uses your Yantra account. <a href="dashboard.html">Open the dashboard</a>, sign in, then come back.</div>
-  <div id="closed" class="notice info hide"><b>GPU compute is not open yet.</b> We are testing it with a small group. It will show up here when it opens.</div>
+    <div id="signin" class="vbanner hide"><span class="ic">🔒</span><div class="tx"><b>Sign in first.</b> This page uses your Yantra account. <a href="dashboard.html">Open the dashboard</a>, sign in, then come back.</div></div>
+    <div id="closed" class="vbanner hide"><span class="ic">⏳</span><div class="tx"><b>GPU compute is not open yet.</b> It will appear here when it opens.</div></div>
 
-  <div id="main" class="hide">
-    <div class="wallet">
-      <div><div class="l">Wallet</div><div class="v" id="bal">—</div></div>
-      <div class="sp"></div>
-      <a class="btn btn-line" href="dashboard.html">Top up with UPI</a>
+    <div id="main" class="hide">
+      <div id="gate" class="vbanner hide"></div>
+
+      <div class="ginfo">
+        <div class="stat"><div class="k">Billed by the minute</div><div class="t">The clock starts when the machine is running, not while it is loading.</div></div>
+        <div class="stat"><div class="k">Stops itself</div><div class="t">It ends when your wallet has under 15 minutes left, or after <span id="maxh">72</span> hours.</div></div>
+        <div class="stat"><div class="k">Disk is erased when it ends</div><div class="t">Copy your files out before you end a machine.</div></div>
+      </div>
+
+      <div class="card pad sect">
+        <h2>Your machines</h2>
+        <div class="list" id="mine"><div class="empty">Loading…</div></div>
+      </div>
+
+      <div class="card pad sect">
+        <h2>Available GPUs</h2>
+        <p class="sub">The cheapest machines right now. Each price is what you are billed per hour, shown before you rent.</p>
+        <div class="list" id="offers"><div class="empty">Loading machines…</div></div>
+      </div>
     </div>
-    <div id="gate" class="notice hide"></div>
-
-    <div class="rules">
-      <div class="rule"><b>Billed by the minute</b><span>The clock starts when the machine is running, not while it is loading.</span></div>
-      <div class="rule"><b>Stops itself</b><span>It ends automatically when your wallet has under 15 minutes left, or after <span id="maxh">72</span> hours.</span></div>
-      <div class="rule"><b>Data is deleted</b><span>Ending a machine erases its disk. Copy your files out first.</span></div>
-    </div>
-
-    <section>
-      <h2>Your machines</h2>
-      <div id="mine"><div class="empty">Loading…</div></div>
-    </section>
-
-    <section>
-      <h2>Available GPUs</h2>
-      <p class="lede" style="margin-top:0" id="offerHint">The cheapest machines right now. Each price is the rupees per hour you will be billed, shown before you rent.</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>GPU</th><th class="num">VRAM</th><th class="num">CPU / RAM</th><th>Location</th><th class="num">₹ / hour</th><th></th></tr></thead>
-        <tbody id="offers"><tr><td colspan="6" class="empty">Loading machines…</td></tr></tbody>
-      </table></div>
-    </section>
-  </div>
+  </main>
 </div>
 
-<div id="scrim" class="scrim hide" role="dialog" aria-modal="true" aria-labelledby="dtitle">
-  <form class="dlg" id="dlg" autocomplete="off">
+<div class="overlay" id="scrim" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <form class="modal" id="dlg" autocomplete="off">
     <h3 id="dtitle">Rent this machine</h3>
-    <div class="lede" id="dsub" style="margin:2px 0 0"></div>
-    <div class="field"><label for="f-image">Software</label><select id="f-image"></select>
+    <div class="sub" id="dsub"></div>
+    <div class="field"><label for="f-image">Software</label><select id="f-image" class="inp"></select>
       <div class="hint">What the machine starts with. You can install anything else over SSH.</div></div>
-    <div class="field"><label for="f-disk">Disk (GB)</label><input id="f-disk" type="number" min="10" step="5" inputmode="numeric"></div>
-    <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" type="text" maxlength="40" placeholder="training run 1"></div>
+    <div class="field"><label for="f-disk">Disk (GB)</label><input id="f-disk" class="inp" type="number" min="10" step="5" inputmode="numeric"></div>
+    <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" class="inp" type="text" maxlength="40" placeholder="training run 1"></div>
     <div class="field"><label for="f-key">Your SSH public key</label>
-      <textarea id="f-key" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop"></textarea>
-      <div class="hint">It is how you log in. Never paste a private key. To make one, run <span style="font-family:var(--mono)">ssh-keygen -t ed25519</span> and paste the contents of the <span style="font-family:var(--mono)">.pub</span> file.</div></div>
-    <div class="sum" id="dsum"></div>
+      <textarea id="f-key" class="inp" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop"></textarea>
+      <div class="hint">It is how you log in. Paste the one line from your <span class="mono">.pub</span> file that starts with <span class="mono">ssh-ed25519</span> or <span class="mono">ssh-rsa</span>. Never paste a private key.</div></div>
+    <div class="sumbox" id="dsum"></div>
     <div class="err" id="derr" role="alert"></div>
-    <div class="acts"><button type="button" class="btn btn-line" id="dcancel">Cancel</button><button type="submit" class="btn btn-pri" id="dgo">Rent machine</button></div>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" id="dcancel">Cancel</button><button type="submit" class="btn btn-pri" id="dgo">Rent machine</button></div>
   </form>
 </div>
-<div id="toast" class="toast hide" role="status"></div>
-
+<div id="toast" class="toast" role="status"></div>
 <script>
 (function(){
   'use strict';
@@ -179,7 +339,7 @@ td .sub{color:var(--mut);font-size:12.5px}
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
   function inr(n){ return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.remove('hide'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.add('hide');},4500); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('on');},4500); }
 
   function api(path, opts){
     opts = opts||{};
@@ -198,31 +358,30 @@ td .sub{color:var(--mut);font-size:12.5px}
   var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null;
 
   function refreshWallet(){
-    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; $('bal').textContent=inr(BAL/100); }).catch(function(){});
+    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; $('top-balance').textContent=inr(BAL/100); }).catch(function(){});
   }
 
   function gateNote(){
     var g=$('gate'); g.classList.add('hide');
-    if(!STATUS) return;
-    if(STATUS.requires_top_up){
-      g.innerHTML=''; g.appendChild(el('b',null,'To rent a GPU: '));
-      g.appendChild(document.createTextNode('you need at least one real top-up (welcome credit and coupons do not count), a verified email, and a wallet that covers '+STATUS.min_balance_hours+' hours of the machine you pick.'));
-      g.classList.remove('hide');
-    }
+    if(!STATUS || !STATUS.requires_top_up) return;
+    g.textContent='';
+    g.appendChild(el('span','ic','ℹ️'));
+    var tx=el('div','tx'); tx.appendChild(el('b',null,'To rent a GPU: '));
+    tx.appendChild(document.createTextNode('you need at least one real top-up (welcome credit and coupons do not count), a verified email, and a wallet that covers '+STATUS.min_balance_hours+' hours of the machine you pick.'));
+    g.appendChild(tx); g.classList.remove('hide');
   }
 
   function renderOffers(){
-    var tb=$('offers'); tb.textContent='';
-    if(!OFFERS.length){ var r=el('tr'), td=el('td','empty','No machines match right now. Try again in a minute.'); td.colSpan=6; r.appendChild(td); tb.appendChild(r); return; }
+    var box=$('offers'); box.textContent='';
+    if(!OFFERS.length){ box.appendChild(el('div','empty','No machines match right now. Try again in a minute.')); return; }
     OFFERS.forEach(function(o){
-      var r=el('tr');
-      var a=el('td'); a.appendChild(el('div','gpu',o.gpu_name)); a.appendChild(el('div','sub',o.reliability+'% reliable · '+o.download_mbps+' Mbps down')); r.appendChild(a);
-      r.appendChild(el('td','num',o.gpu_ram_gb+' GB'));
-      r.appendChild(el('td','num',o.cpu_cores+' cores / '+o.ram_gb+' GB'));
-      r.appendChild(el('td',null,o.location||'—'));
-      r.appendChild(el('td','num price',inr(o.price_inr_hr)));
-      var b=el('td'); var btn=el('button','btn btn-pri','Rent'); btn.type='button'; btn.addEventListener('click',function(){ openDialog(o); }); b.appendChild(btn); r.appendChild(b);
-      tb.appendChild(r);
+      var r=el('div','row offer'); var g=el('div','grow');
+      g.appendChild(el('div','t1',o.gpu_name));
+      g.appendChild(el('div','t2',o.gpu_ram_gb+' GB VRAM · '+o.cpu_cores+' cores · '+o.ram_gb+' GB RAM · '+(o.location||'—')+' · '+o.reliability+'% reliable'));
+      r.appendChild(g);
+      var p=el('div','price',inr(o.price_inr_hr)); p.appendChild(el('small',null,' /hr')); r.appendChild(p);
+      var btn=el('button','btn btn-pri btn-sm','Rent'); btn.type='button'; btn.addEventListener('click',function(){ openDialog(o); }); r.appendChild(btn);
+      box.appendChild(r);
     });
   }
 
@@ -234,28 +393,24 @@ td .sub{color:var(--mut);font-size:12.5px}
     var box=$('mine'); box.textContent='';
     if(!MINE.length){ box.appendChild(el('div','empty','You have no machines yet. Pick a GPU below.')); return; }
     MINE.forEach(function(m){
-      var c=el('div','card'); var top=el('div','top');
-      top.appendChild(el('span','name',m.gpu_name+(m.label?' · '+m.label:'')));
-      var cls={running:'run',loading:'load',creating:'load',stopping:'stop',ended:'end',failed:'end'}[m.status]||'end';
+      var live=['running','loading','creating','stopping'].indexOf(m.status)>=0;
+      var r=el('div','row wrapr'); var g=el('div','grow');
+      var t1=el('div','t1',m.gpu_name+(m.label?' · '+m.label:'')+' ');
+      var cls={running:'green',loading:'amber',creating:'amber',stopping:'amber',ended:'dim',failed:'dim'}[m.status]||'dim';
       var word={running:'Running',loading:'Starting',creating:'Starting',stopping:'Stopping',ended:'Ended',failed:'Failed'}[m.status]||m.status;
-      top.appendChild(el('span','pill '+cls,word)); top.appendChild(el('span','sp'));
-      if(['running','loading','creating','stopping'].indexOf(m.status)>=0){
-        var end=el('button','btn btn-red','End machine'); end.type='button'; end.addEventListener('click',function(){ endMachine(m); }); top.appendChild(end);
-      }
-      c.appendChild(top);
-      var kv=el('div','kv');
-      [['Rate',inr(m.price_inr_hr)+'/hr'],['Run time',m.uptime_min+' min'],['Billed so far',inr(m.billed_inr)]].forEach(function(p){ var s=el('span',null,p[0]+' '); s.appendChild(el('b',null,p[1])); kv.appendChild(s); });
-      c.appendChild(kv);
-      if(m.status!=='running' && m.end_reason){ c.appendChild(el('div','kv',reasonText(m.end_reason))); }
+      t1.appendChild(el('span','tag '+cls,word)); g.appendChild(t1);
+      var info=inr(m.price_inr_hr)+'/hr · '+m.uptime_min+' min · billed '+inr(m.billed_inr);
+      if(!live && m.end_reason) info+=' · '+reasonText(m.end_reason);
+      if(m.status==='loading'||m.status==='creating') info+=' · starting up, usually 1 to 5 minutes, not billed until running';
+      g.appendChild(el('div','t2',info)); r.appendChild(g);
+      if(live){ var end=el('button','btn btn-danger btn-sm','End machine'); end.type='button'; end.addEventListener('click',function(){ endMachine(m); }); r.appendChild(end); }
       if(m.ssh){
-        var row=el('div','ssh'); row.appendChild(el('code',null,m.ssh.command));
-        var cp=el('button','btn btn-line','Copy'); cp.type='button';
+        var line=el('div','sshline'); line.appendChild(el('code',null,m.ssh.command));
+        var cp=el('button','btn btn-ghost btn-sm','Copy'); cp.type='button';
         cp.addEventListener('click',function(){ try{ navigator.clipboard.writeText(m.ssh.command).then(function(){toast('Copied');}); }catch(e){ toast('Select and copy the command'); } });
-        row.appendChild(cp); c.appendChild(row);
-      } else if(m.status==='loading'||m.status==='creating'){
-        c.appendChild(el('div','kv','Starting up. This usually takes 1 to 5 minutes. You are not billed until it is running.'));
+        line.appendChild(cp); r.appendChild(line);
       }
-      box.appendChild(c);
+      box.appendChild(r);
     });
   }
 
@@ -268,7 +423,7 @@ td .sub{color:var(--mut);font-size:12.5px}
 
   function loadOffers(){
     return api('/app/compute/offers').then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
-      .catch(function(e){ var tb=$('offers'); tb.textContent=''; var r=el('tr'), td=el('td','empty',e.message); td.colSpan=6; r.appendChild(td); tb.appendChild(r); });
+      .catch(function(e){ var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty',e.message)); });
   }
 
   /* ---- launch dialog ---- */
@@ -291,21 +446,22 @@ td .sub{color:var(--mut);font-size:12.5px}
     $('f-disk').value=STATUS.default_disk_gb; $('f-disk').max=STATUS.max_disk_gb;
     $('f-key').value=store.get('yantra.sshpub')||'';
     $('dgo').disabled=false; $('dgo').textContent='Rent machine';
-    summary(); $('scrim').classList.remove('hide'); $('f-key').focus();
+    summary(); $('scrim').classList.add('on'); $('f-key').focus();
   }
-  function closeDialog(){ $('scrim').classList.add('hide'); picked=null; }
+  function closeDialog(){ $('scrim').classList.remove('on'); picked=null; }
   $('dcancel').addEventListener('click',closeDialog);
   $('scrim').addEventListener('click',function(e){ if(e.target===$('scrim')) closeDialog(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !$('scrim').classList.contains('hide')) closeDialog(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('scrim').classList.contains('on')) closeDialog(); });
   $('f-disk').addEventListener('input',summary);
   $('dlg').addEventListener('submit',function(e){
     e.preventDefault(); if(!picked) return;
     var key=$('f-key').value.trim();
     if(/PRIVATE KEY/i.test(key)){ $('derr').textContent='That looks like a private key. Never paste it. Paste the public key (the .pub file).'; return; }
+    if(!/^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp\d+) /.test(key)){ $('derr').textContent='Paste the whole line from your .pub file. It starts with ssh-ed25519 or ssh-rsa (not SHA256:...).'; return; }
     var go=$('dgo'); go.disabled=true; go.textContent='Starting…'; $('derr').textContent='';
     store.set('yantra.sshpub',key);
     api('/app/compute/instances',{method:'POST',body:{offer_id:picked.offer_id,image:$('f-image').value,disk_gb:parseInt($('f-disk').value,10)||STATUS.default_disk_gb,label:$('f-label').value,ssh_key:key}})
-      .then(function(){ closeDialog(); toast('Machine requested. It shows below once it starts.'); loadMine(); refreshWallet(); })
+      .then(function(){ closeDialog(); toast('Machine requested. It shows in Your machines once it starts.'); loadMine(); refreshWallet(); })
       .catch(function(err){
         go.disabled=false; go.textContent='Rent machine'; $('derr').textContent=err.message;
         if(err.type==='offer_gone') loadOffers();

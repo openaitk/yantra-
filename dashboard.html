@@ -320,7 +320,7 @@ main{padding:30px 0 80px}
         <button data-view="billing" onclick="showView('billing')">Billing</button>
         <button data-view="usage" onclick="showView('usage')">Usage</button>
         <button data-view="team" onclick="showView('team')">Team</button>
-        <button onclick="location.href='compute.html'">GPU compute <span style="font-size:11px;color:var(--saffron);font-weight:600">Beta</span></button>
+        <button onclick="location.href='compute.html'">GPU compute</button>
       </nav>
       <div class="spacer"></div>
       <div class="bal-pill"><span class="lbl">Balance</span><span class="amt" id="top-balance">₹0.00</span></div>
@@ -1374,7 +1374,7 @@ main{padding:30px 0 80px}
     $('auth-screen').classList.add('hide');
     $('app-screen').classList.remove('hide');
     loadMe().then(function(){ return loadOverviewStats(); }).then(function(){ return loadKeys().catch(function(){}); })
-      .then(function(){ showView('overview'); handleInvite(); if(FIRST_RUN){ FIRST_RUN=false; if(!KEYS.some(function(k){return !k.revoked;})){ openCreateKey(); $('ck-name').value='My first key'; } } })
+      .then(function(){ showView(/^#(keys|billing|usage|team)$/.test(location.hash)?location.hash.slice(1):'overview'); handleInvite(); if(FIRST_RUN){ FIRST_RUN=false; if(!KEYS.some(function(k){return !k.revoked;})){ openCreateKey(); $('ck-name').value='My first key'; } } })
       .catch(function(e){
         // token invalid/expired → back to auth
         if(e.status===401){ store.del('yantra.jwt'); showAuth(); }
