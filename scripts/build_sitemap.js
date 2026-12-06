@@ -10,12 +10,26 @@ const SKIP = new Set(['dashboard.html', 'admin.html', '404.html', 'workspace-emb
 const files = [];
 for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html') && !SKIP.has(f)) files.push(f);
 if (fs.existsSync(path.join(ROOT, 'models'))) for (const f of fs.readdirSync(path.join(ROOT, 'models'))) if (f.endsWith('.html')) files.push('models/' + f);
-const isStub = (f) => { try { const h = fs.readFileSync(path.join(ROOT, f), 'utf8').slice(0, 1500); return /name="robots"\s+content="[^"]*noindex/i.test(h) || /http-equiv="refresh"/i.test(h); } catch { return false; } };
+// Pages named in scripts/sitemap-hold.txt (one file per line) stay out of the sitemap until you are ready to publish them.
+const HOLD = new Set(fs.existsSync(path.join(__dirname, 'sitemap-hold.txt')) ? fs.readFileSync(path.join(__dirname, 'sitemap-hold.txt'), 'utf8').split(/\r?\n/).map((x) => x.trim()).filter((x) => x && !x.startsWith('#')) : []);
+const urlOf = (f) => f === 'index.html' ? SITE + '/' : f === 'models/index.html' ? SITE + '/models/' : SITE + '/' + f;
+// Only list a page that can be indexed as itself: no noindex, no redirect stub, and its canonical points at its own URL.
+const isStub = (f) => {
+  if (HOLD.has(f)) return true;
+  try {
+    const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const head = h.slice(0, 3000);
+    if (/name="robots"\s+content="[^"]*noindex/i.test(head) || /http-equiv="refresh"/i.test(head)) return true;
+    const c = (h.match(/<link rel="canonical" href="(.*?)"/) || [])[1];
+    return !!c && c !== urlOf(f);
+  } catch { return false; }
+};
 for (let i = files.length - 1; i >= 0; i--) if (isStub(files[i])) files.splice(i, 1);
 const today = new Date().toISOString().slice(0, 10);
 const lastmod = (f) => { try { const d = execSync(`git log -1 --format=%cs -- "${f}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); return d || today; } catch { return today; } };
 const meta = (f) => {
   if (f === 'index.html') return ['', 'weekly', '1.0'];
+  if (f === 'models/index.html') return ['models/', 'weekly', '0.9'];
   if (f === 'guides.html' || f === 'models.html') return [f, 'weekly', '0.8'];
   if (f === 'status.html') return [f, 'daily', '0.4'];
   if (f.startsWith('models/')) return [f, 'weekly', '0.7'];
