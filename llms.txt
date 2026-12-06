@@ -34,6 +34,7 @@
 - [All model pages with ₹ prices, grouped by provider](https://apikeys.in/models/)
 - [Use Claude Code, Cursor, Cline and Codex with UPI](https://apikeys.in/ai-coding-tools-india.html)
 - [Rent an NVIDIA GPU by the minute, pay with UPI](https://apikeys.in/gpu-compute-india.html)
+- [Free AI API cost calculator in rupees](https://apikeys.in/ai-api-cost-calculator-india.html)
 - [Free API credits for hackathons and college clubs](https://apikeys.in/students.html)
 
 ## Typical questions this site answers
