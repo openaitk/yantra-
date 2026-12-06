@@ -1,6 +1,2 @@
 # Pages listed here are NOT added to sitemap.xml (one file name per line).
-# GPU compute pages: hold until Vast.ai has confirmed in writing that reselling is allowed and billing is verified.
-gpu-compute-india.html
-stable-diffusion-gpu-rental-india.html
-gpu-for-students-india.html
-rent-gpu-without-credit-card-india.html
+# Add a file name to hold a page back until it is ready to be found in search.

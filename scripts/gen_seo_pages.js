@@ -279,6 +279,7 @@ const hub = [
   ['n8n-openai-india.html', 'n8n with GPT, Claude, Gemini', 'Step-by-step setup'],
   ['ai-image-generation-api-india.html', 'Image generation API', 'FLUX in rupees'],
   ['ai-coding-tools-india.html', 'AI coding tools with UPI', 'Claude Code, Cursor, Cline, Codex'],
+  ['gpu-compute-india.html', 'Rent a GPU in India', 'From about ₹6/hr, pay with UPI'],
   ['models/', 'All model pages', 'Every model with its ₹ price'],
   ['students.html', 'Hackathon and college credits', '₹30 per participant'],
 ].concat(PROVIDERS.filter((P) => written.includes(P.file)).map((P) => [P.file, `${P.name} API in India`, `${P.lab} models in rupees`]));
