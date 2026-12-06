@@ -158,7 +158,7 @@ write({
 <h2>Cheapest models right now</h2><p>Ranked by a blended price (60% input, 40% output) among models that are live today:</p>${table(byCost.slice(0, 12))}
 ${HOW}`,
   faq: [['What is the price of the GPT API in rupees?', `On Yantra, GPT-5.5 costs ${inr(info('openai/gpt-5.5') ? info('openai/gpt-5.5').inr.in : 0)} per 1M input tokens and ${inr(info('openai/gpt-5.5') ? info('openai/gpt-5.5').inr.out : 0)} per 1M output tokens. Cheaper GPT models are listed above.`], ['Are these prices final?', 'Prices follow the upstream providers and can change. This page is regenerated from the live catalogue; the models page always shows current prices.'], ['Is GST included?', 'Prices shown are per-token prices. Check the checkout screen for the final payable amount when you top up.'], ...COMMON_FAQ],
-  related: [['cheapest-llm-api-india.html', 'Cheapest LLM APIs in India', 'Ranked by cost'], ['openai-api-india.html', 'OpenAI API in India', 'Pay with UPI'], ['claude-api-india.html', 'Claude API in India', 'Pay with UPI']],
+  related: [['ai-api-cost-calculator-india.html', 'AI API cost calculator', 'Work out your monthly bill'], ['cheapest-llm-api-india.html', 'Cheapest LLM APIs in India', 'Ranked by cost'], ['openai-api-india.html', 'OpenAI API in India', 'Pay with UPI'], ['claude-api-india.html', 'Claude API in India', 'Pay with UPI']],
 });
 
 // ── cheapest ─────────────────────────────────────────────────────────────────
@@ -176,8 +176,94 @@ write({
 <h2>Let Yantra pick for you</h2><p>Set the model to <span style="font-family:var(--fm)">auto:cheap</span> to route to a low-cost model, or <span style="font-family:var(--fm)">auto:reasoning</span> for harder work. If a provider is busy or down, the request is retried on another host automatically.</p>${code('auto:cheap')}
 ${HOW}`,
   faq: [['What is the cheapest AI API for students in India?', `Among live models, the lowest-cost is ${info(c10[0]).label} at ${inr(info(c10[0]).inr.in)} per 1M input tokens. With UPI you can start from ₹10.`], ['Is there a free AI API in India?', 'Free tiers from the model providers often need an international account. On Yantra there is no subscription, and you only pay per token with a minimum top-up of ₹10.'], ...COMMON_FAQ],
-  related: [['llm-api-pricing-india.html', 'LLM API pricing in India', 'Popular models in ₹'], ['deepseek-api-india.html', 'DeepSeek API in India', 'Low-cost reasoning'], ['models.html', 'All models', 'Search by price']],
+  related: [['ai-api-cost-calculator-india.html', 'AI API cost calculator', 'Work out your monthly bill'], ['llm-api-pricing-india.html', 'LLM API pricing in India', 'Popular models in ₹'], ['deepseek-api-india.html', 'DeepSeek API in India', 'Low-cost reasoning'], ['models.html', 'All models', 'Search by price']],
 });
+
+// ── cost calculator (interactive; prices come from the same catalogue as every other page) ──────────
+{
+  const calcRows = live().map((id) => { const m = info(id); return { id, label: m.label, provider: String(m.provider || ''), pin: m.inr.in, pout: m.inr.out, page: hasPage(id) ? 'models/' + slug(id) + '.html' : '' }; });
+  const monthly = (r, reqs, tin, tout, days) => days * reqs * (tin * r.pin + tout * r.pout) / 1e6;
+  const chat = calcRows.map((r) => ({ r, c: monthly(r, 500, 800, 300, 30) })).sort((a, b) => a.c - b.c);
+  const cheapest = chat[0];
+  const gpt = calcRows.find((r) => r.id === 'openai/gpt-5.5') || calcRows.find((r) => /^openai\//.test(r.id));
+  const gptCost = gpt ? monthly(gpt, 500, 800, 300, 30) : null;
+  const staticRows = chat.slice(0, 12).map(({ r, c }) => `<tr><td>${r.page ? `<a href="${r.page}" style="color:var(--cyan);text-decoration:none">${esc(r.label)}</a>` : esc(r.label)}</td><td class="n">${inr(r.pin)}</td><td class="n">${inr(r.pout)}</td><td class="n">${inr(Math.round(c))}</td></tr>`).join('');
+  const data = JSON.stringify(calcRows.map((r) => [r.label, r.provider, r.pin, r.pout, r.page])).replace(/</g, '\\u003c');
+  const widget = `<style>
+.calc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:10px 0 18px}
+.calc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.calc label{display:block;font-size:12px;color:var(--text3);margin-bottom:4px}
+.calc input,.calc select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg,#fff);color:var(--text);font:inherit;font-size:14px}
+.calc .sum{margin:14px 0 4px;font-size:15px;color:var(--text)}
+.calc .more{margin-top:8px;background:none;border:1px solid var(--border);border-radius:9px;padding:7px 12px;color:var(--text2);cursor:pointer;font:inherit;font-size:13px}
+.calc td.n,.calc th.n{text-align:right;white-space:nowrap}
+</style>
+<div class="calc" id="calc">
+  <div class="g">
+    <div><label for="c-pre">What are you building?</label><select id="c-pre"><option value="800,300,500">Support chatbot</option><option value="4000,500,300">Document Q&amp;A (RAG)</option><option value="6000,1200,200">Coding assistant</option><option value="3000,400,1000">Summariser</option><option value="custom">Custom</option></select></div>
+    <div><label for="c-req">Requests per day</label><input id="c-req" type="number" min="1" value="500"></div>
+    <div><label for="c-in">Input tokens per request</label><input id="c-in" type="number" min="1" value="800"></div>
+    <div><label for="c-out">Output tokens per request</label><input id="c-out" type="number" min="1" value="300"></div>
+    <div><label for="c-days">Days per month</label><input id="c-days" type="number" min="1" max="31" value="30"></div>
+    <div><label for="c-q">Filter models</label><input id="c-q" type="search" placeholder="gpt, claude, gemini, deepseek"></div>
+  </div>
+  <p class="sum" id="c-sum" aria-live="polite"></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th class="n">Per request</th><th class="n">Per month</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th></tr></thead><tbody id="c-body"></tbody></table></div>
+  <button class="more" id="c-more" type="button">Show all models</button>
+</div>
+<script>
+(function(){
+  var D=${data}, all=false;
+  function $(i){return document.getElementById(i);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function rs(n){n=Number(n);var d=n>=100?0:(n>=1?2:3);return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function render(){
+    var rq=+$('c-req').value||0,ti=+$('c-in').value||0,to=+$('c-out').value||0,dy=+$('c-days').value||0,q=$('c-q').value.toLowerCase().trim();
+    var rows=D.map(function(r){var per=(ti*r[2]+to*r[3])/1e6;return {n:r[0],p:r[1],a:r[2],b:r[3],u:r[4],per:per,mo:per*rq*dy};}).sort(function(x,y){return x.mo-y.mo;});
+    if(q) rows=rows.filter(function(r){return (r.n+' '+r.p).toLowerCase().indexOf(q)>-1;});
+    if(!rows.length){$('c-body').innerHTML='<tr><td colspan="5">No model matches that filter.</td></tr>';$('c-sum').textContent='';$('c-more').style.display='none';return;}
+    var shown=(all||q)?rows:rows.slice(0,12);
+    $('c-body').innerHTML=shown.map(function(r){var nm=r.u?'<a href="'+r.u+'" style="color:var(--cyan);text-decoration:none">'+esc(r.n)+'</a>':esc(r.n);return '<tr><td>'+nm+'</td><td class="n">'+rs(r.per)+'</td><td class="n"><b>'+rs(r.mo)+'</b></td><td class="n">'+rs(r.a)+'</td><td class="n">'+rs(r.b)+'</td></tr>';}).join('');
+    var lo=rows[0],hi=rows[rows.length-1];
+    $('c-sum').innerHTML='Cheapest here: <b>'+esc(lo.n)+'</b> at about <b>'+rs(lo.mo)+'</b> a month. Most expensive: '+esc(hi.n)+' at about '+rs(hi.mo)+'.';
+    $('c-more').style.display=(all||q||rows.length<=12)?'none':'inline-block';
+  }
+  $('c-pre').addEventListener('change',function(){var v=this.value;if(v!=='custom'){var a=v.split(',');$('c-in').value=a[0];$('c-out').value=a[1];$('c-req').value=a[2];}render();});
+  ['c-req','c-in','c-out','c-days','c-q'].forEach(function(i){$(i).addEventListener('input',function(){if(i!=='c-q'&&i!=='c-days')$('c-pre').value='custom';render();});});
+  $('c-more').addEventListener('click',function(){all=true;render();});
+  render();
+})();
+</script>`;
+  const webAppLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'AI API cost calculator in rupees', url: `${SITE}/ai-api-cost-calculator-india.html`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, publisher: { '@type': 'Organization', name: 'Yantra AI', url: SITE } })}</script>`;
+  write({
+    file: 'ai-api-cost-calculator-india.html', h1: 'AI API cost calculator in ₹',
+    title: 'AI API Cost Calculator in ₹ (GPT, Claude, Gemini) | Yantra AI',
+    desc: `Work out your monthly AI API bill in rupees. Enter requests and tokens per day and compare GPT, Claude, Gemini and DeepSeek. Free. Updated ${TODAY}.`,
+    lead: 'Type in how many requests your app makes and how long they are. The table shows what each model would cost per request and per month, in Indian rupees, using the live Yantra price list.',
+    body: `${widget}
+${webAppLd}
+<script src="/assets/yk.js" defer></script>
+<h2>A worked example</h2>
+<p>A support chatbot that handles 500 conversations a day, with about 800 tokens going in and 300 coming out each time, costs about <b>${inr(Math.round(cheapest.c))} a month</b> on ${esc(cheapest.r.label)}${gpt && gptCost ? `, or about <b>${inr(Math.round(gptCost))} a month</b> on ${esc(gpt.label)}` : ''}. The model you pick changes the bill far more than the traffic does.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th><th class="n">That chatbot, per month</th></tr></thead><tbody>${staticRows}</tbody></table></div>
+<h2>How to read the numbers</h2>
+<ul><li><b>Input tokens</b> are everything you send: the system prompt, the chat history and any documents. <b>Output tokens</b> are what the model writes back. Output usually costs several times more per token.</li>
+<li>As a rough guide, 1,000 tokens is about 750 English words. Hindi, Marathi and other Indian languages often use noticeably more tokens for the same meaning, so test with your own text.</li>
+<li>Long chat histories and retrieved documents grow your input tokens on every request. That is where most surprise bills come from.</li></ul>
+<h2>Keep the bill down</h2>
+<ul><li>Use a small model for simple work such as classification and short answers, and a larger one only for hard tasks.</li>
+<li>Cap <span style="font-family:var(--fm)">max_tokens</span> so an answer cannot run on.</li>
+<li>Set a spending limit on each API key in your dashboard, so a bug cannot burn your balance.</li></ul>
+${HOW}`,
+    faq: [
+      ['How do I estimate my AI API cost?', 'Multiply your requests per month by the tokens in each request, split into input and output, then apply the price per 1M tokens for each. The calculator above does exactly this for every model at once.'],
+      ['Does the calculator use real prices?', `Yes. The prices come from the live Yantra catalogue and were last updated on ${TODAY}. Prices can change when providers change theirs, and each model page shows the current figure.`],
+      ['Can I pay for these models with UPI?', 'Yes. You top up a rupee balance with UPI from ₹10 and pay per token from it. No international card is needed.'],
+      ['Why are output tokens more expensive?', 'Writing text costs the provider more compute than reading it, so most providers charge several times more per output token than per input token.'],
+    ],
+    related: [['cheapest-llm-api-india.html', 'Cheapest LLM APIs in India', 'Ranked by cost'], ['llm-api-pricing-india.html', 'LLM API pricing in India', 'Popular models in ₹'], ['models.html', 'All models', 'Search by price']],
+  });
+}
 
 // ── OpenAI alternative / OpenRouter alternative ──────────────────────────────
 write({
@@ -279,6 +365,7 @@ const hub = [
   ['n8n-openai-india.html', 'n8n with GPT, Claude, Gemini', 'Step-by-step setup'],
   ['ai-image-generation-api-india.html', 'Image generation API', 'FLUX in rupees'],
   ['ai-coding-tools-india.html', 'AI coding tools with UPI', 'Claude Code, Cursor, Cline, Codex'],
+  ['ai-api-cost-calculator-india.html', 'AI API cost calculator', 'Monthly bill in ₹'],
   ['gpu-compute-india.html', 'Rent a GPU in India', 'From about ₹6/hr, pay with UPI'],
   ['models/', 'All model pages', 'Every model with its ₹ price'],
   ['students.html', 'Hackathon and college credits', '₹30 per participant'],
