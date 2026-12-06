@@ -31,6 +31,9 @@
 - [Use GPT, Claude and Gemini in n8n](https://apikeys.in/n8n-openai-india.html)
 - [Image generation API (FLUX) in India](https://apikeys.in/ai-image-generation-api-india.html)
 - [Video, voice, speech-to-text and embedding models with live ₹ prices](https://apikeys.in/models.html#media)
+- [All model pages with ₹ prices, grouped by provider](https://apikeys.in/models/)
+- [Use Claude Code, Cursor, Cline and Codex with UPI](https://apikeys.in/ai-coding-tools-india.html)
+- [Free API credits for hackathons and college clubs](https://apikeys.in/students.html)
 
 ## Typical questions this site answers
 

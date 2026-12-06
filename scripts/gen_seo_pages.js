@@ -131,7 +131,7 @@ for (const P of PROVIDERS) {
   const cheap = ids[0], top = ids[ids.length - 1];
   write({
     file: P.file, h1: P.h1,
-    title: `${P.name} API in India — Pay in ₹ with UPI, No Dollar Card | Yantra AI`,
+    title: `${P.name} API in India: Pay in ₹ with UPI | Yantra AI`,
     desc: `Use ${P.name} models from India and pay in rupees with UPI. ${ids.length} ${P.name} models from ${inr(info(cheap).inr.in)} per 1M input tokens. OpenAI-compatible API, ₹10 minimum top-up.`,
     lead: P.intro,
     body: `<h2>${P.name} models and prices in ₹</h2><p>${ids.length} ${P.name} ${ids.length === 1 ? 'model is' : 'models are'} available, sorted from cheapest to most expensive. Prices are per 1 million tokens, and include everything: there is no separate fee.</p>${table(ids)}
@@ -149,7 +149,7 @@ const popular = ['openai/gpt-5.5', 'openai/gpt-4o-mini', 'openai/gpt-6.1-sol', '
 const byCost = live().sort((a, b) => blended(a) - blended(b));
 write({
   file: 'llm-api-pricing-india.html', h1: 'LLM API pricing in India (₹ per 1M tokens)',
-  title: 'LLM API Pricing in India — GPT, Claude, Gemini, DeepSeek in ₹ | Yantra AI',
+  title: 'LLM API Pricing in India (₹): GPT, Claude, Gemini | Yantra AI',
   desc: `Current price of GPT, Claude, Gemini, DeepSeek and more in Indian rupees per 1M tokens, pay with UPI. ${live().length}+ models compared. Updated ${TODAY}.`,
   lead: 'Most AI API prices are published in US dollars. This page shows what popular models cost in Indian rupees through Yantra AI, per 1 million input and output tokens, so you can compare before you build.',
   body: `<h2>Popular models</h2>${table(popular)}
@@ -167,7 +167,7 @@ const reqs = (id) => Math.floor(10000 / ((800 * info(id).inr.in + 300 * info(id)
 const per100 = (id) => Math.floor(100 / ((800 * info(id).inr.in + 300 * info(id).inr.out) / 1e6));
 write({
   file: 'cheapest-llm-api-india.html', h1: 'Cheapest LLM APIs in India',
-  title: 'Cheapest LLM API in India (₹) — Low-Cost GPT, DeepSeek, Gemini | Yantra AI',
+  title: 'Cheapest LLM API in India (₹ per 1M tokens) | Yantra AI',
   desc: `The cheapest AI models you can use from India, ranked by price in rupees. See how many requests ₹100 buys. Pay with UPI from ₹10. Updated ${TODAY}.`,
   lead: 'If you are building a side project, a student app or a high-volume pipeline, the model you pick decides your bill. Here are the lowest-cost models available through Yantra, with a simple measure: how many typical requests ₹100 buys.',
   body: `<h2>Ranked by price</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Requests for ₹100</th></tr></thead><tbody>${c10.map((id) => `<tr><td>${hasPage(id) ? `<a href="models/${slug(id)}.html" style="color:var(--cyan);text-decoration:none">${esc(info(id).label)}</a>` : esc(info(id).label)}<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">${esc(id)}</div></td><td class="n">${inr(info(id).inr.in)}</td><td class="n">${inr(info(id).inr.out)}</td><td class="n">~${per100(id).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>
@@ -182,7 +182,7 @@ ${HOW}`,
 // ── OpenAI alternative / OpenRouter alternative ──────────────────────────────
 write({
   file: 'openai-alternative-india.html', h1: 'OpenAI API alternative for India — UPI billing, one key',
-  title: 'OpenAI API Alternative for India — Pay in ₹ with UPI | Yantra AI',
+  title: 'OpenAI API Alternative for India (UPI, ₹) | Yantra AI',
   desc: 'Looking for an OpenAI API alternative in India? Yantra AI is an OpenAI-compatible gateway: UPI billing in rupees, GPT, Claude, Gemini and more with one API key.',
   lead: 'You may not want to leave OpenAI’s models. The usual blocker for developers in India is payment and billing, not quality. Yantra keeps the OpenAI-style API and fixes the payment and multi-model parts.',
   body: `<h2>What changes, and what does not</h2><div class="scroll"><table><thead><tr><th></th><th>Direct from OpenAI</th><th>Through Yantra AI</th></tr></thead><tbody>
@@ -222,7 +222,7 @@ write({
 // ── n8n ──────────────────────────────────────────────────────────────────────
 write({
   file: 'n8n-openai-india.html', h1: 'Use OpenAI, Claude and Gemini in n8n from India (with UPI)',
-  title: 'n8n OpenAI Credential Setup for India — Pay with UPI | Yantra AI',
+  title: 'n8n OpenAI Credential Setup for India (UPI) | Yantra AI',
   desc: 'Step-by-step: connect n8n to GPT, Claude, Gemini and 350+ models using one Yantra API key and a custom base URL. Pay in rupees with UPI.',
   lead: 'n8n’s OpenAI nodes let you point at any OpenAI-compatible API. That means you can run GPT, Claude, Gemini or DeepSeek in your n8n workflows from India with one key and rupee billing.',
   body: `<h2>Steps</h2><ol class="l">
@@ -252,7 +252,7 @@ if (imgIds.length) {
   const rows = imgIds.map((id) => { const m = IMG.IMAGE_MODELS[id]; return `<tr><td>${esc(m.label)}<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">${esc(id)}</div></td><td class="n">${inr(Math.round(IMG.pricePaise(m, 1024, 1024, 1)) / 100)}</td></tr>`; }).join('');
   write({
     file: 'ai-image-generation-api-india.html', h1: 'AI image generation API in India — FLUX, pay in ₹ with UPI',
-    title: 'AI Image Generation API India — FLUX in ₹, Pay with UPI | Yantra AI',
+    title: 'AI Image Generation API India: FLUX in ₹, UPI | Yantra AI',
     desc: `Generate images with FLUX through an OpenAI-style API. From ${inr(Math.round(IMG.pricePaise(IMG.IMAGE_MODELS[imgIds[0]], 1024, 1024, 1)) / 100)} per 1024×1024 image. Pay with UPI, no dollar card.`,
     lead: 'The same Yantra key that calls chat models can generate images. The endpoint follows the OpenAI images API, so existing tools and SDKs work, and you pay per image in rupees.',
     body: `<h2>Image models and prices</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Per 1024×1024 image</th></tr></thead><tbody>${rows}</tbody></table></div><p style="font-size:13px">Some models scale with image size. You are charged only when an image is returned.</p>
@@ -278,14 +278,17 @@ const hub = [
   ['cheapest-llm-api-india.html', 'Cheapest LLM APIs', 'Ranked by price'],
   ['n8n-openai-india.html', 'n8n with GPT, Claude, Gemini', 'Step-by-step setup'],
   ['ai-image-generation-api-india.html', 'Image generation API', 'FLUX in rupees'],
+  ['ai-coding-tools-india.html', 'AI coding tools with UPI', 'Claude Code, Cursor, Cline, Codex'],
+  ['models/', 'All model pages', 'Every model with its ₹ price'],
+  ['students.html', 'Hackathon and college credits', '₹30 per participant'],
 ].concat(PROVIDERS.filter((P) => written.includes(P.file)).map((P) => [P.file, `${P.name} API in India`, `${P.lab} models in rupees`]));
 write({
   file: 'guides.html', h1: 'Guides: using AI APIs in India',
-  title: 'AI API Guides for India — Pricing, Setup and Comparisons | Yantra AI',
+  title: 'AI API Guides for India: Pricing and Setup | Yantra AI',
   desc: 'Guides for developers in India: AI API pricing in ₹, paying with UPI, n8n setup, OpenAI and OpenRouter alternatives, and model-by-model pages.',
   lead: 'Practical pages for building with AI models from India: what things cost in rupees, how to pay with UPI, and how to connect popular tools.',
   body: `<div class="alts">${hub.map(([h, t, s]) => `<a class="alt" href="${h}"><span class="alt-n">${esc(t)}</span><span class="alt-p">${esc(s)}</span></a>`).join('')}</div>
-<h2>Browse every model</h2><p>The <a href="models.html">models page</a> lists 350+ models with live rupee pricing, and each major model has its own page with an example and a cost estimate.</p>`,
+<h2>Browse every model</h2><p>The <a href="models.html">models page</a> lists 350+ models with live rupee pricing, and each major model has its own page with an example and a cost estimate. See the <a href="models/">full list of model pages</a>.</p>`,
   faq: [], related: [['docs.html', 'API documentation', 'Endpoints, routing, errors'], ['status.html', 'System status', 'Live provider health']],
 });
 // hub breadcrumb is fine; sitemap entries

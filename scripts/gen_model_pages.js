@@ -92,7 +92,8 @@ function page(id, m, all) {
   const twin = canonicalTwinOf(id, m, all);
   const url = `${SITE}/models/${s}.html`;
   const canonical = twin ? `${SITE}/models/${slug(twin)}.html` : url;
-  const title = `${m.label} API Price in India (₹) — Pay with UPI | Yantra AI`;
+  let title = `${m.label} API Price in India (₹) — Pay with UPI | Yantra AI`;
+  if (title.length > 62) title = `${m.label} API Price in India (₹) | Yantra AI`;   // keeps it from being cut off in search results
   const words = wordsPerTenRupees(m.inr.out);
   const { cheaper, stronger } = pick(all, id, m);
 
@@ -281,7 +282,9 @@ print(response.choices[0].message.content)</pre>
 fs.mkdirSync(OUT, { recursive: true });
 const all = Object.entries(MODELS)
   .filter(([id]) => !id.startsWith('local/'))     // self-hosted: no price to rank on
-  .map(([id]) => [id, getModel(id)]);             // getModel applies the live margin
+  .map(([id]) => [id, getModel(id)])              // getModel applies the live margin
+  // Models not yet tested live (unverifiedDeploy) get no new page; existing pages are never deleted.
+  .filter(([, m]) => !m || !m.unverifiedDeploy);
 
 let n = 0;
 for (const [id, m] of all) {
@@ -297,3 +300,79 @@ const urls = all.map(([id]) =>
   `    <priority>0.7</priority>\n  </url>`).join('\n');
 if (!process.env.SITE_DIR) fs.writeFileSync(path.join(__dirname, 'model_sitemap_entries.xml'), urls);
 console.log('wrote model_sitemap_entries.xml');
+
+// ── models/index.html: a plain, crawlable list of every model page ───────────────
+// models.html loads its list with JavaScript, which search engines do not follow to the individual pages.
+try {
+  const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const items = [];
+  for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.html') && x !== 'index.html').sort()) {
+    const t = fs.readFileSync(path.join(OUT, f), 'utf8');
+    if (/name="robots"\s+content="[^"]*noindex/i.test(t.slice(0, 1500)) || /http-equiv="refresh"/i.test(t.slice(0, 1500))) continue;
+    const can = (t.match(/<link rel="canonical" href="(.*?)"/) || [])[1];
+    if (can !== `${SITE}/models/${f}`) continue;                        // twins point to another page
+    const ld = [...t.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } });
+    const prod = ld.find((o) => o && o['@type'] === 'Product');
+    if (!prod) continue;
+    const desc = ((t.match(/<meta name="description" content="(.*?)"/) || [])[1] || '').replace(/&amp;/g, '&');
+    const pm = desc.match(/costs (\S+) per 1M input tokens and (\S+) per 1M output/);
+    items.push({ file: f, name: prod.name, brand: (prod.brand && prod.brand.name) || 'Other', pin: pm ? pm[1] : '', pout: pm ? pm[2] : '' });
+  }
+  const groups = {};
+  for (const it of items) (groups[it.brand] = groups[it.brand] || []).push(it);
+  const siteDir = SITE_DIR;
+  let css = '';
+  try { css = fs.readFileSync(path.join(siteDir, 'ai-api-without-credit-card.html'), 'utf8').split('<style>')[1].split('</style>')[0]; } catch { /* page missing: unstyled list */ }
+  css += '.prov{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 6px}.m{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:11px 13px;text-decoration:none;display:block}.m:hover{border-color:var(--cyan)}.m b{display:block;font-family:var(--fd);font-size:14.5px;color:var(--text);margin-bottom:2px}.m span{font-family:var(--fm);font-size:11.5px;color:var(--text2)}.wrap{max-width:900px}';
+  const brands = Object.keys(groups).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  const title = 'All AI Model Pages with Prices in ₹ | Yantra AI';
+  const desc = `Every AI model on Yantra AI with its price in Indian rupees per 1M tokens: ${items.length} model pages from ${brands.length} providers. Pay with UPI.`;
+  const ldList = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: `${SITE}/models/`, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/models/${it.file}`, name: it.name })) } };
+  const ldBc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Models', item: `${SITE}/models.html` }, { '@type': 'ListItem', position: 3, name: 'All model pages', item: `${SITE}/models/` }] };
+  const sections = brands.map((b) => `<h2>${esc(b)}</h2><div class="prov">${groups[b].sort((x, y) => x.name.toLowerCase().localeCompare(y.name.toLowerCase())).map((it) => `<a class="m" href="${it.file}"><b>${esc(it.name)}</b><span>${esc(it.pin)} in / ${esc(it.pout)} out per 1M</span></a>`).join('')}</div>`).join('');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}/models/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All AI model pages with prices in ₹">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}/models/">
+<meta property="og:image" content="${SITE}/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+${JSON.stringify(ldList, null, 1)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(ldBc, null, 1)}
+</script>
+<style>${css}</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">य</span><span class="bn">Yantra <span>AI</span></span></a>
+</div></div>
+<main><div class="wrap">
+  <div class="crumb"><a href="../index.html">Home</a> › <a href="../models.html">Models</a> › All model pages</div>
+  <h1>All AI model pages with prices in ₹</h1>
+  <p class="lead">${items.length} models from ${brands.length} providers. Each page shows the price per 1M input and output tokens in Indian rupees, the context size and a cost estimate. Pay with UPI from ₹10.</p>
+  <a class="cta" href="../models.html">Search and filter all 350+ models →</a>
+  ${sections}
+  <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Yantra AI is an independent gateway and is not affiliated with or endorsed by the model providers listed. Names are used only to describe compatibility. Prices are per 1M tokens and change when providers change theirs; the models page shows live prices.</p>
+</div></main>
+<footer><div class="wrap">
+  <a href="../index.html">Home</a> · <a href="../models.html">Models</a> · <a href="../guides.html">Guides</a> · <a href="../docs.html">Docs</a> · <a href="../status.html">Status</a> · <a href="../legal/terms.html">Terms</a>
+  <div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div>
+</div></footer>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(OUT, 'index.html'), html);
+  console.log(`wrote models/index.html: ${items.length} models, ${brands.length} providers`);
+} catch (e) { console.error('models directory skipped:', e.message); }
