@@ -104,6 +104,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Pricing guide: https://apikeys.in/llm-api-pricing-india.html
 - Cheapest models: https://apikeys.in/cheapest-llm-api-india.html
 - Cost calculator: https://apikeys.in/ai-api-cost-calculator-india.html
+- Monthly AI API price report: https://apikeys.in/ai-api-price-report-india.html
 - How to choose a gateway: https://apikeys.in/best-llm-api-gateway-india.html
 - OpenRouter alternative: https://apikeys.in/openrouter-alternative-india.html
 - OpenAI alternative: https://apikeys.in/openai-alternative-india.html

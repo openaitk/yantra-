@@ -374,7 +374,8 @@ function seedDefault(){
       activeFile: 'index.html',
       openTabs: ['index.html', 'style.css', 'script.js'],
       files: {
-        'index.html': '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>My first site</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <main>\n    <h1>Hello from Yantra Workspace</h1>\n    <p>Edit the code, or ask the AI on the right to change it. The preview updates live.</p>\n    <button id="btn">Clicked 0 times</button>\n  </main>\n  <script src="script.js"><\/script>\n</body>\n</html>\n',
+        'index.html': '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>My first site</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <main>\n    <h1>Hello from Yantra Workspace</h1>\n    <p>Edit the code, or ask the AI on the right to change it. The preview updates live.</p>\n    <button id="btn">Clicked 0 times</button>\n  </main>\n  <script src="script.js"><\/script>\n<script src="/assets/yk.js" defer></script>
+</body>\n</html>\n',
         'style.css': 'body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#0f1e33;color:#fff;text-align:center}\nmain{padding:24px;max-width:520px}\nh1{font-size:2rem;margin:0 0 .5rem}\np{opacity:.8;line-height:1.6}\nbutton{margin-top:1rem;padding:.7rem 1.2rem;border:0;border-radius:10px;background:#00d4ff;color:#06202e;font-weight:700;font-size:1rem;cursor:pointer}\n',
         'script.js': "var n = 0;\ndocument.getElementById('btn').addEventListener('click', function(){\n  n++;\n  this.textContent = 'Clicked ' + n + (n === 1 ? ' time' : ' times');\n  console.log('button clicked', n);\n});\nconsole.log('script loaded');\n"
       }

@@ -71,6 +71,7 @@ ${rel}
   <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Prices are in Indian rupees per 1M tokens, taken from the live Yantra catalogue on ${TODAY}, and can change. Yantra AI is an independent gateway and is not affiliated with or endorsed by OpenAI, Anthropic, Google, DeepSeek or any other provider named here. Product names are used only to describe compatibility.</p>
 </div></main>
 <footer><div class="wrap"><a href="index.html">Home</a> · <a href="models.html">Models</a> · <a href="guides.html">Guides</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="docs.html">Docs</a> · <a href="status.html">Status</a> · <a href="legal/terms.html">Terms</a><div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div></div></footer>
+<script src="/assets/yk.js" defer></script>
 </body>
 </html>
 `;
@@ -244,7 +245,6 @@ ${HOW}`,
     lead: 'Type in how many requests your app makes and how long they are. The table shows what each model would cost per request and per month, in Indian rupees, using the live Yantra price list.',
     body: `${widget}
 ${webAppLd}
-<script src="/assets/yk.js" defer></script>
 <h2>A worked example</h2>
 <p>A support chatbot that handles 500 conversations a day, with about 800 tokens going in and 300 coming out each time, costs about <b>${inr(Math.round(cheapest.c))} a month</b> on ${esc(cheapest.r.label)}${gpt && gptCost ? `, or about <b>${inr(Math.round(gptCost))} a month</b> on ${esc(gpt.label)}` : ''}. The model you pick changes the bill far more than the traffic does.</p>
 <div class="scroll"><table><thead><tr><th>Model</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th><th class="n">That chatbot, per month</th></tr></thead><tbody>${staticRows}</tbody></table></div>
@@ -501,6 +501,7 @@ ${FAQ_GROUPS.map(([g, qs]) => `### ${g}\n` + qs.map(([q, a]) => `**${q}**\n${str
 - Pricing guide: https://apikeys.in/llm-api-pricing-india.html
 - Cheapest models: https://apikeys.in/cheapest-llm-api-india.html
 - Cost calculator: https://apikeys.in/ai-api-cost-calculator-india.html
+- Monthly AI API price report: https://apikeys.in/ai-api-price-report-india.html
 - How to choose a gateway: https://apikeys.in/best-llm-api-gateway-india.html
 - OpenRouter alternative: https://apikeys.in/openrouter-alternative-india.html
 - OpenAI alternative: https://apikeys.in/openai-alternative-india.html
@@ -515,6 +516,61 @@ ${rows.join('\n')}
 `;
   fs.writeFileSync(path.join(OUT, 'llms-full.txt'), txt);
   console.log('wrote llms-full.txt', txt.length, 'bytes');
+}
+
+// ── monthly price report: current prices plus what changed since last month's snapshot ─────
+{
+  const MONTH = TODAY.slice(0, 7);
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const monthName = (k) => MONTHS[Number(k.slice(5, 7)) - 1] + ' ' + k.slice(0, 4);
+  const histPath = path.join(__dirname, 'price-history.json');
+  let hist = {}; try { hist = JSON.parse(fs.readFileSync(histPath, 'utf8')); } catch { /* first run */ }
+  const ids = live().filter((id) => blended(id) > 0);
+  const now = {}; for (const id of ids) now[id] = [info(id).inr.in, info(id).inr.out];
+  if (!hist[MONTH] && ids.length >= 30) {                       // first run of a month: keep the starting prices
+    hist[MONTH] = now;
+    for (const k of Object.keys(hist).sort().slice(0, -6)) delete hist[k];     // keep six months
+    if (!process.env.SITE_DIR) fs.writeFileSync(histPath, JSON.stringify(hist));
+  }
+  const baseKey = Object.keys(hist).filter((k) => k < MONTH).sort().pop();
+  const base = baseKey ? hist[baseKey] : null;
+  const sorted = ids.slice().sort((a, b) => blended(a) - blended(b));
+  const cheapest = sorted[0], priciest = sorted[sorted.length - 1];
+  const med = sorted[Math.floor(sorted.length / 2)];
+  const spread = Math.round(blended(priciest) / blended(cheapest));
+  const per100 = (id) => Math.floor(100 / ((8000 * info(id).inr.in + 800 * info(id).inr.out) / 1e6));
+  let changes = '';
+  if (base) {
+    const pct = (a, b) => (a ? (b - a) / a * 100 : 0);
+    const moved = ids.filter((id) => base[id] && (Math.abs(pct(base[id][0], now[id][0])) >= 5 || Math.abs(pct(base[id][1], now[id][1])) >= 5))
+      .sort((a, b) => Math.abs(pct(base[b][1], now[b][1])) - Math.abs(pct(base[a][1], now[a][1]))).slice(0, 15);
+    const added = ids.filter((id) => !base[id]).slice(0, 15);
+    const f = (a, b) => `${inr(a)} → ${inr(b)} (${pct(a, b) > 0 ? '+' : ''}${pct(a, b).toFixed(0)}%)`;
+    changes = `<h2>What changed since ${monthName(baseKey)}</h2>` +
+      (moved.length ? `<p>Models whose input or output price moved by 5% or more:</p><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th></tr></thead><tbody>${moved.map((id) => `<tr><td>${esc(info(id).label)}</td><td class="n">${f(base[id][0], now[id][0])}</td><td class="n">${f(base[id][1], now[id][1])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No main model changed its price by 5% or more.</p>') +
+      (added.length ? `<p><b>New since then:</b> ${added.map((id) => esc(info(id).label)).join(', ')}.</p>` : '');
+  } else {
+    changes = '<h2>What changed</h2><p>Price tracking starts this month. From next month this section lists the models whose price moved by 5% or more, and the models that were added.</p>';
+  }
+  write({
+    file: 'ai-api-price-report-india.html', h1: `AI API prices in India: ${monthName(MONTH)} report`,
+    title: `AI API Prices in India: ${monthName(MONTH)} Report (in ₹)`,
+    desc: `${monthName(MONTH)} AI API price report for India: cheapest and priciest models in rupees per 1M tokens, what ₹100 buys, and which prices changed this month.`,
+    lead: `Prices in rupees per 1M tokens for the ${ids.length} main models on Yantra AI, taken on ${TODAY}. The cheapest model costs ${inr(info(cheapest).inr.in)} in and ${inr(info(cheapest).inr.out)} out; the most expensive costs ${inr(info(priciest).inr.in)} in and ${inr(info(priciest).inr.out)} out.`,
+    body: `<h2>The numbers this month</h2><ul class="l"><li><b>Models listed:</b> ${ids.length} main models with a price, plus <a href="models/community.html">hundreds of community models</a>.</li>
+<li><b>Cheapest:</b> ${esc(info(cheapest).label)} at ${inr(info(cheapest).inr.in)} in / ${inr(info(cheapest).inr.out)} out per 1M tokens.</li>
+<li><b>Median model:</b> ${esc(info(med).label)} at ${inr(info(med).inr.in)} in / ${inr(info(med).inr.out)} out.</li>
+<li><b>Most expensive:</b> ${esc(info(priciest).label)} at ${inr(info(priciest).inr.in)} in / ${inr(info(priciest).inr.out)} out.</li>
+<li><b>Spread:</b> the most expensive model costs about ${spread.toLocaleString('en-IN')} times the cheapest on a blended price (60% input, 40% output).</li></ul>
+${changes}
+<h2>What ₹100 buys</h2><p>A typical coding or chat request has about 8,000 input tokens and 800 output tokens. At today's prices, ₹100 covers roughly this many requests:</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Requests per ₹100</th></tr></thead><tbody>${[cheapest, sorted[Math.floor(sorted.length * 0.25)], med, sorted[Math.floor(sorted.length * 0.75)], priciest].map((id) => `<tr><td>${esc(info(id).label)}</td><td class="n">${per100(id).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>
+<h2>The ten lowest-priced models</h2>${table(sorted.slice(0, 10))}
+<h2>The five highest-priced models</h2>${table(sorted.slice(-5).reverse())}
+<h2>How this report is made</h2><p>Prices come from the Yantra model catalogue and are in Indian rupees per 1M tokens. The nightly update records the prices on the first run of each month and compares the next month against them. Community models are not included here; they are listed on the <a href="models/community.html">community models page</a>. Prices change when providers change theirs, so check the <a href="models.html">models page</a> before you build. Estimate your own bill with the <a href="ai-api-cost-calculator-india.html">cost calculator</a>.</p>${HOW}`,
+    faq: [['How much does an AI API cost in India?', `It depends on the model. In ${monthName(MONTH)} the lowest-priced main model on Yantra costs ${inr(info(cheapest).inr.in)} per 1M input tokens and ${inr(info(cheapest).inr.out)} per 1M output tokens, and prices go up to ${inr(info(priciest).inr.in)} and ${inr(info(priciest).inr.out)} for the most expensive.`], ['How often do AI API prices change?', 'Providers change prices often, mostly when they release new models. This report compares each month with the last so you can see what moved.'], ...COMMON_FAQ],
+    related: [['cheapest-llm-api-india.html', 'Cheapest LLM APIs in India', 'Ranked by price'], ['ai-api-cost-calculator-india.html', 'Cost calculator', 'Your monthly bill'], ['llm-api-pricing-india.html', 'LLM API pricing in India', 'Popular models']],
+  });
 }
 
 // ── guides hub ───────────────────────────────────────────────────────────────
@@ -532,6 +588,7 @@ const hub = [
   ['ai-api-cost-calculator-india.html', 'AI API cost calculator', 'Monthly bill in ₹'],
   ['best-llm-api-gateway-india.html', 'Best LLM API gateway for India', 'Direct vs gateway vs UPI'],
   ['faq.html', 'Yantra AI FAQ', 'Paying, setup, privacy'],
+  ['ai-api-price-report-india.html', 'AI API price report', 'This month in ₹'],
   ['gpu-compute-india.html', 'Rent a GPU in India', 'From about ₹6/hr, pay with UPI'],
   ['models/', 'All model pages', 'Every model with its ₹ price'],
   ['students.html', 'Hackathon and college credits', '₹30 per participant'],
