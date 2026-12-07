@@ -10,9 +10,10 @@ const SKIP = new Set(['dashboard.html', 'admin.html', '404.html', 'workspace-emb
 const files = [];
 for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html') && !SKIP.has(f)) files.push(f);
 if (fs.existsSync(path.join(ROOT, 'models'))) for (const f of fs.readdirSync(path.join(ROOT, 'models'))) if (f.endsWith('.html')) files.push('models/' + f);
+for (const d of ['hi']) if (fs.existsSync(path.join(ROOT, d, 'index.html'))) files.push(d + '/index.html');
 // Pages named in scripts/sitemap-hold.txt (one file per line) stay out of the sitemap until you are ready to publish them.
 const HOLD = new Set(fs.existsSync(path.join(__dirname, 'sitemap-hold.txt')) ? fs.readFileSync(path.join(__dirname, 'sitemap-hold.txt'), 'utf8').split(/\r?\n/).map((x) => x.trim()).filter((x) => x && !x.startsWith('#')) : []);
-const urlOf = (f) => f === 'index.html' ? SITE + '/' : f === 'models/index.html' ? SITE + '/models/' : SITE + '/' + f;
+const urlOf = (f) => f === 'index.html' ? SITE + '/' : f === 'models/index.html' ? SITE + '/models/' : f === 'hi/index.html' ? SITE + '/hi/' : SITE + '/' + f;
 // Only list a page that can be indexed as itself: no noindex, no redirect stub, and its canonical points at its own URL.
 const isStub = (f) => {
   if (HOLD.has(f)) return true;
@@ -30,6 +31,7 @@ const lastmod = (f) => { try { const d = execSync(`git log -1 --format=%cs -- "$
 const meta = (f) => {
   if (f === 'index.html') return ['', 'weekly', '1.0'];
   if (f === 'models/index.html') return ['models/', 'weekly', '0.9'];
+  if (f === 'hi/index.html') return ['hi/', 'monthly', '0.7'];
   if (f === 'guides.html' || f === 'models.html') return [f, 'weekly', '0.8'];
   if (f === 'status.html') return [f, 'daily', '0.4'];
   if (f.startsWith('models/')) return [f, 'weekly', '0.7'];

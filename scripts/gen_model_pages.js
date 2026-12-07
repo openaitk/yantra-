@@ -274,6 +274,7 @@ print(response.choices[0].message.content)</pre>
   <a href="../docs.html">Docs</a>·<a href="../legal/terms.html">Terms</a>
   <div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div>
 </div></footer>
+<script src="/assets/yk.js" defer></script>
 </body>
 </html>
 `;
@@ -379,6 +380,7 @@ ${sec}
   <div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div>
 </div></footer>
 <script>document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('tbody tr').forEach(function(r){r.style.display=!v||r.getAttribute('data-s').indexOf(v)>-1?'':'none';});});</script>
+<script src="/assets/yk.js" defer></script>
 </body>
 </html>
 `;
@@ -458,6 +460,7 @@ ${JSON.stringify(ldBc, null, 1)}
   <a href="../index.html">Home</a> · <a href="../models.html">Models</a> · <a href="../guides.html">Guides</a> · <a href="../docs.html">Docs</a> · <a href="../status.html">Status</a> · <a href="../legal/terms.html">Terms</a>
   <div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div>
 </div></footer>
+<script src="/assets/yk.js" defer></script>
 </body>
 </html>
 `;
