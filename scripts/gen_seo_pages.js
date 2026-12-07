@@ -497,6 +497,7 @@ ${FAQ_GROUPS.map(([g, qs]) => `### ${g}\n` + qs.map(([q, a]) => `**${q}**\n${str
 - FAQ: https://apikeys.in/faq.html
 - Docs: https://apikeys.in/docs.html
 - Models and ₹ prices: https://apikeys.in/models.html
+- Community and open-weight models with ₹ prices: https://apikeys.in/models/community.html
 - Pricing guide: https://apikeys.in/llm-api-pricing-india.html
 - Cheapest models: https://apikeys.in/cheapest-llm-api-india.html
 - Cost calculator: https://apikeys.in/ai-api-cost-calculator-india.html

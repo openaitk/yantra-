@@ -302,6 +302,91 @@ const urls = all.map(([id]) =>
 if (!process.env.SITE_DIR) fs.writeFileSync(path.join(__dirname, 'model_sitemap_entries.xml'), urls);
 console.log('wrote model_sitemap_entries.xml');
 
+// ── models/community.html: every community and open-weight model with its ₹ price ──────────
+// These models load on models.html through JavaScript only, so search engines never see them.
+// One crawlable page lists them all, grouped by lab. Source: scripts/known_models.json, refreshed
+// from the live catalogue by diff_models.js just before this script runs. No per-model pages: the
+// data per model is too thin for that.
+let commCount = 0, commLabs = 0;
+try {
+  const escC = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const known = JSON.parse(fs.readFileSync(path.join(__dirname, 'known_models.json'), 'utf8'));
+  const LAB = { openai: 'OpenAI', qwen: 'Qwen', google: 'Google', anthropic: 'Anthropic', mistralai: 'Mistral AI', 'z-ai': 'Z.AI', 'zai-org': 'Z.AI', deepseek: 'DeepSeek', 'deepseek-ai': 'DeepSeek', nvidia: 'NVIDIA', 'meta-llama': 'Meta', meta: 'Meta', inclusionai: 'inclusionAI', moonshotai: 'Moonshot AI', tencent: 'Tencent', 'x-ai': 'xAI', xiaomimimo: 'Xiaomi', xiaomi: 'Xiaomi', bytedance: 'ByteDance', 'bytedance-seed': 'ByteDance', minimax: 'MiniMax', cohere: 'Cohere', amazon: 'Amazon', perplexity: 'Perplexity', thinkingmachines: 'Thinking Machines', 'aion-labs': 'Aion Labs', fireworks: 'Fireworks' };
+  const rows = Object.entries(known).filter(([id, v]) => v && !v.c && !id.startsWith('local/') && v.i != null && v.o != null)
+    .map(([id, v]) => { const key = id.split('/')[0].replace(/^~/, '').toLowerCase(); const host = { openrouter: 'OpenRouter', deepinfra: 'DeepInfra', novita: 'Novita', fireworks: 'Fireworks' }[v.p] || v.p;
+      return { id, key, lab: id.includes('/') ? (LAB[key] || key.charAt(0).toUpperCase() + key.slice(1)) : 'Other', name: String(v.l || id).replace(/\s*\((OpenRouter|DeepInfra|Novita|Fireworks)\)\s*$/i, ''), host, i: v.i, o: v.o }; });
+  const cnt = {}; for (const r of rows) cnt[r.lab] = (cnt[r.lab] || 0) + 1;
+  for (const r of rows) if (cnt[r.lab] < 3) r.lab = 'Other labs';
+  const groups = {}; for (const r of rows) (groups[r.lab] = groups[r.lab] || []).push(r);
+  const labs = Object.keys(groups).sort((a, b) => a === 'Other labs' ? 1 : b === 'Other labs' ? -1 : groups[b].length - groups[a].length || a.localeCompare(b));
+  const price = (n) => n === 0 ? 'Free' : inr(n);
+  const aid = (l) => 'lab-' + slug(l);
+  const free = rows.filter((r) => r.i === 0 && r.o === 0).length;
+  commCount = rows.length; commLabs = labs.length;
+  if (rows.length >= 50) {
+    const title = 'Community and Open-Weight AI Models with ₹ Prices | Yantra AI';
+    const desc = `${rows.length} community and open-weight AI models available through Yantra, with input and output prices in Indian rupees per 1M tokens. Pay with UPI.`;
+    const css = (fs.readFileSync(path.join(SITE_DIR, 'ai-api-without-credit-card.html'), 'utf8').split('<style>')[1].split('</style>')[0])
+      + 'table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:6px 0 16px}th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--border)}th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}td.n{font-family:var(--fm);white-space:nowrap}tr:last-child td{border-bottom:none}.scroll{overflow-x:auto}.id{font-family:var(--fm);font-size:11px;color:var(--text3);word-break:break-all}.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 14px;font-size:13.5px}.toc a{color:var(--cyan);text-decoration:none}#q{width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;margin:6px 0 10px}.wrap{max-width:900px}main p a{color:var(--cyan)}';
+    const ldPage = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: `${SITE}/models/community.html`, dateModified: new Date().toISOString().slice(0, 10), inLanguage: 'en-IN', isPartOf: { '@type': 'WebSite', name: 'Yantra AI', url: `${SITE}/` } };
+    const ldBc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', `${SITE}/`], ['Models', `${SITE}/models.html`], ['Community models', `${SITE}/models/community.html`]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) };
+    const sec = labs.map((l) => `<h2 id="${aid(l)}">${escC(l)} <span style="font-size:13px;font-weight:400;color:var(--text3)">(${groups[l].length})</span></h2><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Host</th></tr></thead><tbody>${groups[l].sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<tr data-s="${escC((r.name + ' ' + r.id).toLowerCase())}"><td>${escC(r.name)}<div class="id">${escC(r.id)}</div></td><td class="n">${price(r.i)}</td><td class="n">${price(r.o)}</td><td>${escC(r.host)}</td></tr>`).join('')}</tbody></table></div>`).join('\n');
+    const faq = [['How do I call a community model?', 'Use the model id from the table as the model field in a normal OpenAI-style request to https://api.aitklabs.in/v1/chat/completions. The same Yantra key and rupee balance work.'], ['Are community models more expensive than the main models?', 'Prices vary by model and host. Each row shows the exact price in rupees per 1M input and output tokens, so you can compare before you use one.'], ['What if a community model is unavailable?', 'Availability depends on the host. A request that fails is not charged.']];
+    const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+    const html = `<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escC(title)}</title>
+<meta name="description" content="${escC(desc)}">
+<link rel="canonical" href="${SITE}/models/community.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Community and open-weight AI models with prices in ₹">
+<meta property="og:description" content="${escC(desc)}">
+<meta property="og:url" content="${SITE}/models/community.html">
+<meta property="og:image" content="${SITE}/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(ldPage)}</script>
+<script type="application/ld+json">${JSON.stringify(ldBc)}</script>
+<script type="application/ld+json">${JSON.stringify(ldFaq)}</script>
+<style>${css}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="mark">य</span><span class="bn">Yantra <span>AI</span></span></a></div></div>
+<main><div class="wrap">
+  <div class="crumb"><a href="../index.html">Home</a> › <a href="../models.html">Models</a> › Community models</div>
+  <h1>Community and open-weight AI models with prices in ₹</h1>
+  <p class="lead">${rows.length} more models from ${labs.length} labs, served through OpenRouter, DeepInfra, Novita and Fireworks. Use one Yantra key and one rupee balance for all of them. ${free ? free + ' are free. ' : ''}Prices are in Indian rupees per 1M tokens.</p>
+  <a class="cta" href="../dashboard.html">Get your API key →</a>
+  <p style="margin-top:14px">The main models, each with its own page, are listed in the <a href="index.html">model directory</a>. Pay with UPI from ₹10.</p>
+  <input id="q" type="search" placeholder="Filter, for example llama, qwen, gemma" aria-label="Filter models">
+  <div class="toc">${labs.map((l) => `<a href="#${aid(l)}">${escC(l)}</a>`).join('')}</div>
+${sec}
+  <h2>How to use one</h2>
+  <pre>curl https://api.aitklabs.in/v1/chat/completions \\
+  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"${escC(rows.find((r) => r.i > 0 && r.lab === 'Qwen') ? rows.find((r) => r.i > 0 && r.lab === 'Qwen').id : rows[0].id)}","messages":[{"role":"user","content":"Hello"}]}'</pre>
+  <h2>Frequently asked questions</h2>${faq.map(([q, a]) => `<h3 style="font-family:var(--fd);font-size:16px;margin:14px 0 4px">${escC(q)}</h3><p>${escC(a)}</p>`).join('')}
+  <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Prices were taken from the live Yantra catalogue on ${new Date().toISOString().slice(0, 10)} and can change; <a href="../models.html">models.html</a> shows live prices. Yantra AI is an independent gateway and is not affiliated with or endorsed by the labs or hosts named here. Names are used only to describe compatibility.</p>
+</div></main>
+<footer><div class="wrap">
+  <a href="../index.html">Home</a> · <a href="../models.html">Models</a> · <a href="../guides.html">Guides</a> · <a href="../faq.html">FAQ</a> · <a href="../about.html">About</a> · <a href="../docs.html">Docs</a> · <a href="../status.html">Status</a> · <a href="../legal/terms.html">Terms</a>
+  <div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div>
+</div></footer>
+<script>document.getElementById('q').addEventListener('input',function(){var v=this.value.trim().toLowerCase();document.querySelectorAll('tbody tr').forEach(function(r){r.style.display=!v||r.getAttribute('data-s').indexOf(v)>-1?'':'none';});});</script>
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(OUT, 'community.html'), html);
+    console.log(`wrote models/community.html: ${rows.length} models, ${labs.length} labs`);
+  } else { commCount = 0; console.log('community page skipped: fewer than 50 community models in known_models.json'); }
+} catch (e) { console.error('community page skipped:', e.message); }
+
 // ── models/index.html: a plain, crawlable list of every model page ───────────────
 // models.html loads its list with JavaScript, which search engines do not follow to the individual pages.
 try {
@@ -365,6 +450,7 @@ ${JSON.stringify(ldBc, null, 1)}
   <h1>All AI model pages with prices in ₹</h1>
   <p class="lead">${items.length} models from ${brands.length} providers. Each page shows the price per 1M input and output tokens in Indian rupees, the context size and a cost estimate. Pay with UPI from ₹10.</p>
   <a class="cta" href="../models.html">Search and filter all 350+ models →</a>
+  ${commCount ? `<p style="margin-top:12px">Looking for more? <a href="community.html">${commCount} community and open-weight models</a> with ₹ prices are listed on one page.</p>` : ''}
   ${sections}
   <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Yantra AI is an independent gateway and is not affiliated with or endorsed by the model providers listed. Names are used only to describe compatibility. Prices are per 1M tokens and change when providers change theirs; the models page shows live prices.</p>
 </div></main>
