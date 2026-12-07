@@ -15,6 +15,10 @@
 
 ## Pages
 
+- [About Yantra AI](https://apikeys.in/about.html): who runs it, how billing, routing and privacy work
+- [FAQ](https://apikeys.in/faq.html): short answers on UPI payments, setup, refunds and privacy
+- [Full reference for AI assistants](https://apikeys.in/llms-full.txt): all facts, FAQ and ₹ prices in one plain-text file
+
 - [Homepage](https://apikeys.in/): product overview, pricing model, how it works
 - [Models](https://apikeys.in/models.html): live, searchable catalog of all 350+ models with current INR pricing per million tokens
 - [Playground](https://apikeys.in/playground.html): try any model in the browser, no signup required — real routing and cost shown live
@@ -32,8 +36,10 @@
 - [Image generation API (FLUX) in India](https://apikeys.in/ai-image-generation-api-india.html)
 - [Video, voice, speech-to-text and embedding models with live ₹ prices](https://apikeys.in/models.html#media)
 - [All model pages with ₹ prices, grouped by provider](https://apikeys.in/models/)
+- [Community and open-weight models with ₹ prices (490+ models)](https://apikeys.in/models/community.html)
 - [Use Claude Code, Cursor, Cline and Codex with UPI](https://apikeys.in/ai-coding-tools-india.html)
 - [Rent an NVIDIA GPU by the minute, pay with UPI](https://apikeys.in/gpu-compute-india.html)
+- [How to choose an LLM API gateway in India](https://apikeys.in/best-llm-api-gateway-india.html)
 - [Free AI API cost calculator in rupees](https://apikeys.in/ai-api-cost-calculator-india.html)
 - [Free API credits for hackathons and college clubs](https://apikeys.in/students.html)
 
