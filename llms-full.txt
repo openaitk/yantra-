@@ -1,5 +1,5 @@
 # Yantra AI (apikeys.in): full reference
-Updated: 2026-12-07
+Updated: 2026-12-08
 
 > Yantra AI is an OpenAI-compatible LLM API gateway for India. One API key works with GPT, Claude, Gemini, DeepSeek, Mistral, Grok and 350+ other models. It is billed per use in Indian rupees and paid with UPI. Operated by Aditya Sunil Borgaonkar, Kolhapur, Maharashtra, India. Independent: not affiliated with OpenAI, Anthropic, Google or any other model provider.
 
@@ -113,7 +113,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Students and hackathons: https://apikeys.in/students.html
 - All guides: https://apikeys.in/guides.html
 
-## Model prices in rupees per 1M tokens (2026-12-07, 58 main models)
+## Model prices in rupees per 1M tokens (2026-12-08, 82 main models)
 These are the main direct models. Hundreds more community and open-weight models are routed through OpenRouter and listed with prices on https://apikeys.in/models.html. Prices can change; the live list is GET https://api.aitklabs.in/v1/models.
 - Claude Fable 5 (anthropic/claude-fable-5): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
 - Claude Fable 5.1 (anthropic/claude-fable-5-1): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
@@ -121,6 +121,7 @@ These are the main direct models. Hundreds more community and open-weight models
 - Claude Haiku 4.5 (anthropic/claude-haiku-4-5): input ₹108.68 / output ₹543.38 per 1M tokens, context 200K
 - Claude Haiku 5.5 (anthropic/claude-haiku-5-5): input ₹10.87 / output ₹54.34 per 1M tokens, context 100K
 - Claude Opus 4.6 (anthropic/claude-opus-4-6): input ₹543.38 / output ₹2,716.88 per 1M tokens, context 200K
+- Claude Opus 4.7 (anthropic/claude-opus-4-7): input ₹543.38 / output ₹2,716.88 per 1M tokens, context 1M
 - Claude Opus 4.8 (anthropic/claude-opus-4-8): input ₹543.95 / output ₹2,717.45 per 1M tokens, context 1M
 - Claude Opus 5 (anthropic/claude-opus-5): input ₹543.95 / output ₹2,717.45 per 1M tokens, context 1M
 - Claude Opus 5.5 (anthropic/claude-opus-5-5): input ₹434.7 / output ₹2,173.5 per 1M tokens, context 1M
@@ -136,40 +137,63 @@ These are the main direct models. Hundreds more community and open-weight models
 - Nemotron 3 Ultra (fireworks/nemotron-3-ultra): input ₹65.55 / output ₹261.05 per 1M tokens, context 128K
 - Nemotron Nano 3 30B A3B (fireworks/nemotron-nano-3-30b-a3b): input ₹54.05 / output ₹54.05 per 1M tokens, context 128K
 - Nemotron Nano V2 12B Vl (fireworks/nemotron-nano-v2-12b-vl): input ₹21.85 / output ₹21.85 per 1M tokens, context 128K
+- Gemini 3 Flash Preview (gemini/gemini-3-flash-preview): input ₹54.34 / output ₹326.02 per 1M tokens, context 1.048576M
+- Gemini 3.1 Flash Lite Preview (gemini/gemini-3.1-flash-lite-preview): input ₹27.17 / output ₹163.01 per 1M tokens, context 1.048576M
+- Gemini 4 Hydrogen (gemini/gemini-4-hydrogen): input ₹163.01 / output ₹815.06 per 1M tokens, context 1.048576M
+- Gemma 4 26B A4B (gemini/gemma-4-26b-a4b-it): input ₹8.69 / output ₹10.87 per 1M tokens, context 262K
+- Gemma 4 31B (gemini/gemma-4-31b-it): input ₹21.73 / output ₹43.47 per 1M tokens, context 262K
 - Gemini 3.1 Flash-Lite (google/gemini-3.1-flash-lite): input ₹27.60 / output ₹163.3 per 1M tokens, context 1M
-- Gemini 3.1 Pro (google/gemini-3.1-pro): input ₹217.35 / output ₹1,304.1 per 1M tokens, context 1M
 - Gemini 3.5 Flash (google/gemini-3.5-flash): input ₹163.01 / output ₹978.08 per 1M tokens, context 1M
 - Gemini 3.5 Flash-Lite (google/gemini-3.5-flash-lite): input ₹32.20 / output ₹271.4 per 1M tokens, context 1M
 - Gemini 3.6 Flash (google/gemini-3.6-flash): input ₹81.51 / output ₹407.54 per 1M tokens, context 1M
 - Gemini 3.7 Flash (google/gemini-3.7-flash): input ₹81.65 / output ₹407.1 per 1M tokens, context 1M
-- Gemini 3.8 Flash (google/gemini-3.8-flash): input ₹81.51 / output ₹407.54 per 1M tokens, context 1M
 - Gemini 4 Argon (google/gemini-4-argon): input ₹434.7 / output ₹2,173.5 per 1M tokens, context 1M
 - MiniMax M3 (minimax/minimax-m3): input ₹32.20 / output ₹129.95 per 1M tokens, context 1M
 - Codestral (mistral/codestral): input ₹32.60 / output ₹97.81 per 1M tokens, context 256K
-- Mistral Large (mistral/mistral-large): input ₹54.34 / output ₹163.01 per 1M tokens, context 128K
 - Mistral Medium 3.5 (mistral/mistral-medium-3.5): input ₹163.3 / output ₹815.35 per 1M tokens, context 256K
 - Mistral Small (mistral/mistral-small): input ₹16.31 / output ₹65.21 per 1M tokens, context 128K
 - Kimi K2.6 (moonshot/kimi-k2.6): input ₹103.5 / output ₹434.7 per 1M tokens, context 256K
 - Kimi K2.7 Code (moonshot/kimi-k2.7-code): input ₹103.5 / output ₹434.7 per 1M tokens, context 256K
 - Kimi K3 (moonshot/kimi-k3): input ₹326.6 / output ₹1,630.7 per 1M tokens, context 256K
 - Kimi K3.1 Pro (moonshot/kimi-k3.1-pro): input ₹217.35 / output ₹1,086.75 per 1M tokens, context 1M
+- GPT-4.1 (openai/gpt-4.1): input ₹217.35 / output ₹869.4 per 1M tokens, context 270K
+- GPT-4.1 Mini (openai/gpt-4.1-mini): input ₹43.47 / output ₹173.88 per 1M tokens, context 270K
+- GPT-4o (openai/gpt-4o): input ₹271.69 / output ₹1,086.75 per 1M tokens, context 128K
 - GPT-4o mini (openai/gpt-4o-mini): input ₹14.95 / output ₹57.50 per 1M tokens, context 128K
+- GPT-5 (openai/gpt-5): input ₹135.85 / output ₹1,086.75 per 1M tokens, context 270K
+- GPT-5 Mini (openai/gpt-5-mini): input ₹27.17 / output ₹217.35 per 1M tokens, context 270K
+- GPT-5 Nano (openai/gpt-5-nano): input ₹5.43 / output ₹43.47 per 1M tokens, context 270K
+- GPT-5.1 (openai/gpt-5.1): input ₹135.85 / output ₹1,086.75 per 1M tokens, context 270K
+- GPT-5.2 (openai/gpt-5.2): input ₹190.19 / output ₹1,521.45 per 1M tokens, context 270K
+- GPT-5.4 (openai/gpt-5.4): input ₹271.69 / output ₹1,630.12 per 1M tokens, context 270K
 - GPT-5.4 Mini (openai/gpt-5.4-mini): input ₹81.65 / output ₹488.75 per 1M tokens, context 128K
+- GPT-5.4 Nano (openai/gpt-5.4-nano): input ₹21.73 / output ₹135.85 per 1M tokens, context 270K
 - GPT-5.5 (openai/gpt-5.5): input ₹543.95 / output ₹3,260.25 per 1M tokens, context 1M
 - GPT-5.6 Luna (openai/gpt-5.6-luna): input ₹21.85 / output ₹129.95 per 1M tokens, context 1M
 - GPT-5.6 Sol (openai/gpt-5.6-sol): input ₹543.95 / output ₹3,260.25 per 1M tokens, context 1M
 - GPT-5.6 Terra (openai/gpt-5.6-terra): input ₹217.35 / output ₹1,304.1 per 1M tokens, context 1M
 - GPT-6 Astra (openai/gpt-6-astra): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1.1M
 - GPT-6 Luna (openai/gpt-6-luna): input ₹10.87 / output ₹54.34 per 1M tokens, context 270K
+- GPT-6 Sol (openai/gpt-6-sol): input ₹217.35 / output ₹1,086.75 per 1M tokens, context 270K
 - GPT-6.1 Sol (openai/gpt-6.1-sol): input ₹217.35 / output ₹1,086.75 per 1M tokens, context 270K
-- GPT-OSS 120B (openai/gpt-oss-120b): input ₹5.75 / output ₹49.45 per 1M tokens, context 131K
+- GPT-6.1 Terra (openai/gpt-6.1-terra): input ₹108.68 / output ₹543.38 per 1M tokens, context 270K
 - GPT-OSS 20B (openai/gpt-oss-20b): input ₹8.05 / output ₹32.20 per 1M tokens, context 131K
+- o3 (openai/o3): input ₹217.35 / output ₹869.4 per 1M tokens, context 200K
 - Qwen3.6 27B (qwen/qwen3.6-27b): input ₹32.20 / output ₹347.3 per 1M tokens, context 262K
 - Qwen 3.7 Plus (qwen/qwen3.7-plus): input ₹43.70 / output ₹173.65 per 1M tokens, context 262K
 - Qwen 3.8 27B (qwen/qwen3.8-27b): input ₹107.58 / output ₹347.3 per 1M tokens, context 262K
+- Grok 4.3 (xai/grok-4.3): input ₹135.85 / output ₹271.69 per 1M tokens, context 1M
 - Grok 4.5 (xai/grok-4.5): input ₹217.35 / output ₹652.05 per 1M tokens, context 500K
 - Grok 4.6 (xai/grok-4.6): input ₹217.35 / output ₹652.05 per 1M tokens, context 500K
 - Grok 4.7 (xai/grok-4.7): input ₹217.35 / output ₹652.05 per 1M tokens, context 200K
+- Grok Build 0.1 (xai/grok-build-0.1): input ₹108.68 / output ₹217.35 per 1M tokens, context 256K
+- GLM 4.5 (zai/glm-4.5): input ₹65.21 / output ₹239.08 per 1M tokens, context 131K
 - GLM-4.5 Air (zai/glm-4.5-air): input ₹21.85 / output ₹119.6 per 1M tokens, context 128K
+- GLM 4.6 (zai/glm-4.6): input ₹54.34 / output ₹217.35 per 1M tokens, context 205K
+- GLM 4.7 (zai/glm-4.7): input ₹65.21 / output ₹239.08 per 1M tokens, context 205K
+- GLM 5 (zai/glm-5): input ₹108.68 / output ₹347.76 per 1M tokens, context 205K
+- GLM 5 Turbo (zai/glm-5-turbo): input ₹130.41 / output ₹434.7 per 1M tokens, context 203K
+- GLM 5.1 (zai/glm-5.1): input ₹144.54 / output ₹454.26 per 1M tokens, context 205K
 - GLM-5.2 (zai/glm-5.2): input ₹151.8 / output ₹478.4 per 1M tokens, context 1M
 - GLM-5.3 (zai/glm-5.3): input ₹151.8 / output ₹478.4 per 1M tokens, context 1M
+- GLM 5.3 FlashX Legal (zai/glm-5.3-flashx-legal): input ₹40.20 / output ₹135.85 per 1M tokens, context 1.048576M
