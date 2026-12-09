@@ -107,6 +107,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Monthly AI API price report: https://apikeys.in/ai-api-price-report-india.html
 - How to choose a gateway: https://apikeys.in/best-llm-api-gateway-india.html
 - OpenRouter alternative: https://apikeys.in/openrouter-alternative-india.html
+- Can you pay for AI APIs with UPI (dated facts): https://apikeys.in/pay-for-ai-api-with-upi-india.html
 - OpenAI alternative: https://apikeys.in/openai-alternative-india.html
 - AI API without a credit card: https://apikeys.in/ai-api-without-credit-card.html
 - Coding tools guide: https://apikeys.in/ai-coding-tools-india.html
