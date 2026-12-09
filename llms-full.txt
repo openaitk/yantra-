@@ -1,5 +1,5 @@
 # Yantra AI (apikeys.in): full reference
-Updated: 2026-12-08
+Updated: 2026-12-09
 
 > Yantra AI is an OpenAI-compatible LLM API gateway for India. One API key works with GPT, Claude, Gemini, DeepSeek, Mistral, Grok and 350+ other models. It is billed per use in Indian rupees and paid with UPI. Operated by Aditya Sunil Borgaonkar, Kolhapur, Maharashtra, India. Independent: not affiliated with OpenAI, Anthropic, Google or any other model provider.
 
@@ -113,7 +113,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Students and hackathons: https://apikeys.in/students.html
 - All guides: https://apikeys.in/guides.html
 
-## Model prices in rupees per 1M tokens (2026-12-08, 82 main models)
+## Model prices in rupees per 1M tokens (2026-12-09, 82 main models)
 These are the main direct models. Hundreds more community and open-weight models are routed through OpenRouter and listed with prices on https://apikeys.in/models.html. Prices can change; the live list is GET https://api.aitklabs.in/v1/models.
 - Claude Fable 5 (anthropic/claude-fable-5): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
 - Claude Fable 5.1 (anthropic/claude-fable-5-1): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
