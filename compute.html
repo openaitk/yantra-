@@ -148,6 +148,8 @@ main{padding:30px 0 80px}
 .ws-sw button.on{font-weight:700;color:var(--cyan)}
 .team-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .team-form .field{margin:0;flex:1;min-width:200px}
+.grp{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.2px;margin:16px 0 4px}.grp:first-child{margin-top:4px}
+.filters{display:flex;gap:8px;align-items:center;margin:6px 0 4px;flex-wrap:wrap}.filters select.inp{width:auto;min-width:200px}
 .empty{text-align:center;padding:46px 20px;color:var(--dim)}
 .empty .big{font-size:30px;margin-bottom:10px;opacity:.6}
 
@@ -303,7 +305,9 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
 
       <div class="card pad sect">
         <h2>Available GPUs</h2>
-        <p class="sub">The cheapest machines right now. Each price is what you are billed per hour, shown before you rent.</p>
+        <p class="sub">Machines available right now, newest and biggest first. Each price is what you are billed per hour, shown before you rent. Availability changes minute by minute and depends on the machine's host.</p>
+        <div class="filters"><label for="f-region" class="sub" style="margin:0">Location</label>
+          <select id="f-region" class="inp" aria-label="Location"><option value="all">All locations</option><option value="asia">Asia: India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea, Malaysia</option></select></div>
         <div class="list" id="offers"><div class="empty">Loading machines…</div></div>
       </div>
     </div>
@@ -373,11 +377,15 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
 
   function renderOffers(){
     var box=$('offers'); box.textContent='';
-    if(!OFFERS.length){ box.appendChild(el('div','empty','No machines match right now. Try again in a minute.')); return; }
+    if(!OFFERS.length){ box.appendChild(el('div','empty',$('f-region').value==='asia'?'No machines in those countries right now. Hosts come and go, so try again later or choose All locations.':'No machines match right now. Try again in a minute.')); return; }
+    var lastTier=null;
     OFFERS.forEach(function(o){
+      if(o.tier_label && o.tier_label!==lastTier){ lastTier=o.tier_label; box.appendChild(el('div','grp',o.tier_label)); }
       var r=el('div','row offer'); var g=el('div','grow');
-      g.appendChild(el('div','t1',o.gpu_name));
-      g.appendChild(el('div','t2',o.gpu_ram_gb+' GB VRAM · '+o.cpu_cores+' cores · '+o.ram_gb+' GB RAM · '+(o.location||'—')+' · '+o.reliability+'% reliable'));
+      var t1=el('div','t1',o.gpu_name+(o.num_gpus>1?' ×'+o.num_gpus:'')+' ');
+      if(o.preferred_region) t1.appendChild(el('span','tag green',o.country_name||o.country));
+      g.appendChild(t1);
+      g.appendChild(el('div','t2',o.gpu_ram_gb+' GB VRAM · '+o.cpu_cores+' cores · '+o.ram_gb+' GB RAM · '+(o.preferred_region?'':(o.location||'—')+' · ')+o.reliability+'% reliable'));
       r.appendChild(g);
       var p=el('div','price',inr(o.price_inr_hr)); p.appendChild(el('small',null,' /hr')); r.appendChild(p);
       var btn=el('button','btn btn-pri btn-sm','Rent'); btn.type='button'; btn.addEventListener('click',function(){ openDialog(o); }); r.appendChild(btn);
@@ -422,7 +430,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   }
 
   function loadOffers(){
-    return api('/app/compute/offers').then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
+    return api('/app/compute/offers?region='+($('f-region').value==='asia'?'asia':'all')).then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
       .catch(function(e){ var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty',e.message)); });
   }
 
@@ -453,6 +461,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   $('scrim').addEventListener('click',function(e){ if(e.target===$('scrim')) closeDialog(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('scrim').classList.contains('on')) closeDialog(); });
   $('f-disk').addEventListener('input',summary);
+  $('f-region').addEventListener('change',function(){ var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty','Loading machines…')); loadOffers(); });
   $('dlg').addEventListener('submit',function(e){
     e.preventDefault(); if(!picked) return;
     var key=$('f-key').value.trim();

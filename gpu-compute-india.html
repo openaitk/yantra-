@@ -46,6 +46,14 @@
   },
   {
    "@type": "Question",
+   "name": "Where are the machines located?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Machines come from independent hosts around the world. You can filter the list to Asia, which covers India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea and Malaysia, and those machines are shown first. How many are free in each country depends on the hosts, and some countries may have none at a given time."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Can I pay with UPI?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -73,7 +81,7 @@
    "name": "Can I train large models on this?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "These are mostly consumer and workstation GPUs with 6 to 16 GB of memory. They suit fine-tuning small models, image generation, experiments and coursework. They are not a replacement for multi-GPU data-center training."
+    "text": "The cheapest machines are consumer GPUs with 6 to 16 GB of memory, which suit fine-tuning small models, image generation, experiments and coursework. The list also includes newer RTX 40 and 50-series cards and, when hosts have them free, 40 to 80 GB data-center cards such as the A100 and H100. Each rental is a single GPU, so this is not a replacement for multi-GPU cluster training. Which cards are free changes by the hour, and their prices are shown before you rent."
    }
   },
   {
@@ -215,7 +223,7 @@ cat ~/.ssh/yantra_gpu.pub
 Get-Content $env:USERPROFILE\.ssh\yantra_gpu.pub</pre>
 <p>Connect with the command the page shows after your machine starts, for example <code>ssh -i ~/.ssh/yantra_gpu -p PORT root@HOST</code>.</p>
   <h2>Frequently asked questions</h2>
-  <h3 class="q">How much does it cost to rent a GPU in India?</h3><p>Prices start at about ₹6 per hour for a 12 GB RTX 2060 and most machines are between ₹6 and ₹12 per hour. The exact price is shown before you rent, and you pay by the minute from a prepaid wallet.</p><h3 class="q">Can I pay with UPI?</h3><p>Yes. You top up your wallet with UPI and the machine is billed from that wallet in rupees. No international card is needed.</p><h3 class="q">How do I connect to the machine?</h3><p>Over SSH. You paste your public SSH key when you rent, and the page shows the exact SSH command once the machine is running.</p><h3 class="q">What happens when I end the machine?</h3><p>Billing stops at once and the machine and its disk are erased. Copy anything you need to your own computer first.</p><h3 class="q">Can I train large models on this?</h3><p>These are mostly consumer and workstation GPUs with 6 to 16 GB of memory. They suit fine-tuning small models, image generation, experiments and coursework. They are not a replacement for multi-GPU data-center training.</p><h3 class="q">Is my data private?</h3><p>The machines are run by independent operators, so do not store passwords, customer data or private keys on them. Use them for work you would be comfortable running on any shared cloud machine.</p>
+  <h3 class="q">How much does it cost to rent a GPU in India?</h3><p>Prices start at about ₹6 per hour for a 12 GB RTX 2060 and most machines are between ₹6 and ₹12 per hour. The exact price is shown before you rent, and you pay by the minute from a prepaid wallet.</p><h3 class="q">Where are the machines located?</h3><p>Machines come from independent hosts around the world. You can filter the list to Asia, which covers India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea and Malaysia, and those machines are shown first. How many are free in each country depends on the hosts, and some countries may have none at a given time.</p><h3 class="q">Can I pay with UPI?</h3><p>Yes. You top up your wallet with UPI and the machine is billed from that wallet in rupees. No international card is needed.</p><h3 class="q">How do I connect to the machine?</h3><p>Over SSH. You paste your public SSH key when you rent, and the page shows the exact SSH command once the machine is running.</p><h3 class="q">What happens when I end the machine?</h3><p>Billing stops at once and the machine and its disk are erased. Copy anything you need to your own computer first.</p><h3 class="q">Can I train large models on this?</h3><p>The cheapest machines are consumer GPUs with 6 to 16 GB of memory, which suit fine-tuning small models, image generation, experiments and coursework. The list also includes newer RTX 40 and 50-series cards and, when hosts have them free, 40 to 80 GB data-center cards such as the A100 and H100. Each rental is a single GPU, so this is not a replacement for multi-GPU cluster training. Which cards are free changes by the hour, and their prices are shown before you rent.</p><h3 class="q">Is my data private?</h3><p>The machines are run by independent operators, so do not store passwords, customer data or private keys on them. Use them for work you would be comfortable running on any shared cloud machine.</p>
   <h2>Keep reading</h2>
   <div class="alts"><a class="alt" href="stable-diffusion-gpu-rental-india.html"><span class="alt-n">GPU for Stable Diffusion and ComfyUI</span><span class="alt-p">Setup steps and VRAM guide</span></a><a class="alt" href="gpu-for-students-india.html"><span class="alt-n">Cheap GPU for students</span><span class="alt-p">Course projects and small training runs</span></a><a class="alt" href="rent-gpu-without-credit-card-india.html"><span class="alt-n">Rent a GPU without a credit card</span><span class="alt-p">UPI instead of a dollar card</span></a><a class="alt" href="models.html"><span class="alt-n">Hosted AI models in ₹</span><span class="alt-p">Skip the GPU and call a model by API</span></a></div>
   <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Yantra AI is an independent service and is not affiliated with or endorsed by NVIDIA. GPU names are used only to describe the hardware you can rent.</p>
