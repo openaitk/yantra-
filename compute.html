@@ -382,12 +382,12 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     OFFERS.forEach(function(o){
       if(o.tier_label && o.tier_label!==lastTier){ lastTier=o.tier_label; box.appendChild(el('div','grp',o.tier_label)); }
       var r=el('div','row offer'); var g=el('div','grow');
-      var t1=el('div','t1',o.gpu_name+(o.num_gpus>1?' ×'+o.num_gpus:'')+' ');
+      var t1=el('div','t1',(o.num_gpus>1?o.num_gpus+'× ':'')+o.gpu_name+' ');
       if(o.preferred_region) t1.appendChild(el('span','tag green',o.country_name||o.country));
       g.appendChild(t1);
       g.appendChild(el('div','t2',o.gpu_ram_gb+' GB VRAM · '+o.cpu_cores+' cores · '+o.ram_gb+' GB RAM · '+(o.preferred_region?'':(o.location||'—')+' · ')+o.reliability+'% reliable'));
       r.appendChild(g);
-      var p=el('div','price',inr(o.price_inr_hr)); p.appendChild(el('small',null,' /hr')); r.appendChild(p);
+      var p=el('div','price',inr(o.price_inr_hr)); p.appendChild(el('small',null,' /hr'+(o.num_gpus>1&&o.price_inr_hr_per_gpu?' · '+inr(o.price_inr_hr_per_gpu)+' per GPU':''))); r.appendChild(p);
       var btn=el('button','btn btn-pri btn-sm','Rent'); btn.type='button'; btn.addEventListener('click',function(){ openDialog(o); }); r.appendChild(btn);
       box.appendChild(r);
     });
