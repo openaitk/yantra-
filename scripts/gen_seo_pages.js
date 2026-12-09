@@ -504,6 +504,7 @@ ${FAQ_GROUPS.map(([g, qs]) => `### ${g}\n` + qs.map(([q, a]) => `**${q}**\n${str
 - Monthly AI API price report: https://apikeys.in/ai-api-price-report-india.html
 - How to choose a gateway: https://apikeys.in/best-llm-api-gateway-india.html
 - OpenRouter alternative: https://apikeys.in/openrouter-alternative-india.html
+- Can you pay for AI APIs with UPI (dated facts): https://apikeys.in/pay-for-ai-api-with-upi-india.html
 - OpenAI alternative: https://apikeys.in/openai-alternative-india.html
 - AI API without a credit card: https://apikeys.in/ai-api-without-credit-card.html
 - Coding tools guide: https://apikeys.in/ai-coding-tools-india.html
@@ -573,6 +574,29 @@ ${changes}
   });
 }
 
+// ── Can you pay for AI APIs with UPI? (dated, sourced facts; update when providers change) ──
+write({
+  file: 'pay-for-ai-api-with-upi-india.html', h1: 'Can you pay for OpenAI, Claude or Gemini APIs with UPI in India?',
+  title: 'Pay for OpenAI, Claude and Gemini APIs with UPI in India (checked Dec 2026)',
+  desc: 'What we found when we checked in December 2026: which AI providers accept rupees or UPI for API credits, which only for apps, and what a small gateway top-up costs.',
+  lead: 'Short answer, as of December 2026: for the OpenAI and Anthropic APIs, not directly. Rupee and UPI options exist for their consumer apps, but their API credits are still billed in US dollars. Google Cloud is the main exception. Details and sources are below, so you can check them yourself.',
+  body: `<h2>What each provider says</h2><div class="scroll"><table><thead><tr><th>Provider</th><th>API credits from India</th><th>Source</th></tr></thead><tbody>
+<tr><td>OpenAI</td><td>Its billing help page says API credit purchases are limited to US dollars. Rupee and UPI payment exists for ChatGPT subscriptions, not the API.</td><td><a href="https://help.openai.com/articles/10421635-multicurrency-billing" rel="noopener">OpenAI Help</a></td></tr>
+<tr><td>Anthropic</td><td>Rupee pricing started on 13 July 2026 for the Pro, Max and Team plans. We found no rupee or UPI option for API credits.</td><td><a href="https://techcrunch.com/2026/07/13/anthropic-starts-localizing-claude-pricing-for-india-its-biggest-market-after-the-us/" rel="noopener">TechCrunch</a></td></tr>
+<tr><td>Google (Gemini)</td><td>Google Cloud accepts UPI for Indian customers paying in rupees, after a small prepayment. We could not confirm from its page that this covers every Gemini API setup.</td><td><a href="https://docs.cloud.google.com/billing/docs/resources/upi-payment-india" rel="noopener">Google Cloud docs</a></td></tr>
+<tr><td>Cursor (an app, not an API)</td><td>A rupee plan with UPI launched in July 2026. It excludes OpenAI and Anthropic's top models.</td><td><a href="https://thenewstack.io/cursor-anthropic-openai-india-pricing/" rel="noopener">The New Stack</a></td></tr>
+</tbody></table></div>
+<p style="font-size:13px">This table shows what we found on ${TODAY}. Providers change billing often, so check each provider's own page before you rely on it. If something here is out of date, <a href="about.html">tell us</a> and we will fix it.</p>
+<h2>What this means for you</h2><ul class="l">
+<li><b>Chat apps are not the API.</b> A ChatGPT or Claude subscription paid in rupees does not give you API credits. The API is a separate product with separate billing.</li>
+<li><b>If you have a card that works abroad,</b> going direct to the provider is simple. Expect dollar billing and possible forex charges from your bank.</li>
+<li><b>If you do not,</b> you can use a gateway that bills in rupees. Yantra is one. Another Indian option is aicredits.in, and there are others, so compare before you pay.</li></ul>
+<h2>What a small top-up costs on a dollar gateway</h2><p>OpenRouter publishes a platform fee of 5.5% with a minimum of $0.80 on card payments (<a href="https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/" rel="noopener">OpenRouter blog</a>). A buyer in India shared a $5 top-up that came to $6.88 at checkout: $0.83 in fees plus $1.05 in tax. Tax treatment can differ by buyer, and your bank may add its own forex charge, so treat this as one example, not a rule. The fee has a minimum, so small top-ups pay a larger share.</p>
+<h2>How Yantra works, so you can compare</h2><ul class="l"><li>You top up a rupee wallet with UPI from ₹10 and pay for what you use. There is no subscription.</li><li>Model prices in rupees are public on the <a href="models.html">models page</a> before you sign up.</li><li>Unused credit can be refunded within 7 days of a top-up (see the <a href="legal/refund.html">refund policy</a>).</li><li>Yantra is built and run by one person in Kolhapur. It does not promise GST invoices or a formal SLA. If you need those, a company-run gateway or the provider directly is a better fit. The <a href="best-llm-api-gateway-india.html">gateway checklist</a> covers this.</li></ul>${HOW}`,
+  faq: [['Can I pay for the OpenAI API with UPI?', 'Not directly. As of December 2026, OpenAI\'s help page says API credit purchases are in US dollars. UPI is available for ChatGPT subscriptions, which are a different product.'], ['Does Anthropic accept UPI for the Claude API?', 'We found no UPI or rupee option for API credits. Anthropic introduced rupee pricing in July 2026 for its Pro, Max and Team plans.'], ['Can I use UPI for the Gemini API?', 'Google Cloud accepts UPI for Indian customers who pay in rupees. Check Google\'s current billing page for whether it covers your Gemini setup.'], ['Is paying through a gateway safe?', 'Use a small top-up first, read the refund policy and terms, and check who runs the service. Yantra is run by an individual and says so on the About page.'], ...COMMON_FAQ],
+  related: [['best-llm-api-gateway-india.html', 'Best LLM API gateway for India', 'How to choose'], ['ai-api-without-credit-card.html', 'AI API without a credit card', 'UPI instead of a dollar card'], ['openrouter-alternative-india.html', 'OpenRouter alternative', 'UPI and rupee billing'], ['about.html', 'About Yantra AI', 'Who runs it']],
+});
+
 // ── guides hub ───────────────────────────────────────────────────────────────
 const hub = [
   ['openai-api-india.html', 'OpenAI API in India', 'Use GPT with UPI, no international card'],
@@ -587,6 +611,7 @@ const hub = [
   ['ai-coding-tools-india.html', 'AI coding tools with UPI', 'Claude Code, Cursor, Cline, Codex'],
   ['ai-api-cost-calculator-india.html', 'AI API cost calculator', 'Monthly bill in ₹'],
   ['best-llm-api-gateway-india.html', 'Best LLM API gateway for India', 'Direct vs gateway vs UPI'],
+  ['pay-for-ai-api-with-upi-india.html', 'Pay for AI APIs with UPI?', 'What OpenAI, Claude and Gemini accept'],
   ['faq.html', 'Yantra AI FAQ', 'Paying, setup, privacy'],
   ['ai-api-price-report-india.html', 'AI API price report', 'This month in ₹'],
   ['gpu-compute-india.html', 'Rent a GPU in India', 'From about ₹6/hr, pay with UPI'],
