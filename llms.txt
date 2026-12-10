@@ -1,13 +1,13 @@
 # Yantra AI
 
-> Yantra AI (apikeys.in) is an LLM API gateway built for India: one API key that works with GPT, Claude, Gemini, DeepSeek and 350+ other AI models, billed per token in Indian rupees and topped up with UPI. It is a drop-in replacement for the OpenAI SDK — point the base URL at Yantra and change the key, nothing else.
+> Yantra AI (apikeys.in) is an LLM API gateway built for India: one API key that works with GPT, Claude, Gemini, DeepSeek and 500+ other AI models, billed per token in Indian rupees and topped up with UPI. It is a drop-in replacement for the OpenAI SDK — point the base URL at Yantra and change the key, nothing else.
 
 ## Key facts
 
 - **Base URL:** `https://api.aitklabs.in/v1` (OpenAI-compatible — works with the official OpenAI Python/Node SDKs)
 - **Auth:** `Authorization: Bearer yk_live_...`
 - **Billing:** per-token, in Indian rupees, paid via UPI. Minimum top-up ₹10. No subscription or monthly fee.
-- **Model coverage:** 350+ models across 20+ AI labs — OpenAI, Anthropic, Google, DeepSeek, Mistral, xAI, Moonshot AI, Z.AI, SiliconFlow, Fireworks AI, and community models via OpenRouter.
+- **Model coverage:** 500+ models across 20+ AI labs — OpenAI, Anthropic, Google, DeepSeek, Mistral, xAI, Moonshot AI, Z.AI, SiliconFlow, Fireworks AI, and community models via OpenRouter.
 - **Routing modes:** pass an explicit model id (e.g. `openai/gpt-5.5`), or use `auto` (same as `auto:balanced`), `auto:cheap`, `auto:fast`, `auto:reasoning`, or `auto:long-context` to let Yantra pick. Automatic failover to a sibling model if a provider errors.
 - **Security:** API keys are SHA-256 hashed server-side and never stored in plaintext. Prompt and completion content is never logged — only token counts, cost, and latency are recorded for billing.
 - **Payments:** top-ups are confirmed via a signed Razorpay webhook, not a client-side callback.
@@ -20,7 +20,7 @@
 - [Full reference for AI assistants](https://apikeys.in/llms-full.txt): all facts, FAQ and ₹ prices in one plain-text file
 
 - [Homepage](https://apikeys.in/): product overview, pricing model, how it works
-- [Models](https://apikeys.in/models.html): live, searchable catalog of all 350+ models with current INR pricing per million tokens
+- [Models](https://apikeys.in/models.html): live, searchable catalog of all 500+ models with current INR pricing per million tokens
 - [Playground](https://apikeys.in/playground.html): try any model in the browser, no signup required — real routing and cost shown live
 - [Workspace](https://apikeys.in/workspace.html): multi-file project editor where an AI proposes changes as reviewable diffs; code stays in the browser
 - [Docs](https://apikeys.in/docs.html): quick start (Python, Node.js, cURL), all endpoints, routing modes, images, text to speech, speech to text, video, embeddings, OpenCode setup, response headers, error codes and a FAQ — everything needed to integrate
@@ -36,7 +36,7 @@
 - [Image generation API (FLUX) in India](https://apikeys.in/ai-image-generation-api-india.html)
 - [Video, voice, speech-to-text and embedding models with live ₹ prices](https://apikeys.in/models.html#media)
 - [All model pages with ₹ prices, grouped by provider](https://apikeys.in/models/)
-- [Community and open-weight models with ₹ prices (490+ models)](https://apikeys.in/models/community.html)
+- [Community and open-weight models with ₹ prices (500+ models)](https://apikeys.in/models/community.html)
 - [Use Claude Code, Cursor, Cline and Codex with UPI](https://apikeys.in/ai-coding-tools-india.html)
 - [Rent an NVIDIA GPU by the minute, pay with UPI](https://apikeys.in/gpu-compute-india.html)
 - [How to choose an LLM API gateway in India](https://apikeys.in/best-llm-api-gateway-india.html)

@@ -451,7 +451,7 @@ ${JSON.stringify(ldBc, null, 1)}
   <div class="crumb"><a href="../index.html">Home</a> › <a href="../models.html">Models</a> › All model pages</div>
   <h1>All AI model pages with prices in ₹</h1>
   <p class="lead">${items.length} models from ${brands.length} providers. Each page shows the price per 1M input and output tokens in Indian rupees, the context size and a cost estimate. Pay with UPI from ₹10.</p>
-  <a class="cta" href="../models.html">Search and filter all 350+ models →</a>
+  <a class="cta" href="../models.html">Search and filter all 500+ models →</a>
   ${commCount ? `<p style="margin-top:12px">Looking for more? <a href="community.html">${commCount} community and open-weight models</a> with ₹ prices are listed on one page.</p>` : ''}
   ${sections}
   <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Yantra AI is an independent gateway and is not affiliated with or endorsed by the model providers listed. Names are used only to describe compatibility. Prices are per 1M tokens and change when providers change theirs; the models page shows live prices.</p>

@@ -4,8 +4,8 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="Try GPT, Claude, Gemini and 350+ models free in your browser, no signup. Send real prompts, see the routing and cost live, then get your API key.">
-<meta property="og:title" content="Try 350+ AI Models Free — Yantra AI Playground">
+<meta name="description" content="Try GPT, Claude, Gemini and 500+ models free in your browser, no signup. Send real prompts, see the routing and cost live, then get your API key.">
+<meta property="og:title" content="Try 500+ AI Models Free — Yantra AI Playground">
 <meta property="og:description" content="A live playground for GPT, Claude, Gemini, DeepSeek and hundreds more — see real routing, token counts and ₹ cost before you ever add a key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apikeys.in/playground.html">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Yantra AI — one API key for every AI model">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Try 350+ AI Models Free — Yantra AI Playground">
+<meta name="twitter:title" content="Try 500+ AI Models Free — Yantra AI Playground">
 <meta name="twitter:description" content="A live playground for GPT, Claude, Gemini, DeepSeek and hundreds more — see real routing, token counts and ₹ cost before you ever add a key.">
 <meta name="twitter:image" content="https://apikeys.in/assets/og-image.png">
 <link rel="canonical" href="https://apikeys.in/playground.html">
@@ -46,7 +46,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any (REST API)",
   "url": "https://apikeys.in/",
-  "description": "LLM API gateway with one key for GPT, Claude, Gemini, DeepSeek and 350+ AI models. Pay with UPI in Indian rupees.",
+  "description": "LLM API gateway with one key for GPT, Claude, Gemini, DeepSeek and 500+ AI models. Pay with UPI in Indian rupees.",
   "offers": {
     "@type": "Offer",
     "price": "10",
@@ -55,7 +55,7 @@
   },
   "featureList": [
     "OpenAI-compatible API",
-    "350+ models from 20+ AI labs",
+    "500+ models from 20+ AI labs",
     "UPI payments in INR",
     "Automatic provider failover",
     "Per-token billing in rupees",
@@ -84,7 +84,7 @@
 }
 </script>
 <meta name="theme-color" content="#eaeff7">
-<title>Free AI Playground: Test GPT, Claude, 350+ Models | Yantra AI</title>
+<title>Free AI Playground: Test GPT, Claude, 500+ Models | Yantra AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════
@@ -963,7 +963,7 @@ function loadCommunityModels(){
       // Real, live number — not a rounded marketing figure. Grows/shrinks
       // honestly as OpenRouter's own catalog does, no hardcoded "400+" to
       // eventually be wrong in either direction.
-      // "350+" only displays while it's actually true. If the live total ever
+      // "500+" only displays while it's actually true. If the live total ever
       // dips below that (OpenRouter's catalog shrinks, collisions increase,
       // etc.) this automatically falls back to the exact honest number
       // instead of silently becoming a false claim on the homepage.
@@ -971,7 +971,7 @@ function loadCommunityModels(){
       // Only touch the figure when the catalog genuinely loaded. A failed
       // fetch must leave the existing value alone — otherwise a momentary
       // network problem silently reports the static-only count.
-      if(statEl && communityLoaded){ var total=Object.keys(MODELS).length+count; statEl.textContent = '350+'; }
+      if(statEl && communityLoaded){ var total=Object.keys(MODELS).length+count; statEl.textContent = '500+'; }
       addNewModelsToDropdown();
       renderTicker();
       renderCommunityResults();
@@ -1378,7 +1378,7 @@ function renderTicker(){
   // number, so show the same figure as the server-rendered stat card. Once
   // real data is in, report exactly what's there.
   var realTotal=Object.keys(MODELS).length+Object.keys(MODELS_COMMUNITY).length;
-  var modelCount='350+';
+  var modelCount='500+';
   var items=[
     ['MODELS', String(modelCount), false],
     ['ONE KEY', 'yk_live_…', true],
