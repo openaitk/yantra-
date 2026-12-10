@@ -307,7 +307,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
         <h2>Available GPUs</h2>
         <p class="sub">Machines available right now, newest and biggest first. Each price is what you are billed per hour, shown before you rent. Availability changes minute by minute and depends on the machine's host.</p>
         <div class="filters"><label for="f-region" class="sub" style="margin:0">Location</label>
-          <select id="f-region" class="inp" aria-label="Location"><option value="all">All locations</option><option value="asia">Asia: India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea, Malaysia</option></select></div>
+          <select id="f-region" class="inp" aria-label="Location"><option value="all">All locations</option><option value="in">India only (every machine)</option><option value="asia">Asia: India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea, Malaysia</option></select></div>
         <div class="list" id="offers"><div class="empty">Loading machines…</div></div>
       </div>
     </div>
@@ -377,7 +377,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
 
   function renderOffers(){
     var box=$('offers'); box.textContent='';
-    if(!OFFERS.length){ box.appendChild(el('div','empty',$('f-region').value==='asia'?'No machines in those countries right now. Hosts come and go, so try again later or choose All locations.':'No machines match right now. Try again in a minute.')); return; }
+    if(!OFFERS.length){ box.appendChild(el('div','empty',$('f-region').value==='in'?'No machines in India right now. Hosts come and go, so try again later or choose Asia or All locations.':$('f-region').value==='asia'?'No machines in those countries right now. Hosts come and go, so try again later or choose All locations.':'No machines match right now. Try again in a minute.')); return; }
     var lastTier=null;
     OFFERS.forEach(function(o){
       if(o.tier_label && o.tier_label!==lastTier){ lastTier=o.tier_label; box.appendChild(el('div','grp',o.tier_label)); }
@@ -430,7 +430,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   }
 
   function loadOffers(){
-    return api('/app/compute/offers?region='+($('f-region').value==='asia'?'asia':'all')).then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
+    return api('/app/compute/offers?region='+($('f-region').value==='asia'||$('f-region').value==='in'?$('f-region').value:'all')).then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
       .catch(function(e){ var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty',e.message)); });
   }
 
