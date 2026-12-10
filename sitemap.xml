@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://apikeys.in/gpu-compute-india.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -289,12 +289,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://apikeys.in/models/fireworks-kimi-k3.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://apikeys.in/models/fireworks-llama-v3p1-nemotron-70b-instruct.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -320,12 +314,6 @@
   </url>
   <url>
     <loc>https://apikeys.in/models/fireworks-nemotron-nano-v2-12b-vl.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://apikeys.in/models/fireworks-qwen3-7-plus.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
