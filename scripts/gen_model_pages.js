@@ -151,7 +151,7 @@ function page(id, m, all) {
 <meta property="og:title" content="${esc(m.label)} — ${inr(m.inr.in)}/${inr(m.inr.out)} per 1M tokens">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/assets/og-image.png">
+<meta property="og:image" content="${SITE}/assets/og-image.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -347,7 +347,7 @@ try {
 <meta property="og:title" content="Community and open-weight AI models with prices in ₹">
 <meta property="og:description" content="${escC(desc)}">
 <meta property="og:url" content="${SITE}/models/community.html">
-<meta property="og:image" content="${SITE}/assets/og-image.png">
+<meta property="og:image" content="${SITE}/assets/og-image.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -431,7 +431,7 @@ try {
 <meta property="og:title" content="All AI model pages with prices in ₹">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}/models/">
-<meta property="og:image" content="${SITE}/assets/og-image.png">
+<meta property="og:image" content="${SITE}/assets/og-image.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
