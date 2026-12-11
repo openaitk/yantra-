@@ -1,5 +1,5 @@
 # Yantra AI (apikeys.in): full reference
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 > Yantra AI is an OpenAI-compatible LLM API gateway for India. One API key works with GPT, Claude, Gemini, DeepSeek, Mistral, Grok and 500+ other models. It is billed per use in Indian rupees and paid with UPI. Operated by Aditya Sunil Borgaonkar, Kolhapur, Maharashtra, India. Independent: not affiliated with OpenAI, Anthropic, Google or any other model provider.
 
@@ -114,7 +114,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Students and hackathons: https://apikeys.in/students.html
 - All guides: https://apikeys.in/guides.html
 
-## Model prices in rupees per 1M tokens (2026-12-10, 80 main models)
+## Model prices in rupees per 1M tokens (2026-12-11, 84 main models)
 These are the main direct models. Hundreds more community and open-weight models are routed through OpenRouter and listed with prices on https://apikeys.in/models.html. Prices can change; the live list is GET https://api.aitklabs.in/v1/models.
 - Claude Fable 5 (anthropic/claude-fable-5): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
 - Claude Fable 5.1 (anthropic/claude-fable-5-1): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
@@ -133,14 +133,18 @@ These are the main direct models. Hundreds more community and open-weight models
 - DeepSeek V4 Pro (0813) (deepseek/deepseek-v4-pro): input ₹143.45 / output ₹430.35 per 1M tokens, context 1M
 - DeepSeek V4.1 Flash (deepseek/deepseek-v4.1-flash): input ₹32.60 / output ₹130.41 per 1M tokens, context 1M
 - GLM-4.5 Air (fireworks/glm-4p5-air): input ₹129.95 / output ₹129.95 per 1M tokens, context 131K
+- Llama V3.1 Nemotron 70B Instruct (fireworks/llama-v3p1-nemotron-70b-instruct): input ₹97.75 / output ₹97.75 per 1M tokens, context 128K
 - Nemotron 3 Super 120B A12B Bf16 (fireworks/nemotron-3-super-120b-a12b-bf16): input ₹129.95 / output ₹129.95 per 1M tokens, context 128K
 - Nemotron 3 Ultra (fireworks/nemotron-3-ultra): input ₹65.55 / output ₹261.05 per 1M tokens, context 128K
+- Nemotron Nano 3 30B A3B (fireworks/nemotron-nano-3-30b-a3b): input ₹54.05 / output ₹54.05 per 1M tokens, context 128K
+- Nemotron Nano V2 12B Vl (fireworks/nemotron-nano-v2-12b-vl): input ₹21.85 / output ₹21.85 per 1M tokens, context 128K
 - Gemini 3 Flash Preview (gemini/gemini-3-flash-preview): input ₹54.34 / output ₹326.02 per 1M tokens, context 1.048576M
 - Gemini 3.1 Flash Lite Preview (gemini/gemini-3.1-flash-lite-preview): input ₹27.17 / output ₹163.01 per 1M tokens, context 1.048576M
 - Gemini 4 Hydrogen (gemini/gemini-4-hydrogen): input ₹163.01 / output ₹815.06 per 1M tokens, context 1.048576M
 - Gemma 4 26B A4B (gemini/gemma-4-26b-a4b-it): input ₹8.69 / output ₹10.87 per 1M tokens, context 262K
 - Gemma 4 31B (gemini/gemma-4-31b-it): input ₹21.73 / output ₹43.47 per 1M tokens, context 262K
 - Gemini 3.1 Flash-Lite (google/gemini-3.1-flash-lite): input ₹27.60 / output ₹163.3 per 1M tokens, context 1M
+- Gemini 3.1 Pro (google/gemini-3.1-pro): input ₹217.35 / output ₹1,304.1 per 1M tokens, context 1M
 - Gemini 3.5 Flash (google/gemini-3.5-flash): input ₹163.01 / output ₹978.08 per 1M tokens, context 1M
 - Gemini 3.5 Flash-Lite (google/gemini-3.5-flash-lite): input ₹32.20 / output ₹271.4 per 1M tokens, context 1M
 - Gemini 3.6 Flash (google/gemini-3.6-flash): input ₹81.51 / output ₹407.54 per 1M tokens, context 1M
