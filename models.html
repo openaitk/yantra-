@@ -923,6 +923,7 @@ function jset(k,v){ store.set(k, JSON.stringify(v)); }
 /* ════════════ model registry (mirrors backend src/router/registry.js) ════════════ */
 var MODELS = {
   "openai/gpt-6.2-sol": { provider:"openai", label:"GPT-6.2 Sol", inr:{in:217.35,out:1086.75}, ctx:270000, tags:["reasoning","vision","flagship"], blurb:"Newest Sol - $2/$10 per 1M tokens, same price as 6.1." },
+  "openai/gpt-6.3-astra": { provider:"openai", label:"GPT-6.3 Astra", inr:{in:869.4,out:4347}, ctx:270000, tags:["reasoning","vision","flagship"], blurb:"OpenAI's newest flagship - same $8/$40 price as 6.2 Astra." },
   "openai/gpt-6.2-astra": { provider:"openai", label:"GPT-6.2 Astra", inr:{in:869.4,out:4347}, ctx:270000, tags:["reasoning","vision","flagship"], blurb:"OpenAI's top model - now $8/$40, 20% below GPT-6 Astra." },
   "openai/gpt-6.1-sol": { provider:"openai", label:"GPT-6.1 Sol", inr:{in:217.35,out:1086.75}, ctx:270000, tags:["reasoning","vision","tools","flagship"], blurb:"Near-Astra intelligence at a fifth of the price - $2/$10." },
   "openai/gpt-6-luna": { provider:"openai", label:"GPT-6 Luna", inr:{in:10.87,out:54.34}, ctx:270000, tags:["fast","cheap","vision","tools"], blurb:"Cheapest GPT-6 - $0.10/$0.50 per 1M tokens." },
