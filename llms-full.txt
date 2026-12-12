@@ -1,5 +1,5 @@
 # Yantra AI (apikeys.in): full reference
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 > Yantra AI is an OpenAI-compatible LLM API gateway for India. One API key works with GPT, Claude, Gemini, DeepSeek, Mistral, Grok and 500+ other models. It is billed per use in Indian rupees and paid with UPI. Operated by Aditya Sunil Borgaonkar, Kolhapur, Maharashtra, India. Independent: not affiliated with OpenAI, Anthropic, Google or any other model provider.
 
@@ -114,7 +114,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Students and hackathons: https://apikeys.in/students.html
 - All guides: https://apikeys.in/guides.html
 
-## Model prices in rupees per 1M tokens (2026-12-11, 84 main models)
+## Model prices in rupees per 1M tokens (2026-12-12, 86 main models)
 These are the main direct models. Hundreds more community and open-weight models are routed through OpenRouter and listed with prices on https://apikeys.in/models.html. Prices can change; the live list is GET https://api.aitklabs.in/v1/models.
 - Claude Fable 5 (anthropic/claude-fable-5): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
 - Claude Fable 5.1 (anthropic/claude-fable-5-1): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
@@ -153,6 +153,7 @@ These are the main direct models. Hundreds more community and open-weight models
 - Gemini 4 Argon (google/gemini-4-argon): input ₹434.7 / output ₹2,173.5 per 1M tokens, context 1M
 - MiniMax M3 (minimax/minimax-m3): input ₹32.20 / output ₹129.95 per 1M tokens, context 1M
 - Codestral (mistral/codestral): input ₹32.60 / output ₹97.81 per 1M tokens, context 256K
+- Mistral Large (mistral/mistral-large): input ₹54.34 / output ₹163.01 per 1M tokens, context 128K
 - Mistral Medium 3.5 (mistral/mistral-medium-3.5): input ₹163.3 / output ₹815.35 per 1M tokens, context 256K
 - Mistral Small (mistral/mistral-small): input ₹16.31 / output ₹65.21 per 1M tokens, context 128K
 - Kimi K2.6 (moonshot/kimi-k2.6): input ₹103.5 / output ₹434.7 per 1M tokens, context 256K
@@ -180,6 +181,7 @@ These are the main direct models. Hundreds more community and open-weight models
 - GPT-6 Sol (openai/gpt-6-sol): input ₹217.35 / output ₹1,086.75 per 1M tokens, context 270K
 - GPT-6.1 Sol (openai/gpt-6.1-sol): input ₹217.35 / output ₹1,086.75 per 1M tokens, context 270K
 - GPT-6.1 Terra (openai/gpt-6.1-terra): input ₹108.68 / output ₹543.38 per 1M tokens, context 270K
+- GPT-OSS 120B (openai/gpt-oss-120b): input ₹5.75 / output ₹49.45 per 1M tokens, context 131K
 - GPT-OSS 20B (openai/gpt-oss-20b): input ₹8.05 / output ₹32.20 per 1M tokens, context 131K
 - o3 (openai/o3): input ₹217.35 / output ₹869.4 per 1M tokens, context 200K
 - Qwen3.6 27B (qwen/qwen3.6-27b): input ₹32.20 / output ₹347.3 per 1M tokens, context 262K
