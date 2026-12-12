@@ -114,7 +114,7 @@ The status page shows live health, and a monitor checks the website and API ever
 - Students and hackathons: https://apikeys.in/students.html
 - All guides: https://apikeys.in/guides.html
 
-## Model prices in rupees per 1M tokens (2026-12-12, 87 main models)
+## Model prices in rupees per 1M tokens (2026-12-12, 81 main models)
 These are the main direct models. Hundreds more community and open-weight models are routed through OpenRouter and listed with prices on https://apikeys.in/models.html. Prices can change; the live list is GET https://api.aitklabs.in/v1/models.
 - Claude Fable 5 (anthropic/claude-fable-5): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
 - Claude Fable 5.1 (anthropic/claude-fable-5-1): input ₹1,086.75 / output ₹5,433.75 per 1M tokens, context 1M
@@ -133,11 +133,7 @@ These are the main direct models. Hundreds more community and open-weight models
 - DeepSeek V4 Pro (0813) (deepseek/deepseek-v4-pro): input ₹143.45 / output ₹430.35 per 1M tokens, context 1M
 - DeepSeek V4.1 Flash (deepseek/deepseek-v4.1-flash): input ₹32.60 / output ₹130.41 per 1M tokens, context 1M
 - GLM-4.5 Air (fireworks/glm-4p5-air): input ₹129.95 / output ₹129.95 per 1M tokens, context 131K
-- Llama V3.1 Nemotron 70B Instruct (fireworks/llama-v3p1-nemotron-70b-instruct): input ₹97.75 / output ₹97.75 per 1M tokens, context 128K
-- Nemotron 3 Super 120B A12B Bf16 (fireworks/nemotron-3-super-120b-a12b-bf16): input ₹129.95 / output ₹129.95 per 1M tokens, context 128K
 - Nemotron 3 Ultra (fireworks/nemotron-3-ultra): input ₹65.55 / output ₹261.05 per 1M tokens, context 128K
-- Nemotron Nano 3 30B A3B (fireworks/nemotron-nano-3-30b-a3b): input ₹54.05 / output ₹54.05 per 1M tokens, context 128K
-- Nemotron Nano V2 12B Vl (fireworks/nemotron-nano-v2-12b-vl): input ₹21.85 / output ₹21.85 per 1M tokens, context 128K
 - Gemini 3 Flash Preview (gemini/gemini-3-flash-preview): input ₹54.34 / output ₹326.02 per 1M tokens, context 1.048576M
 - Gemini 3.1 Flash Lite Preview (gemini/gemini-3.1-flash-lite-preview): input ₹27.17 / output ₹163.01 per 1M tokens, context 1.048576M
 - Gemini 4 Hydrogen (gemini/gemini-4-hydrogen): input ₹163.01 / output ₹815.06 per 1M tokens, context 1.048576M
@@ -153,7 +149,6 @@ These are the main direct models. Hundreds more community and open-weight models
 - Gemini 4 Argon (google/gemini-4-argon): input ₹434.7 / output ₹2,173.5 per 1M tokens, context 1M
 - MiniMax M3 (minimax/minimax-m3): input ₹32.20 / output ₹129.95 per 1M tokens, context 1M
 - Codestral (mistral/codestral): input ₹32.60 / output ₹97.81 per 1M tokens, context 256K
-- Mistral Large (mistral/mistral-large): input ₹54.34 / output ₹163.01 per 1M tokens, context 128K
 - Mistral Medium 3.5 (mistral/mistral-medium-3.5): input ₹163.3 / output ₹815.35 per 1M tokens, context 256K
 - Mistral Small (mistral/mistral-small): input ₹16.31 / output ₹65.21 per 1M tokens, context 128K
 - Kimi K2.6 (moonshot/kimi-k2.6): input ₹103.5 / output ₹434.7 per 1M tokens, context 256K
@@ -182,7 +177,6 @@ These are the main direct models. Hundreds more community and open-weight models
 - GPT-6.1 Sol (openai/gpt-6.1-sol): input ₹217.35 / output ₹1,086.75 per 1M tokens, context 270K
 - GPT-6.1 Terra (openai/gpt-6.1-terra): input ₹108.68 / output ₹543.38 per 1M tokens, context 270K
 - GPT-6.3 Astra (openai/gpt-6.3-astra): input ₹869.4 / output ₹4,347 per 1M tokens, context 270K
-- GPT-OSS 120B (openai/gpt-oss-120b): input ₹5.75 / output ₹49.45 per 1M tokens, context 131K
 - GPT-OSS 20B (openai/gpt-oss-20b): input ₹8.05 / output ₹32.20 per 1M tokens, context 131K
 - o3 (openai/o3): input ₹217.35 / output ₹869.4 per 1M tokens, context 200K
 - Qwen3.6 27B (qwen/qwen3.6-27b): input ₹32.20 / output ₹347.3 per 1M tokens, context 262K
