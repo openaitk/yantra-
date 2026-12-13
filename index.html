@@ -1524,6 +1524,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
     </div>
   </section>
 
+  <section class="section" id="gpu-compute">
+    <div class="wrap">
+      <div class="section-head"><h2 class="s-title">Need a GPU, not just a model?</h2><div class="s-sub">Rent an RTX 5090, RTX 4090 or a big-memory A100 or H100 by the minute. Pay in rupees with the same UPI wallet and connect over SSH.</div></div>
+      <style>
+        .gpu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:6px 0 20px}
+        .gpu-card{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+        .gpu-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+        .gpu-card:focus-visible,.gpu-cta:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+        .gpu-k{display:block;font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+        .gpu-n{display:block;font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:-.4px;margin-bottom:4px}
+        .gpu-d{display:block;font-size:14px;color:var(--text2);line-height:1.5}
+        .gpu-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px}
+        .gpu-note{font-size:13px;color:var(--text3);margin-top:12px}
+      </style>
+      <div class="gpu-grid">
+        <a class="gpu-card" href="rent-rtx-5090-india.html"><span class="gpu-k">Newest</span><span class="gpu-n">RTX 5090 &middot; 32 GB</span><span class="gpu-d">Largest memory on one consumer card. Bigger models and longer contexts.</span></a>
+        <a class="gpu-card" href="rent-rtx-4090-india.html"><span class="gpu-k">All-rounder</span><span class="gpu-n">RTX 4090 &middot; 24 GB</span><span class="gpu-d">Image models, QLoRA fine-tuning and running open LLMs.</span></a>
+        <a class="gpu-card" href="h100-a100-gpu-rental-india.html"><span class="gpu-k">Training</span><span class="gpu-n">A100 &middot; H100 &middot; H200</span><span class="gpu-d">40 to 141 GB, single and multi-GPU machines when hosts list them.</span></a>
+        <a class="gpu-card" href="gpu-for-llm-fine-tuning-india.html"><span class="gpu-k">Guide</span><span class="gpu-n">How much VRAM?</span><span class="gpu-d">What you need to fine-tune 7B, 14B, 32B and 70B models.</span></a>
+      </div>
+      <div style="text-align:center"><a class="gpu-cta" href="gpu-compute-india.html">Rent a GPU in India &rarr;</a></div>
+      <div class="gpu-note" style="text-align:center">Machines come from independent hosts, so what is free changes through the day. The exact hourly price in &#8377; is shown before you rent. India-only and Asia filters available.</div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2 class="s-title">Why Yantra</h2><div class="s-sub">A single, billed LLM API — one front door to the whole model ecosystem, paid in rupees over UPI.</div></div>
