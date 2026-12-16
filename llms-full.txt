@@ -138,9 +138,9 @@ These are the main direct models. Hundreds more community and open-weight models
 - Nemotron 3 Ultra (fireworks/nemotron-3-ultra): input ₹65.55 / output ₹261.05 per 1M tokens, context 128K
 - Nemotron Nano 3 30B A3B (fireworks/nemotron-nano-3-30b-a3b): input ₹54.05 / output ₹54.05 per 1M tokens, context 128K
 - Nemotron Nano V2 12B Vl (fireworks/nemotron-nano-v2-12b-vl): input ₹21.85 / output ₹21.85 per 1M tokens, context 128K
-- Gemini 3 Flash Preview (gemini/gemini-3-flash-preview): input ₹54.34 / output ₹326.02 per 1M tokens, context 1.048576M
-- Gemini 3.1 Flash Lite Preview (gemini/gemini-3.1-flash-lite-preview): input ₹27.17 / output ₹163.01 per 1M tokens, context 1.048576M
-- Gemini 4 Hydrogen (gemini/gemini-4-hydrogen): input ₹163.01 / output ₹815.06 per 1M tokens, context 1.048576M
+- Gemini 3 Flash Preview (gemini/gemini-3-flash-preview): input ₹54.34 / output ₹326.02 per 1M tokens, context 1M
+- Gemini 3.1 Flash Lite Preview (gemini/gemini-3.1-flash-lite-preview): input ₹27.17 / output ₹163.01 per 1M tokens, context 1M
+- Gemini 4 Hydrogen (gemini/gemini-4-hydrogen): input ₹163.01 / output ₹815.06 per 1M tokens, context 1M
 - Gemma 4 26B A4B (gemini/gemma-4-26b-a4b-it): input ₹8.69 / output ₹10.87 per 1M tokens, context 262K
 - Gemma 4 31B (gemini/gemma-4-31b-it): input ₹21.73 / output ₹43.47 per 1M tokens, context 262K
 - Gemini 3.1 Flash-Lite (google/gemini-3.1-flash-lite): input ₹27.60 / output ₹163.3 per 1M tokens, context 1M
@@ -199,4 +199,4 @@ These are the main direct models. Hundreds more community and open-weight models
 - GLM 5.1 (zai/glm-5.1): input ₹144.54 / output ₹454.26 per 1M tokens, context 205K
 - GLM-5.2 (zai/glm-5.2): input ₹151.8 / output ₹478.4 per 1M tokens, context 1M
 - GLM-5.3 (zai/glm-5.3): input ₹151.8 / output ₹478.4 per 1M tokens, context 1M
-- GLM 5.3 FlashX Legal (zai/glm-5.3-flashx-legal): input ₹40.20 / output ₹135.85 per 1M tokens, context 1.048576M
+- GLM 5.3 FlashX Legal (zai/glm-5.3-flashx-legal): input ₹40.20 / output ₹135.85 per 1M tokens, context 1M
