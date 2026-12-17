@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use CrewAI with GPT, Claude, Gemini in India | Yantra AI</title>
+<meta name="description" content="Run CrewAI agents on 500+ models through Yantra with a custom base_url and one key. Pay in rupees with UPI. Python example included.">
+<link rel="canonical" href="https://apikeys.in/crewai-openai-india.html">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yantra AI">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Use CrewAI with GPT, Claude and Gemini from India">
+<meta property="og:description" content="Run CrewAI agents on 500+ models through Yantra with a custom base_url and one key. Pay in rupees with UPI. Python example included.">
+<meta property="og:url" content="https://apikeys.in/crewai-openai-india.html">
+<meta property="og:image" content="https://apikeys.in/assets/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use CrewAI with GPT, Claude and Gemini from India">
+<meta name="twitter:description" content="Run CrewAI agents on 500+ models through Yantra with a custom base_url and one key. Pay in rupees with UPI. Python example included.">
+<meta name="twitter:image" content="https://apikeys.in/assets/og-image.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Use CrewAI with GPT, Claude and Gemini from India",
+ "description": "Run CrewAI agents on 500+ models through Yantra with a custom base_url and one key. Pay in rupees with UPI. Python example included.",
+ "url": "https://apikeys.in/crewai-openai-india.html",
+ "dateModified": "2026-12-14",
+ "datePublished": "2026-12-14",
+ "inLanguage": "en-IN",
+ "author": {
+  "@type": "Organization",
+  "name": "Yantra AI",
+  "url": "https://apikeys.in/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Yantra AI",
+  "url": "https://apikeys.in/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does CrewAI work with Yantra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. CrewAI's LLM class takes a base_url and api_key, so any OpenAI-compatible API works."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What base_url do I use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "https://api.aitklabs.in/v1"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the model start with openai/ twice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CrewAI uses LiteLLM, whose first openai/ means \"OpenAI-style API\". The rest is the Yantra model id."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I pay for it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You top up a prepaid wallet in rupees with UPI from ₹10 and pay per token."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://apikeys.in/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://apikeys.in/guides.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "CrewAI",
+   "item": "https://apikeys.in/crewai-openai-india.html"
+  }
+ ]
+}
+</script>
+<style>
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+ --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{background:var(--card);border-bottom:1px solid var(--border);padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#00d4ff,#9d4edd);
+ display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--fd)}
+.bn{font-family:var(--fd);font-weight:800;font-size:17px;color:var(--text)}
+.bn span{color:var(--cyan)}
+main{padding:30px 0 60px}
+.crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
+.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
+.by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
+.mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
+.lead{font-size:16px;color:var(--text2);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px 16px}
+.kpi .l{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-bottom:5px}
+.kpi .v{font-family:var(--fd);font-weight:800;font-size:20px;letter-spacing:-.5px}
+h2{font-family:var(--fd);font-weight:700;font-size:19px;margin:28px 0 10px}
+p{color:var(--text2);margin-bottom:13px}
+pre{background:#0d1528;color:#e2eaff;border-radius:12px;padding:16px;overflow-x:auto;
+ font-family:var(--fm);font-size:12.5px;line-height:1.6;margin-bottom:14px}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin:14px 0 6px}
+.alt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;
+ text-decoration:none;display:block;transition:all .2s}
+.alt:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.alt-k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;margin-bottom:4px}
+.alt-n{display:block;font-family:var(--fd);font-weight:700;font-size:15px;color:var(--text);margin-bottom:3px}
+.alt-p{display:block;font-family:var(--fm);font-size:11.5px;color:var(--text2)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--cyan),#005599);
+ color:#fff;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:15px;
+ padding:13px 24px;border-radius:12px;margin:8px 0 4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+ padding:4px 9px;border-radius:6px;background:rgba(0,105,184,.09);color:var(--cyan)}
+footer{border-top:1px solid var(--border);padding:24px 0 50px;text-align:center;font-size:13px;color:var(--text3)}
+footer a{color:var(--text2);text-decoration:none;margin:0 7px}
+
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:12px 0 8px;font-size:14.5px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--border)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);background:rgba(15,40,90,.04)}
+td.p{font-family:var(--fm);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--text3);margin:4px 0 16px}
+.box{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--saffron);border-radius:10px;padding:13px 16px;margin:14px 0}
+.box p{margin:0}
+ul.l{margin:0 0 14px 20px;color:var(--text2)}ul.l li{margin-bottom:6px}
+h3.q{font-family:var(--fd);font-size:16px;margin:14px 0 4px}
+.wrap{max-width:820px}
+</style>
+<script src="/assets/yk.js" defer></script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">य</span><span class="bn">Yantra <span>AI</span></span></a>
+</div></div>
+<main><div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › CrewAI</div>
+  <h1>Use CrewAI with GPT, Claude and Gemini from India</h1>
+  <p class="lead">CrewAI lets you give each agent an LLM with a custom base URL. Point it at Yantra and run your agents on GPT, Claude, Gemini or DeepSeek with one rupee-billed key.</p>
+  <a class="cta" href="dashboard.html">Get your API key →</a>
+  <h2>Setup</h2>
+  <div class="box"><p>Base URL: <span style="font-family:var(--fm)">https://api.aitklabs.in/v1</span><br>Key: your Yantra key, starting with <span style="font-family:var(--fm)">yk_live_</span><br>Model: any id from the <a href="models.html">models page</a></p></div>
+  <ol class="l"><li>Create a Yantra account, add credit with UPI (minimum ₹10) and create an API key on the <a href="dashboard.html">dashboard</a>. The key starts with <span style="font-family:var(--fm)">yk_live_</span>.</li>
+<li>Set the key: <span style="font-family:var(--fm)">export YANTRA_API_KEY=yk_live_xxxxxxxx</span></li>
+<li>Create an LLM that points at Yantra and give it to your agents:</li>
+</ol>
+<pre>import os
+from crewai import Agent, LLM
+
+llm = LLM(
+    model="openai/openai/gpt-5.5",   # "openai/" selects the OpenAI-style API, the rest is the Yantra model id
+    base_url="https://api.aitklabs.in/v1",
+    api_key=os.environ["YANTRA_API_KEY"],
+)
+
+researcher = Agent(
+    role="Researcher",
+    goal="Find and summarise facts",
+    backstory="Careful and concise.",
+    llm=llm,
+)</pre>
+  <h2>Save money with a cheaper model for simple agents</h2><p>Give planning agents a stronger model and simple extraction agents <span style="font-family:var(--fm)">auto:cheap</span>. Create one <span style="font-family:var(--fm)">LLM</span> object for each and assign them per agent.</p>
+  <h2>Tips</h2><ul class="l">
+<li>Model ids look like <span style="font-family:var(--fm)">openai/gpt-5.5</span> or <span style="font-family:var(--fm)">anthropic/claude-sonnet-5-5</span>. The full list with rupee prices is on the <a href="models.html">models page</a>.</li>
+<li><span style="font-family:var(--fm)">auto:cheap</span> picks a low-cost model for you, which suits background steps in CrewAI.</li>
+<li>Set a credit limit on the key you give CrewAI so a looping job cannot use up your balance.</li>
+<li>If a model name is rejected, copy the id exactly as shown on the models page, including the part before the slash.</li>
+</ul>
+  <h2>How it works</h2>
+  <p>You top up a balance in rupees with UPI (minimum ₹10) and get one API key. CrewAI calls Yantra the way it calls OpenAI: the same request and response shape. You pay per token from your balance, with no subscription and no monthly fee. See <a href="llm-api-pricing-india.html">current prices in ₹</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <h3 class="q">Does CrewAI work with Yantra?</h3><p>Yes. CrewAI's LLM class takes a base_url and api_key, so any OpenAI-compatible API works.</p>
+  <h3 class="q">What base_url do I use?</h3><p>https://api.aitklabs.in/v1</p>
+  <h3 class="q">Why does the model start with openai/ twice?</h3><p>CrewAI uses LiteLLM, whose first openai/ means &quot;OpenAI-style API&quot;. The rest is the Yantra model id.</p>
+  <h3 class="q">How do I pay for it?</h3><p>You top up a prepaid wallet in rupees with UPI from ₹10 and pay per token.</p>
+  <h2>Keep reading</h2>
+  <div class="alts"><a class="alt" href="dify-openai-india.html"><span class="alt-n">Dify</span><span class="alt-p">Setup guide</span></a><a class="alt" href="flowise-openai-india.html"><span class="alt-n">Flowise</span><span class="alt-p">Setup guide</span></a><a class="alt" href="n8n-openai-india.html"><span class="alt-n">n8n</span><span class="alt-p">Workflow automation</span></a><a class="alt" href="open-webui-india.html"><span class="alt-n">Open WebUI</span><span class="alt-p">Self-hosted chat</span></a><a class="alt" href="langchain-openai-india.html"><span class="alt-n">LangChain</span><span class="alt-p">Python and JS framework</span></a><a class="alt" href="cursor-india.html"><span class="alt-n">Cursor</span><span class="alt-p">AI code editor</span></a></div>
+  <a class="cta" href="dashboard.html">Get your API key →</a>
+  <p style="font-size:12.5px;color:var(--text3);margin-top:22px">Menu names can differ between versions of the tool. Yantra AI is an independent gateway and is not affiliated with or endorsed by the tools or model providers named on this page. Product names are used only to describe compatibility.</p>
+</div></main>
+<footer><div class="wrap">
+  <a href="index.html">Home</a> · <a href="models.html">Models</a> · <a href="guides.html">Guides</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="docs.html">Docs</a> · <a href="status.html">Status</a> · <a href="legal/terms.html">Terms</a> · <a href="legal/privacy.html">Privacy</a>
+  <div style="margin-top:9px">© 2026 Yantra AI · Kolhapur, Maharashtra, India</div>
+</div></footer>
+</body>
+</html>
