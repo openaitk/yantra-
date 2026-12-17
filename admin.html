@@ -91,6 +91,21 @@ details.errs{margin-top:6px;font-size:12px;color:var(--text2);} details.errs sum
 
     <div id="err"></div>
 
+    <div class="panel" id="top-panel">
+      <h3>Top spenders <span class="mono" style="font-weight:400;color:var(--text3);font-size:11.5px" id="top-sum"></span></h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+        <button class="btn ghost" id="tr-today" onclick="loadTop('today')">Today</button>
+        <button class="btn ghost" id="tr-7d" onclick="loadTop('7d')">7 days</button>
+        <button class="btn ghost" id="tr-30d" onclick="loadTop('30d')">30 days</button>
+        <button class="btn ghost" id="tr-all" onclick="loadTop('all')">All time</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Customer</th><th>Spent</th><th>Requests</th><th>Spent most on</th></tr></thead>
+        <tbody id="top-rows"><tr><td colspan="4">—</td></tr></tbody>
+      </table></div>
+      <div class="muted">"Today" means since midnight India time. Spent is what customers were charged, not your cost.</div>
+    </div>
+
     <div class="panel" id="fb-panel">
       <h3>Customer feedback <span class="mono" style="font-weight:400;color:var(--text3);font-size:11.5px" id="fb-count"></span></h3>
       <div class="muted">Only entries where the person allowed public display can be approved. Approved entries appear on the home page.</div>
@@ -192,7 +207,7 @@ function load(fromGate){
       if(!r.ok) throw new Error('Server returned HTTP ' + r.status);
       return r.json();
     })
-    .then(function(d){ render(d); loadHealth(); loadFunnel(); loadFeedback(); })
+    .then(function(d){ render(d); loadTop(); loadHealth(); loadFunnel(); loadFeedback(); })
     .catch(function(e){
       if(fromGate){ $('gate-err').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; }
       else { $('err').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; }
@@ -274,6 +289,25 @@ function render(d){
     return '<tr><td class="em">' + esc(x.day) + '</td><td>' + num(x.requests) + '</td><td class="mono">' + inr(x.paise) + '</td></tr>';
   }).join('');
   $('t-daily').innerHTML = drows || '<tr><td colspan="3">No usage yet.</td></tr>';
+}
+
+// ── Top spenders ───────────────────────────────────────────────
+var TOPRANGE = 'today';
+function loadTop(range){
+  if(!TOKEN) return;
+  TOPRANGE = range || TOPRANGE;
+  ['today','7d','30d','all'].forEach(function(r){ var b=$('tr-'+r); if(b) b.style.borderColor = (r===TOPRANGE ? 'var(--cyan)' : ''); });
+  fetch(BASE + '/app/admin/top-spenders?range=' + TOPRANGE + '&limit=25', { headers: { 'x-admin-token': TOKEN } })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status + (r.status===404 ? ' (update the backend to see this panel)' : '')); return r.json(); })
+    .then(function(d){
+      $('top-sum').textContent = inr(d.total.spent_paise) + ' from ' + num(d.total.accounts) + ' customers, ' + num(d.total.requests) + ' requests';
+      var rows = (d.customers||[]).map(function(c){
+        var models = (c.top_models||[]).map(function(m){ return esc(m.model) + ' <span class="mono">' + inr(m.spent_paise) + '</span>'; }).join('<br>');
+        return '<tr><td class="em">' + esc(c.email) + '</td><td class="mono">' + inr(c.spent_paise) + '</td><td>' + num(c.requests) + '</td><td style="font-size:12px">' + models + '</td></tr>';
+      }).join('');
+      $('top-rows').innerHTML = rows || '<tr><td colspan="4">No usage in this period.</td></tr>';
+    })
+    .catch(function(e){ $('top-rows').innerHTML = '<tr><td colspan="4">' + esc(e.message) + '</td></tr>'; });
 }
 
 // ── Health panel ───────────────────────────────────────────────
