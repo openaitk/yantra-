@@ -78,7 +78,7 @@ const TOOLS = [
 <li>Add the key to the ${mono('.env')} file next to your LibreChat install: ${mono('YANTRA_API_KEY=yk_live_xxxxxxxx')}</li>
 <li>Add this to ${mono('librechat.yaml')} under <b>endpoints</b>:</li>
 </ol>
-<pre>endpoints:
+<pre tabindex="0">endpoints:
   custom:
     - name: "Yantra"
       apiKey: "\${YANTRA_API_KEY}"
@@ -108,7 +108,7 @@ const TOOLS = [
 <li>Set the key as an environment variable: ${mono('export YANTRA_API_KEY=yk_live_xxxxxxxx')}</li>
 <li>Call it from Python. Use LiteLLM's ${mono('openai/')} prefix, then the Yantra model id:</li>
 </ol>
-<pre>import os
+<pre tabindex="0">import os
 from litellm import completion
 
 resp = completion(
@@ -119,7 +119,7 @@ resp = completion(
 )
 print(resp.choices[0].message.content)</pre>
 <ol class="l" start="4"><li>For the LiteLLM proxy, add the same values to ${mono('config.yaml')}:</li></ol>
-<pre>model_list:
+<pre tabindex="0">model_list:
   - model_name: gpt-yantra
     litellm_params:
       model: openai/openai/gpt-5.5
@@ -164,7 +164,7 @@ print(resp.choices[0].message.content)</pre>
 <li>Set the key: ${mono('export YANTRA_API_KEY=yk_live_xxxxxxxx')}</li>
 <li>Create an LLM that points at Yantra and give it to your agents:</li>
 </ol>
-<pre>import os
+<pre tabindex="0">import os
 from crewai import Agent, LLM
 
 llm = LLM(
@@ -198,7 +198,7 @@ researcher = Agent(
 <li>Set the key: ${mono('export YANTRA_API_KEY=yk_live_xxxxxxxx')}</li>
 <li>Create the LLM and use it:</li>
 </ol>
-<pre>import os
+<pre tabindex="0">import os
 from llama_index.llms.openai_like import OpenAILike
 
 llm = OpenAILike(

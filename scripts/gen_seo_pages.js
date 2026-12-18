@@ -18,7 +18,7 @@ const IMG = require(process.env.IMAGE_MODULE || './backend/src/router/imageModel
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (id) => id.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: n < 100 && n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-const ctx = (n) => (n >= 1e6 ? (n / 1e6) + 'M' : Math.round(n / 1000) + 'K');
+const ctx = (n) => (n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : Math.round(n / 1000) + 'K');
 const hasPage = (id) => fs.existsSync(path.join(OUT, 'models', slug(id) + '.html'));
 
 const live = () => Object.keys(MODELS).filter((id) => { const m = getModel(id); return m && !m.unverifiedDeploy && m.provider !== 'local' && m.inr && (m.inr.in > 0 || m.inr.out > 0); });
@@ -77,7 +77,7 @@ ${rel}
 `;
 }
 
-const code = (model, extra = '') => `<pre>from openai import OpenAI
+const code = (model, extra = '') => `<pre tabindex="0">from openai import OpenAI
 
 client = OpenAI(
     base_url=&quot;https://api.aitklabs.in/v1&quot;,
@@ -93,7 +93,7 @@ print(response.choices[0].message.content)</pre>`;
 function table(ids, { link = true } = {}) {
   const rows = ids.map((id) => { const m = info(id); const name = esc(m.label); const cell = link && hasPage(id) ? `<a href="models/${slug(id)}.html" style="color:var(--cyan);text-decoration:none">${name}</a>` : name;
     return `<tr><td>${cell}<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">${esc(id)}</div></td><td class="n">${inr(m.inr.in)}</td><td class="n">${inr(m.inr.out)}</td><td class="n">${ctx(m.ctx)}</td></tr>`; }).join('');
-  return `<div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Context</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Context</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const blended = (id) => info(id).inr.in * 0.6 + info(id).inr.out * 0.4;
 const written = [];
@@ -173,7 +173,7 @@ write({
   title: 'Cheapest LLM API in India (₹ per 1M tokens) | Yantra AI',
   desc: `The cheapest AI models you can use from India, ranked by price in rupees. See how many requests ₹100 buys. Pay with UPI from ₹10. Updated ${TODAY}.`,
   lead: 'If you are building a side project, a student app or a high-volume pipeline, the model you pick decides your bill. Here are the lowest-cost models available through Yantra, with a simple measure: how many typical requests ₹100 buys.',
-  body: `<h2>Ranked by price</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Requests for ₹100</th></tr></thead><tbody>${c10.map((id) => `<tr><td>${hasPage(id) ? `<a href="models/${slug(id)}.html" style="color:var(--cyan);text-decoration:none">${esc(info(id).label)}</a>` : esc(info(id).label)}<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">${esc(id)}</div></td><td class="n">${inr(info(id).inr.in)}</td><td class="n">${inr(info(id).inr.out)}</td><td class="n">~${per100(id).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>
+  body: `<h2>Ranked by price</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Requests for ₹100</th></tr></thead><tbody>${c10.map((id) => `<tr><td>${hasPage(id) ? `<a href="models/${slug(id)}.html" style="color:var(--cyan);text-decoration:none">${esc(info(id).label)}</a>` : esc(info(id).label)}<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">${esc(id)}</div></td><td class="n">${inr(info(id).inr.in)}</td><td class="n">${inr(info(id).inr.out)}</td><td class="n">~${per100(id).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>
 <p style="font-size:13px">“Requests for ₹100” assumes a typical chat request of 800 input tokens and 300 output tokens. Your real number depends on prompt and answer length.</p>
 <h2>Cheap does not mean weak</h2><p>Small models are great for classification, extraction, short answers and simple chat. For hard reasoning, long coding tasks or careful writing, a more capable model is usually cheaper overall because it needs fewer retries. A good pattern is to default to a cheap model and send only the difficult requests to a stronger one.</p>
 <h2>Let Yantra pick for you</h2><p>Set the model to <span style="font-family:var(--fm)">auto:cheap</span> to route to a low-cost model, or <span style="font-family:var(--fm)">auto:reasoning</span> for harder work. If a provider is busy or down, the request is retried on another host automatically.</p>${code('auto:cheap')}
@@ -211,7 +211,7 @@ ${HOW}`,
     <div><label for="c-q">Filter models</label><input id="c-q" type="search" placeholder="gpt, claude, gemini, deepseek"></div>
   </div>
   <p class="sum" id="c-sum" aria-live="polite"></p>
-  <div class="scroll"><table><thead><tr><th>Model</th><th class="n">Per request</th><th class="n">Per month</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th></tr></thead><tbody id="c-body"></tbody></table></div>
+  <div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th class="n">Per request</th><th class="n">Per month</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th></tr></thead><tbody id="c-body"></tbody></table></div>
   <button class="more" id="c-more" type="button">Show all models</button>
 </div>
 <script>
@@ -247,7 +247,7 @@ ${HOW}`,
 ${webAppLd}
 <h2>A worked example</h2>
 <p>A support chatbot that handles 500 conversations a day, with about 800 tokens going in and 300 coming out each time, costs about <b>${inr(Math.round(cheapest.c))} a month</b> on ${esc(cheapest.r.label)}${gpt && gptCost ? `, or about <b>${inr(Math.round(gptCost))} a month</b> on ${esc(gpt.label)}` : ''}. The model you pick changes the bill far more than the traffic does.</p>
-<div class="scroll"><table><thead><tr><th>Model</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th><th class="n">That chatbot, per month</th></tr></thead><tbody>${staticRows}</tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th class="n">Input / 1M</th><th class="n">Output / 1M</th><th class="n">That chatbot, per month</th></tr></thead><tbody>${staticRows}</tbody></table></div>
 <h2>How to read the numbers</h2>
 <ul><li><b>Input tokens</b> are everything you send: the system prompt, the chat history and any documents. <b>Output tokens</b> are what the model writes back. Output usually costs several times more per token.</li>
 <li>As a rough guide, 1,000 tokens is about 750 English words. Hindi, Marathi and other Indian languages often use noticeably more tokens for the same meaning, so test with your own text.</li>
@@ -273,7 +273,7 @@ write({
   title: 'OpenAI API Alternative for India (UPI, ₹) | Yantra AI',
   desc: 'Looking for an OpenAI API alternative in India? Yantra AI is an OpenAI-compatible gateway: UPI billing in rupees, GPT, Claude, Gemini and more with one API key.',
   lead: 'You may not want to leave OpenAI’s models. The usual blocker for developers in India is payment and billing, not quality. Yantra keeps the OpenAI-style API and fixes the payment and multi-model parts.',
-  body: `<h2>What changes, and what does not</h2><div class="scroll"><table><thead><tr><th></th><th>Direct from OpenAI</th><th>Through Yantra AI</th></tr></thead><tbody>
+  body: `<h2>What changes, and what does not</h2><div class="scroll" tabindex="0"><table><thead><tr><th></th><th>Direct from OpenAI</th><th>Through Yantra AI</th></tr></thead><tbody>
 <tr><td>Payment</td><td>International card</td><td>UPI</td></tr>
 <tr><td>Currency</td><td>US dollars</td><td>Indian rupees</td></tr>
 <tr><td>Minimum to start</td><td>Set by the provider</td><td>₹10</td></tr>
@@ -292,7 +292,7 @@ write({
   title: 'OpenRouter Alternative for India — UPI, ₹ Pricing | Yantra AI',
   desc: 'An OpenRouter-style multi-model API built for India: pay with UPI in rupees, one OpenAI-compatible key, 500+ models and automatic failover.',
   lead: 'Multi-model gateways like OpenRouter are useful: one key, many models. For developers in India the sticking points are usually dollar billing and international payment. Yantra offers the same idea with UPI and rupee pricing.',
-  body: `<h2>Same idea, built for India</h2><div class="scroll"><table><thead><tr><th></th><th>Typical global gateway</th><th>Yantra AI</th></tr></thead><tbody>
+  body: `<h2>Same idea, built for India</h2><div class="scroll" tabindex="0"><table><thead><tr><th></th><th>Typical global gateway</th><th>Yantra AI</th></tr></thead><tbody>
 <tr><td>Billing currency</td><td>US dollars</td><td>Indian rupees</td></tr>
 <tr><td>Payment</td><td>Card (or crypto)</td><td>UPI, from ₹10</td></tr>
 <tr><td>API</td><td>OpenAI-compatible</td><td>OpenAI-compatible</td></tr>
@@ -321,7 +321,7 @@ write({
 <li>Add an <b>OpenAI Chat Model</b> (or the OpenAI node) to your workflow and select the credential.</li>
 <li>Choose a model. If the list is empty, switch the model field to <b>By ID</b> and type an id such as <span style="font-family:var(--fm)">openai/gpt-5.5</span>, <span style="font-family:var(--fm)">anthropic/claude-sonnet-5-5</span> or <span style="font-family:var(--fm)">auto:cheap</span>.</li>
 </ol>
-<h2>Calling it from an HTTP Request node</h2><p>You can also use n8n’s HTTP Request node with the same endpoint:</p><pre>POST https://api.aitklabs.in/v1/chat/completions
+<h2>Calling it from an HTTP Request node</h2><p>You can also use n8n’s HTTP Request node with the same endpoint:</p><pre tabindex="0">POST https://api.aitklabs.in/v1/chat/completions
 Authorization: Bearer yk_live_xxxxxxxxxxxx
 Content-Type: application/json
 
@@ -343,8 +343,8 @@ if (imgIds.length) {
     title: 'AI Image Generation API India: FLUX in ₹, UPI | Yantra AI',
     desc: `Generate images with FLUX through an OpenAI-style API. From ${inr(Math.round(IMG.pricePaise(IMG.IMAGE_MODELS[imgIds[0]], 1024, 1024, 1)) / 100)} per 1024×1024 image. Pay with UPI, no dollar card.`,
     lead: 'The same Yantra key that calls chat models can generate images. The endpoint follows the OpenAI images API, so existing tools and SDKs work, and you pay per image in rupees.',
-    body: `<h2>Image models and prices</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Per 1024×1024 image</th></tr></thead><tbody>${rows}</tbody></table></div><p style="font-size:13px">Some models scale with image size. You are charged only when an image is returned.</p>
-<h2>Example</h2><pre>curl https://api.aitklabs.in/v1/images/generations \\
+    body: `<h2>Image models and prices</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Per 1024×1024 image</th></tr></thead><tbody>${rows}</tbody></table></div><p style="font-size:13px">Some models scale with image size. You are charged only when an image is returned.</p>
+<h2>Example</h2><pre tabindex="0">curl https://api.aitklabs.in/v1/images/generations \\
   -H &quot;Authorization: Bearer yk_live_xxxxxxxxxxxx&quot; \\
   -H &quot;Content-Type: application/json&quot; \\
   -d '{&quot;model&quot;:&quot;${imgIds[0]}&quot;,&quot;prompt&quot;:&quot;A diya on a rainy window, photo&quot;,&quot;size&quot;:&quot;1024x1024&quot;}'</pre>
@@ -435,7 +435,7 @@ write({
   title: `Best LLM API Gateway for India ${TODAY.slice(0, 4)}: UPI vs Direct APIs`,
   desc: 'How to choose an AI API in India: direct provider APIs, global gateways like OpenRouter, or a rupee gateway with UPI. A checklist, a comparison table and when each fits.',
   lead: 'Short answer: if you are in India and want one key for many models, paid in rupees by UPI, use a rupee-billed gateway such as Yantra. If you already have a dollar-enabled card and need only one provider, going direct is simple and fine.',
-  body: `<h2>The three options</h2><div class="scroll"><table><thead><tr><th>Option</th><th>Bills in</th><th>Typical payment</th><th>Models</th><th>Fits best when</th></tr></thead><tbody>
+  body: `<h2>The three options</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Option</th><th>Bills in</th><th>Typical payment</th><th>Models</th><th>Fits best when</th></tr></thead><tbody>
 <tr><td>Direct provider API (OpenAI, Anthropic, Google)</td><td>US dollars</td><td>International card</td><td>That provider's models</td><td>You have a dollar card, use one provider and want official support.</td></tr>
 <tr><td>Global gateway (for example OpenRouter)</td><td>US dollars</td><td>Card or crypto</td><td>Many providers</td><td>You have a dollar card or crypto and want breadth.</td></tr>
 <tr><td><b>Yantra AI</b></td><td>Indian rupees</td><td>UPI, from ₹10</td><td>500+ models</td><td>You are in India, have no international card, or want rupee prices and no forex fees.</td></tr></tbody></table></div>
@@ -548,7 +548,7 @@ ${rows.join('\n')}
     const added = ids.filter((id) => !base[id]).slice(0, 15);
     const f = (a, b) => `${inr(a)} → ${inr(b)} (${pct(a, b) > 0 ? '+' : ''}${pct(a, b).toFixed(0)}%)`;
     changes = `<h2>What changed since ${monthName(baseKey)}</h2>` +
-      (moved.length ? `<p>Models whose input or output price moved by 5% or more:</p><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th></tr></thead><tbody>${moved.map((id) => `<tr><td>${esc(info(id).label)}</td><td class="n">${f(base[id][0], now[id][0])}</td><td class="n">${f(base[id][1], now[id][1])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No main model changed its price by 5% or more.</p>') +
+      (moved.length ? `<p>Models whose input or output price moved by 5% or more:</p><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th></tr></thead><tbody>${moved.map((id) => `<tr><td>${esc(info(id).label)}</td><td class="n">${f(base[id][0], now[id][0])}</td><td class="n">${f(base[id][1], now[id][1])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No main model changed its price by 5% or more.</p>') +
       (added.length ? `<p><b>New since then:</b> ${added.map((id) => esc(info(id).label)).join(', ')}.</p>` : '');
   } else {
     changes = '<h2>What changed</h2><p>Price tracking starts this month. From next month this section lists the models whose price moved by 5% or more, and the models that were added.</p>';
@@ -565,7 +565,7 @@ ${rows.join('\n')}
 <li><b>Spread:</b> the most expensive model costs about ${spread.toLocaleString('en-IN')} times the cheapest on a blended price (60% input, 40% output).</li></ul>
 ${changes}
 <h2>What ₹100 buys</h2><p>A typical coding or chat request has about 8,000 input tokens and 800 output tokens. At today's prices, ₹100 covers roughly this many requests:</p>
-<div class="scroll"><table><thead><tr><th>Model</th><th>Requests per ₹100</th></tr></thead><tbody>${[cheapest, sorted[Math.floor(sorted.length * 0.25)], med, sorted[Math.floor(sorted.length * 0.75)], priciest].map((id) => `<tr><td>${esc(info(id).label)}</td><td class="n">${per100(id).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Requests per ₹100</th></tr></thead><tbody>${[cheapest, sorted[Math.floor(sorted.length * 0.25)], med, sorted[Math.floor(sorted.length * 0.75)], priciest].map((id) => `<tr><td>${esc(info(id).label)}</td><td class="n">${per100(id).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>
 <h2>The ten lowest-priced models</h2>${table(sorted.slice(0, 10))}
 <h2>The five highest-priced models</h2>${table(sorted.slice(-5).reverse())}
 <h2>How this report is made</h2><p>Prices come from the Yantra model catalogue and are in Indian rupees per 1M tokens. The nightly update records the prices on the first run of each month and compares the next month against them. Community models are not included here; they are listed on the <a href="models/community.html">community models page</a>. Prices change when providers change theirs, so check the <a href="models.html">models page</a> before you build. Estimate your own bill with the <a href="ai-api-cost-calculator-india.html">cost calculator</a>.</p>${HOW}`,
@@ -580,7 +580,7 @@ write({
   title: 'Pay for OpenAI, Claude and Gemini APIs with UPI in India (checked Dec 2026)',
   desc: 'What we found when we checked in December 2026: which AI providers accept rupees or UPI for API credits, which only for apps, and what a small gateway top-up costs.',
   lead: 'Short answer, as of December 2026: for the OpenAI and Anthropic APIs, not directly. Rupee and UPI options exist for their consumer apps, but their API credits are still billed in US dollars. Google Cloud is the main exception. Details and sources are below, so you can check them yourself.',
-  body: `<h2>What each provider says</h2><div class="scroll"><table><thead><tr><th>Provider</th><th>API credits from India</th><th>Source</th></tr></thead><tbody>
+  body: `<h2>What each provider says</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Provider</th><th>API credits from India</th><th>Source</th></tr></thead><tbody>
 <tr><td>OpenAI</td><td>Its billing help page says API credit purchases are limited to US dollars. Rupee and UPI payment exists for ChatGPT subscriptions, not the API.</td><td><a href="https://help.openai.com/articles/10421635-multicurrency-billing" rel="noopener">OpenAI Help</a></td></tr>
 <tr><td>Anthropic</td><td>Rupee pricing started on 13 July 2026 for the Pro, Max and Team plans. We found no rupee or UPI option for API credits.</td><td><a href="https://techcrunch.com/2026/07/13/anthropic-starts-localizing-claude-pricing-for-india-its-biggest-market-after-the-us/" rel="noopener">TechCrunch</a></td></tr>
 <tr><td>Google (Gemini)</td><td>Google Cloud accepts UPI for Indian customers paying in rupees, after a small prepayment. We could not confirm from its page that this covers every Gemini API setup.</td><td><a href="https://docs.cloud.google.com/billing/docs/resources/upi-payment-india" rel="noopener">Google Cloud docs</a></td></tr>

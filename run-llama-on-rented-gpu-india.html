@@ -117,8 +117,8 @@
 }
 </script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -131,7 +131,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -194,17 +194,17 @@ h3.q{font-family:var(--fd);font-size:16px;margin:14px 0 4px}
 <p class="note">Weights only. Add about 20% for the context cache and runtime, and more for very long contexts or many users at once.</p>
 <h2>Option 1: Ollama (quickest)</h2>
 <p>Ollama is the fastest way to try a model. After you connect over SSH:</p>
-<pre>tmux new -s llm
+<pre tabindex="0">tmux new -s llm
 curl -fsSL https://ollama.com/install.sh | sh
 ollama serve &amp;
 ollama pull llama3.1:8b
 ollama run llama3.1:8b</pre>
 <p>Replace the model name with any model in the Ollama library that fits your card. To call it from your own computer, forward its port (11434) in a second terminal:</p>
-<pre>ssh -i ~/.ssh/yantra_gpu -p PORT -L 11434:localhost:11434 root@HOST</pre>
+<pre tabindex="0">ssh -i ~/.ssh/yantra_gpu -p PORT -L 11434:localhost:11434 root@HOST</pre>
 <p>Now <code>http://localhost:11434</code> on your computer talks to the model on the rented GPU, and Ollama also offers an OpenAI-compatible endpoint at <code>/v1</code>.</p>
 <h2>Option 2: vLLM (more throughput)</h2>
 <p>vLLM is built for serving many requests at once and exposes an OpenAI-compatible server:</p>
-<pre>pip install -U vllm
+<pre tabindex="0">pip install -U vllm
 vllm serve Qwen/Qwen2.5-7B-Instruct --host 127.0.0.1 --port 8000</pre>
 <p>Use any Hugging Face model that fits in memory, and forward port 8000 the same way as above. Some models need you to accept a licence on Hugging Face and log in with a token before they download.</p>
 <h2>When a rented GPU is the wrong choice</h2>

@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apikeys.in/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://apikeys.in/guides.html"},{"@type":"ListItem","position":3,"name":"Use Aider from India with UPI billing","item":"https://apikeys.in/aider-india.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Use Aider from India with UPI billing","description":"Run Aider with Claude, GPT, Gemini or DeepSeek through one OpenAI-compatible key and base URL. Pay in rupees with UPI.","dateModified":"2026-11-28","inLanguage":"en-IN","author":{"@type":"Person","name":"Aditya Sunil Borgaonkar"},"publisher":{"@type":"Organization","name":"Yantra AI","url":"https://apikeys.in/"},"mainEntityOfPage":"https://apikeys.in/aider-india.html"}</script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -74,10 +74,10 @@ table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:13.5px;bac
   <a class="cta" href="dashboard.html">Get your API key →</a>
 <h2>Set it up</h2>
 <p>In your terminal, set the base URL and your key:</p>
-<pre>export OPENAI_API_BASE=https://api.aitklabs.in/v1
+<pre tabindex="0">export OPENAI_API_BASE=https://api.aitklabs.in/v1
 export OPENAI_API_KEY=yk_live_xxxxxxxxxxxx</pre>
 <p>Then start Aider with the model id, adding the <span style="font-family:var(--fm)">openai/</span> prefix so Aider treats it as an OpenAI-compatible model:</p>
-<pre>aider --model openai/anthropic/claude-sonnet-5-5</pre>
+<pre tabindex="0">aider --model openai/anthropic/claude-sonnet-5-5</pre>
 <p>For a cheaper session use <span style="font-family:var(--fm)">openai/deepseek/deepseek-v4-flash</span>. On Windows, set the two variables with <span style="font-family:var(--fm)">setx</span> or in PowerShell with <span style="font-family:var(--fm)">$env:</span> and reopen the terminal.</p>
 <h2>Good to know</h2>
 <ul class="l"><li>Aider may warn that it does not know a model's context size or price. That is only a note; requests still work.</li><li>The real cost of each call is in your Yantra <a href="dashboard.html">dashboard</a>.</li></ul>

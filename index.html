@@ -5,7 +5,7 @@
 
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="description" content="One OpenAI-compatible API key for GPT, Claude, Gemini, DeepSeek and 500+ models. Pay in ₹ with UPI from ₹10. No credit card needed.">
 <meta property="og:title" content="Yantra AI — One key. Every model. Pay with UPI.">
@@ -161,11 +161,11 @@
      accents below, which are actually readable on white. */
   --brand-c:#00d4ff; --brand-p:#9d4edd;
 
-  --cyan:#0069b8; --cyan2:#005599;
-  --green:#009453; --purple:#7c3aed; --pink:#d10057; --amber:#985f00;
+  --cyan:#005fa8; --cyan2:#005599;
+  --green:#007a45; --purple:#7c3aed; --pink:#d10057; --amber:#985f00;
   --saffron:#a85400;            /* UPI / India accent — deepened for contrast */
 
-  --text:#0f1e33; --text2:#4a5a75; --text3:#5a6a84; --muted:#4a5a75;
+  --text:#0f1e33; --text2:#4a5a75; --text3:#566680; --muted:#4a5a75;
 
   /* On light, "glow" becomes a soft coloured shadow rather than emitted light. */
   --glow-c:rgba(0,105,184,0.10); --glow-g:rgba(0,148,83,0.08); --glow-p:rgba(124,58,237,0.10);
@@ -1233,7 +1233,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   <section class="prov-top prov-after">
     <div class="wrap">
       <div class="prov-strip-label">Supports models from</div>
-        <div class="prov-logos prov-logos-top">
+        <div class="prov-logos prov-logos-top" role="region" aria-label="Supported AI providers" tabindex="0">
           <span class="prov-logo"><img class="pl-img" src="assets/logos/openai.png" alt="OpenAI logo" loading="lazy" onerror="this.remove()"><span class="pl-name">OpenAI</span></span>
           <span class="prov-logo"><img class="pl-img" src="assets/logos/anthropic.png" alt="Anthropic logo" loading="lazy" onerror="this.remove()"><span class="pl-name">Anthropic</span></span>
           <span class="prov-logo"><img class="pl-img" src="assets/logos/google.png" alt="Google logo" loading="lazy" onerror="this.remove()"><span class="pl-name">Google</span></span>
@@ -1254,7 +1254,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
         <div>
           <div class="hero-badge"><span class="dot"></span> One gateway · every major model · UPI billing</div>
           <h1 class="hero-h1">One API key for <em>every</em> AI model.<br>Pay with <span class="sf">UPI<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 2, 80 12, 120 6 S 180 4, 197 8"/></svg></span>.</h1>
-          <p class="hero-sub">One API key that works with <b>every major AI model</b> — GPT, Claude, Gemini, DeepSeek and hundreds more. Add money with <b class="hl">UPI</b>, starting at just <b class="hl">₹10</b>. Already using OpenAI? Change one line — your existing code keeps working.</p>
+          <p class="hero-sub">One API key that works with <b>every major AI model</b> — GPT, Claude, Gemini, DeepSeek and hundreds more. Add money with <b class="hl">UPI</b>, starting at just <b class="hl">₹10</b>. Already using OpenAI? Change the base URL and key — your existing code keeps working.</p>
           <div class="hero-ctas">
             <button class="cta-primary" onclick="ykGetKey()"><span>Generate your API key</span><span class="ar" aria-hidden="true">→</span></button>
             <a class="cta-secondary" href="playground.html" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Try the playground</span></a>
@@ -1272,7 +1272,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
           <ul class="hero-stats">
             <li><span class="hs-n"><span data-count="500">500</span>+</span><span class="hs-l">AI models, one key</span></li>
             <li><span class="hs-n o">₹10</span><span class="hs-l">minimum top-up via UPI</span></li>
-            <li><span class="hs-n">1 line</span><span class="hs-l">to switch from OpenAI</span></li>
+            <li><span class="hs-n">2 lines</span><span class="hs-l">to switch from OpenAI</span></li>
           </ul>
         </div>
 
@@ -1367,13 +1367,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
     <div class="wrap"><div class="ct-box">
       <h2 id="ct-h"><span class="iq-sq" aria-hidden="true"></span>Intelligence</h2>
       <p>Independent benchmark scores for today’s leading models. Higher is better.</p>
-      <div class="iq" id="iq" role="img" aria-label="Bar chart of Artificial Analysis Intelligence Index scores"></div>
+      <div class="iq" id="iq" role="group" aria-label="Bar chart of Artificial Analysis Intelligence Index scores"></div>
       <div class="ct-foot"><span>Source: Artificial Analysis Intelligence Index, December 2026. Each model at its best-scoring reasoning setting.</span><a href="models.html">Compare prices for every model</a></div>
     </div></div>
   </section>
   <script>
   (function(){
-    var D=[['Claude Fable 5.2','anthropic/claude-fable-5-2',65,'#c4694a'],['GPT-6.3 Astra','openai/gpt-6.3-astra',64,'#1c2733'],['GPT-6.2 Astra','openai/gpt-6.2-astra',62,'#1c2733'],['Gemini 4 Neon','google/gemini-4-neon',62,'#2ba24c'],['Gemini 4 Carbon','google/gemini-4-carbon',60,'#2ba24c'],['Claude Opus 5.5','anthropic/claude-opus-5-5',59,'#c4694a'],['GPT-6.2 Sol','openai/gpt-6.2-sol',57,'#1c2733'],['Claude Sonnet 5.5','anthropic/claude-sonnet-5-5',55,'#c4694a'],['Gemini 4 Hydrogen','google/gemini-4-hydrogen',54,'#2ba24c'],['GPT-6.1 Terra','openai/gpt-6.1-terra',51,'#1c2733'],['Gemini 4 Argon','google/gemini-4-argon',51,'#2ba24c'],['Muse Wonder Full','meta/muse-wonder-full',50,'#1f8cf0'],['MiniMax-M4','minimax/minimax-m4',47,'#d6336c'],['Kimi K3.1 Pro','moonshot/kimi-k3.1-pro',47,'#0069b8']];
+    var D=[['Claude Fable 5.2','anthropic/claude-fable-5-2',65,'#a9502f'],['GPT-6.3 Astra','openai/gpt-6.3-astra',64,'#1c2733'],['GPT-6.2 Astra','openai/gpt-6.2-astra',62,'#1c2733'],['Gemini 4 Neon','google/gemini-4-neon',62,'#1c8239'],['Gemini 4 Carbon','google/gemini-4-carbon',60,'#1c8239'],['Claude Opus 5.5','anthropic/claude-opus-5-5',59,'#a9502f'],['GPT-6.2 Sol','openai/gpt-6.2-sol',57,'#1c2733'],['Claude Sonnet 5.5','anthropic/claude-sonnet-5-5',55,'#a9502f'],['Gemini 4 Hydrogen','google/gemini-4-hydrogen',54,'#1c8239'],['GPT-6.1 Terra','openai/gpt-6.1-terra',51,'#1c2733'],['Gemini 4 Argon','google/gemini-4-argon',51,'#1c8239'],['Muse Wonder Full','meta/muse-wonder-full',50,'#0b6dc4'],['MiniMax-M4','minimax/minimax-m4',47,'#d6336c'],['Kimi K3.1 Pro','moonshot/kimi-k3.1-pro',47,'#0069b8']];
     var LG={anthropic:'Anthropic',openai:'OpenAI',google:'Google',xai:'xAI',deepseek:'DeepSeek',moonshot:'Moonshot',zai:'Z.ai',meta:'Meta',minimax:'MiniMax'};
     var PG=['amazon-ergo-1-0', 'anthropic-claude-fable-5-1', 'anthropic-claude-fable-5-2', 'anthropic-claude-fable-5', 'anthropic-claude-haiku-4-5', 'anthropic-claude-haiku-5-5', 'anthropic-claude-opus-4-6', 'anthropic-claude-opus-4-7', 'anthropic-claude-opus-4-8', 'anthropic-claude-opus-5-5', 'anthropic-claude-opus-5', 'anthropic-claude-sonnet-4-6', 'anthropic-claude-sonnet-5-5', 'anthropic-claude-sonnet-5', 'deepseek-deepseek-v4-1-flash', 'deepseek-deepseek-v4-flash', 'deepseek-deepseek-v4-pro', 'fireworks-glm-4p5-air', 'fireworks-llama-v3p1-nemotron-70b-instruct', 'fireworks-nemotron-3-super-120b-a12b-bf16', 'fireworks-nemotron-3-ultra', 'fireworks-nemotron-nano-3-30b-a3b', 'fireworks-nemotron-nano-v2-12b-vl', 'gemini-gemini-3-1-flash-lite-preview', 'gemini-gemini-3-flash-preview', 'gemini-gemini-4-hydrogen', 'gemini-gemma-4-26b-a4b-it', 'gemini-gemma-4-31b-it', 'google-gemini-2-5-flash', 'google-gemini-2-5-pro', 'google-gemini-3-1-flash-lite', 'google-gemini-3-1-pro', 'google-gemini-3-5-flash-lite', 'google-gemini-3-5-flash', 'google-gemini-3-6-flash', 'google-gemini-3-7-flash', 'google-gemini-3-8-flash', 'google-gemini-4-argon', 'google-gemini-4-carbon', 'google-gemini-4-hydrogen', 'google-gemini-4-neon', 'minimax-minimax-m3', 'mistral-codestral', 'mistral-mistral-large-4', 'mistral-mistral-large', 'mistral-mistral-medium-3-5', 'mistral-mistral-small', 'moonshot-kimi-k2-6', 'moonshot-kimi-k2-7-code', 'moonshot-kimi-k3-1-pro-highspeed', 'moonshot-kimi-k3-1-pro', 'moonshot-kimi-k3', 'openai-gpt-4-1-mini', 'openai-gpt-4-1', 'openai-gpt-4o-mini', 'openai-gpt-4o', 'openai-gpt-5-1', 'openai-gpt-5-2', 'openai-gpt-5-4-mini', 'openai-gpt-5-4-nano', 'openai-gpt-5-4', 'openai-gpt-5-5', 'openai-gpt-5-6-luna', 'openai-gpt-5-6-sol', 'openai-gpt-5-6-terra', 'openai-gpt-5-mini', 'openai-gpt-5-nano', 'openai-gpt-5', 'openai-gpt-6-1-sol', 'openai-gpt-6-1-terra', 'openai-gpt-6-3-astra', 'openai-gpt-6-2-astra', 'openai-gpt-6-2-sol', 'openai-gpt-6-astra', 'openai-gpt-6-luna', 'openai-gpt-6-sol', 'openai-gpt-oss-120b', 'openai-gpt-oss-20b', 'openai-o3', 'qwen-qwen3-6-27b', 'qwen-qwen3-7-plus', 'qwen-qwen3-8-27b', 'xai-grok-4-3', 'xai-grok-4-5', 'xai-grok-4-6', 'xai-grok-4-7', 'xai-grok-build-0-1', 'zai-glm-4-5-air', 'zai-glm-4-5', 'zai-glm-4-6', 'zai-glm-4-7', 'zai-glm-5-1', 'zai-glm-5-2', 'zai-glm-5-3-flash', 'zai-glm-5-3-flashx-legal', 'zai-glm-5-3-flashx', 'zai-glm-5-3', 'zai-glm-5-4', 'zai-glm-5-turbo', 'zai-glm-5'];
     var h=document.getElementById('iq'); if(!h) return;
@@ -1602,9 +1602,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
       <div class="sf-logo"><span class="logo-icon" style="width:32px;height:32px;font-size:15px;border-radius:9px">य</span><b>Yantra AI</b></div>
       <p>One API key for every AI model. Built in India, paid in rupees over UPI.</p>
     </div>
-    <div><h4>Product</h4><a href="models.html">Models &amp; pricing</a><a href="models/">All model pages</a><a href="playground.html">Playground</a><a href="workspace.html">Workspace</a><a href="docs.html">Docs</a><a href="status.html">Status</a></div>
-    <div><h4>Guides</h4><a href="guides.html">All guides</a><a href="openai-api-india.html">OpenAI API in India</a><a href="claude-api-india.html">Claude API in India</a><a href="gemini-api-india.html">Gemini API in India</a><a href="deepseek-api-india.html">DeepSeek API in India</a><a href="n8n-openai-india.html">n8n setup</a><a href="ai-coding-tools-india.html">AI coding tools</a><a href="ai-api-cost-calculator-india.html">Cost calculator</a><a href="pay-for-ai-api-with-upi-india.html">Pay with UPI</a><a href="gpu-compute-india.html">Rent a GPU</a><a href="students.html">Students &amp; hackathons</a></div>
-    <div><h4>Company</h4><a href="about.html">About Yantra</a><a href="faq.html">FAQ</a><a href="hi/">हिंदी</a><a href="best-llm-api-gateway-india.html">Choosing a gateway</a><a href="llm-api-pricing-india.html">AI API pricing in ₹</a><a href="ai-api-without-credit-card.html">No credit card?</a><a href="legal/terms.html">Terms</a><a href="legal/privacy.html">Privacy</a><a href="legal/refund.html">Refund &amp; Cancellation</a><a href="mailto:gettony3000@gmail.com">Contact</a></div>
+    <div><h4 role="heading" aria-level="3">Product</h4><a href="models.html">Models &amp; pricing</a><a href="models/">All model pages</a><a href="playground.html">Playground</a><a href="workspace.html">Workspace</a><a href="docs.html">Docs</a><a href="status.html">Status</a></div>
+    <div><h4 role="heading" aria-level="3">Guides</h4><a href="guides.html">All guides</a><a href="openai-api-india.html">OpenAI API in India</a><a href="claude-api-india.html">Claude API in India</a><a href="gemini-api-india.html">Gemini API in India</a><a href="deepseek-api-india.html">DeepSeek API in India</a><a href="n8n-openai-india.html">n8n setup</a><a href="ai-coding-tools-india.html">AI coding tools</a><a href="ai-api-cost-calculator-india.html">Cost calculator</a><a href="pay-for-ai-api-with-upi-india.html">Pay with UPI</a><a href="gpu-compute-india.html">Rent a GPU</a><a href="students.html">Students &amp; hackathons</a></div>
+    <div><h4 role="heading" aria-level="3">Company</h4><a href="about.html">About Yantra</a><a href="faq.html">FAQ</a><a href="hi/">हिंदी</a><a href="best-llm-api-gateway-india.html">Choosing a gateway</a><a href="llm-api-pricing-india.html">AI API pricing in ₹</a><a href="ai-api-without-credit-card.html">No credit card?</a><a href="legal/terms.html">Terms</a><a href="legal/privacy.html">Privacy</a><a href="legal/refund.html">Refund &amp; Cancellation</a><a href="mailto:gettony3000@gmail.com">Contact</a></div>
   </div>
   <div class="sf-copy">© 2026 Yantra AI · Aditya Sunil Borgaonkar · Kolhapur, Maharashtra, India</div>
 </footer>
