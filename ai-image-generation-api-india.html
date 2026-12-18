@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apikeys.in/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://apikeys.in/guides.html"},{"@type":"ListItem","position":3,"name":"AI image generation API in India — FLUX, pay in ₹ with UPI","item":"https://apikeys.in/ai-image-generation-api-india.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI image generation API in India — FLUX, pay in ₹ with UPI","description":"Generate images with FLUX through an OpenAI-style API. From ₹0.22 per 1024×1024 image. Pay with UPI, no dollar card.","dateModified":"2026-12-17","inLanguage":"en-IN","author":{"@type":"Person","name":"Aditya Sunil Borgaonkar"},"publisher":{"@type":"Organization","name":"Yantra AI","url":"https://apikeys.in/"},"mainEntityOfPage":"https://apikeys.in/ai-image-generation-api-india.html"}</script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -71,8 +71,8 @@ table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:13.5px;bac
   <h1>AI image generation API in India — FLUX, pay in ₹ with UPI</h1>
   <p class="lead">The same Yantra key that calls chat models can generate images. The endpoint follows the OpenAI images API, so existing tools and SDKs work, and you pay per image in rupees.</p>
   <a class="cta" href="dashboard.html">Get your API key →</a>
-<h2>Image models and prices</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Per 1024×1024 image</th></tr></thead><tbody><tr><td>FLUX.1 Schnell<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-1-schnell</div></td><td class="n">₹0.22</td></tr><tr><td>FLUX.2 Dev<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-2-dev</div></td><td class="n">₹1.09</td></tr><tr><td>FLUX.2 Pro<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-2-pro</div></td><td class="n">₹1.64</td></tr><tr><td>FLUX 1.1 Pro<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-1.1-pro</div></td><td class="n">₹4.35</td></tr><tr><td>FLUX.2 Max<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-2-max</div></td><td class="n">₹7.61</td></tr></tbody></table></div><p style="font-size:13px">Some models scale with image size. You are charged only when an image is returned.</p>
-<h2>Example</h2><pre>curl https://api.aitklabs.in/v1/images/generations \
+<h2>Image models and prices</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Per 1024×1024 image</th></tr></thead><tbody><tr><td>FLUX.1 Schnell<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-1-schnell</div></td><td class="n">₹0.22</td></tr><tr><td>FLUX.2 Dev<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-2-dev</div></td><td class="n">₹1.09</td></tr><tr><td>FLUX.2 Pro<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-2-pro</div></td><td class="n">₹1.64</td></tr><tr><td>FLUX 1.1 Pro<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-1.1-pro</div></td><td class="n">₹4.35</td></tr><tr><td>FLUX.2 Max<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">black-forest-labs/flux-2-max</div></td><td class="n">₹7.61</td></tr></tbody></table></div><p style="font-size:13px">Some models scale with image size. You are charged only when an image is returned.</p>
+<h2>Example</h2><pre tabindex="0">curl https://api.aitklabs.in/v1/images/generations \
   -H &quot;Authorization: Bearer yk_live_xxxxxxxxxxxx&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;model&quot;:&quot;black-forest-labs/flux-1-schnell&quot;,&quot;prompt&quot;:&quot;A diya on a rainy window, photo&quot;,&quot;size&quot;:&quot;1024x1024&quot;}'</pre>

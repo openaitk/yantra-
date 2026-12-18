@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://apikeys.in/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://apikeys.in/guides.html"},{"@type":"ListItem","position":3,"name":"Use LangChain with a rupee wallet (UPI) in India","item":"https://apikeys.in/langchain-openai-india.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Use LangChain with a rupee wallet (UPI) in India","description":"Use LangChain ChatOpenAI with Yantra: change the base URL and key, pick any model id, and pay in rupees with UPI.","dateModified":"2026-11-28","inLanguage":"en-IN","author":{"@type":"Person","name":"Aditya Sunil Borgaonkar"},"publisher":{"@type":"Organization","name":"Yantra AI","url":"https://apikeys.in/"},"mainEntityOfPage":"https://apikeys.in/langchain-openai-india.html"}</script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -73,7 +73,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:13.5px;bac
   <p class="lead">LangChain's ChatOpenAI class accepts a custom base URL, so one key gives your chains and agents access to Claude, GPT, Gemini and DeepSeek, billed in rupees.</p>
   <a class="cta" href="dashboard.html">Get your API key →</a>
 <h2>Python example</h2>
-<pre>pip install langchain-openai
+<pre tabindex="0">pip install langchain-openai
 
 from langchain_openai import ChatOpenAI
 
@@ -85,7 +85,7 @@ llm = ChatOpenAI(
 print(llm.invoke(&quot;Give me three names for a chai stall&quot;).content)</pre>
 <p>Change only the <span style="font-family:var(--fm)">model</span> string to compare providers. For an agent that calls tools, use a model that supports them, such as <span style="font-family:var(--fm)">anthropic/claude-sonnet-5-5</span>.</p>
 <h2>JavaScript example</h2>
-<pre>npm install @langchain/openai
+<pre tabindex="0">npm install @langchain/openai
 
 import { ChatOpenAI } from &quot;@langchain/openai&quot;;
 

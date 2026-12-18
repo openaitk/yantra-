@@ -172,8 +172,8 @@ ${JSON.stringify(product, null, 2)}
 ${JSON.stringify(breadcrumb, null, 2)}
 </script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -186,7 +186,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -250,7 +250,7 @@ footer a{color:var(--text2);text-decoration:none;margin:0 7px}
      the base URL and the key. Everything else — the SDK, the request shape, the
      response shape — stays exactly as it is.</p>
 
-<pre>from openai import OpenAI
+<pre tabindex="0">from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.aitklabs.in/v1",
@@ -341,7 +341,7 @@ try {
       + 'table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:6px 0 16px}th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--border)}th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}td.n{font-family:var(--fm);white-space:nowrap}tr:last-child td{border-bottom:none}.scroll{overflow-x:auto}.id{font-family:var(--fm);font-size:11px;color:var(--text3);word-break:break-all}.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 14px;font-size:13.5px}.toc a{color:var(--cyan);text-decoration:none}#q{width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;margin:6px 0 10px}.wrap{max-width:900px}main p a{color:var(--cyan)}';
     const ldPage = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: `${SITE}/models/community.html`, dateModified: new Date().toISOString().slice(0, 10), inLanguage: 'en-IN', isPartOf: { '@type': 'WebSite', name: 'Yantra AI', url: `${SITE}/` } };
     const ldBc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', `${SITE}/`], ['Models', `${SITE}/models.html`], ['Community models', `${SITE}/models/community.html`]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) };
-    const sec = labs.map((l) => `<h2 id="${aid(l)}">${escC(l)} <span style="font-size:13px;font-weight:400;color:var(--text3)">(${groups[l].length})</span></h2><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Host</th></tr></thead><tbody>${groups[l].sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<tr data-s="${escC((r.name + ' ' + r.id).toLowerCase())}"><td>${escC(r.name)}<div class="id">${escC(r.id)}</div></td><td class="n">${price(r.i)}</td><td class="n">${price(r.o)}</td><td>${escC(r.host)}</td></tr>`).join('')}</tbody></table></div>`).join('\n');
+    const sec = labs.map((l) => `<h2 id="${aid(l)}">${escC(l)} <span style="font-size:13px;font-weight:400;color:var(--text3)">(${groups[l].length})</span></h2><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Host</th></tr></thead><tbody>${groups[l].sort((a, b) => a.name.localeCompare(b.name)).map((r) => `<tr data-s="${escC((r.name + ' ' + r.id).toLowerCase())}"><td>${escC(r.name)}<div class="id">${escC(r.id)}</div></td><td class="n">${price(r.i)}</td><td class="n">${price(r.o)}</td><td>${escC(r.host)}</td></tr>`).join('')}</tbody></table></div>`).join('\n');
     const faq = [['How do I call a community model?', 'Use the model id from the table as the model field in a normal OpenAI-style request to https://api.aitklabs.in/v1/chat/completions. The same Yantra key and rupee balance work.'], ['Are community models more expensive than the main models?', 'Prices vary by model and host. Each row shows the exact price in rupees per 1M input and output tokens, so you can compare before you use one.'], ['What if a community model is unavailable?', 'Availability depends on the host. A request that fails is not charged.']];
     const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
     const html = `<!DOCTYPE html>
@@ -378,7 +378,7 @@ try {
   <div class="toc">${labs.map((l) => `<a href="#${aid(l)}">${escC(l)}</a>`).join('')}</div>
 ${sec}
   <h2>How to use one</h2>
-  <pre>curl https://api.aitklabs.in/v1/chat/completions \\
+  <pre tabindex="0">curl https://api.aitklabs.in/v1/chat/completions \\
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{"model":"${escC(rows.find((r) => r.i > 0 && r.lab === 'Qwen') ? rows.find((r) => r.i > 0 && r.lab === 'Qwen').id : rows[0].id)}","messages":[{"role":"user","content":"Hello"}]}'</pre>

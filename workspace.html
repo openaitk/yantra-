@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Workspace — AI Coding Environment | Yantra AI</title>
 <meta name="description" content="A multi-file coding workspace with AI-applied diffs — write real projects, ask for changes, review and accept each edit. Powered by Yantra AI.">
 <link rel="canonical" href="https://apikeys.in/workspace.html">
@@ -27,9 +27,9 @@
 :root{
   --bg:#eaeff7; --bg2:#e3e9f4; --card:#ffffff; --card2:#f3f6fb;
   --border:rgba(15,40,90,0.14); --border2:rgba(15,40,90,0.26);
-  --cyan:#0069b8; --cyan2:#005599; --green:#009453; --red:#d10057;
+  --cyan:#005fa8; --cyan2:#005599; --green:#007a45; --red:#d10057;
   --amber:#985f00; --saffron:#d16800; --purple:#7c3aed;
-  --text:#0f1e33; --text2:#4a5a75; --text3:#78889f;
+  --text:#0f1e33; --text2:#4a5a75; --text3:#566680;
   --fd:'Bricolage Grotesque',sans-serif; --fm:'JetBrains Mono',monospace; --fb:'Instrument Sans',sans-serif;
   --nav-h:60px;
 }
@@ -226,7 +226,7 @@ nav{position:fixed;top:0;left:0;right:0;width:100%;height:var(--nav-h);z-index:2
   <!-- ══ FILE TREE ══ -->
   <div class="ws-side" id="ws-side">
     <div class="proj-sel">
-      <select id="proj-select" onchange="onProjectChange(this.value)"></select>
+      <select id="proj-select" aria-label="Project" onchange="onProjectChange(this.value)"></select>
     </div>
     <div class="ws-block-head">
       <h2>Files</h2>
@@ -287,7 +287,7 @@ nav{position:fixed;top:0;left:0;right:0;width:100%;height:var(--nav-h);z-index:2
     <div class="ai-input-wrap">
       <div class="ai-key-row">
         <input id="ai-key" placeholder="yk_live_… (your Yantra API key)" onchange="saveKey()">
-        <select id="ai-model"></select>
+        <select id="ai-model" aria-label="AI model"></select>
       </div>
       <div class="ai-chips">
         <button data-prompt="Build a modern, responsive landing page for a coffee shop">☕ Landing page</button>
@@ -1081,7 +1081,7 @@ function buildPreviewDoc(p, forExport){
     if(!js){
       return { kind:'none', html: pvShell('<h3 style="color:#0f1e33;margin-bottom:8px">Nothing to preview yet</h3>'
         + 'The preview runs <b>HTML, CSS and JavaScript</b>. Create an <code>index.html</code>, or ask the AI: '
-        + '<i>“Build a landing page for a coffee shop”</i>.<br><br><span style="font-size:13px;color:#78889f">Python and other languages can’t run here — this workspace has no server.</span>') };
+        + '<i>“Build a landing page for a coffee shop”</i>.<br><br><span style="font-size:13px;color:#566680">Python and other languages can’t run here — this workspace has no server.</span>') };
     }
     var d0 = new DOMParser().parseFromString(pvShell('<div style="font-size:13px">Running <b>'+esc(js)+'</b> — output appears in the Console below.</div>'), 'text/html');
     var s0 = d0.createElement('script');

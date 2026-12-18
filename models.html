@@ -3,7 +3,7 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Compare live prices for GPT, Claude, Gemini, DeepSeek and 500+ AI models in Indian rupees per token. Filter by reasoning, cost or context length.">
 <meta property="og:title" content="500+ AI Models, Compared and Priced in ₹ — Yantra AI">
 <meta property="og:description" content="Browse every model available through your Yantra key — GPT, Claude, Gemini, DeepSeek and hundreds more, with live INR pricing per token.">
@@ -110,11 +110,11 @@
      accents below, which are actually readable on white. */
   --brand-c:#00d4ff; --brand-p:#9d4edd;
 
-  --cyan:#0069b8; --cyan2:#005599;
-  --green:#009453; --purple:#7c3aed; --pink:#d10057; --amber:#985f00;
+  --cyan:#005fa8; --cyan2:#005599;
+  --green:#007a45; --purple:#7c3aed; --pink:#d10057; --amber:#985f00;
   --saffron:#d16800;            /* UPI / India accent — deepened for contrast */
 
-  --text:#0f1e33; --text2:#4a5a75; --text3:#78889f; --muted:#4a5a75;
+  --text:#0f1e33; --text2:#4a5a75; --text3:#566680; --muted:#4a5a75;
 
   /* On light, "glow" becomes a soft coloured shadow rather than emitted light. */
   --glow-c:rgba(0,105,184,0.10); --glow-g:rgba(0,148,83,0.08); --glow-p:rgba(124,58,237,0.10);
@@ -766,7 +766,7 @@ html{scroll-behavior:smooth;}
     <header class="mx-head">
       <div>
         <h1 class="s-title">Models</h1>
-        <p class="mx-sub" aria-live="polite"><span id="mx-count">Every model</span> behind one key. <a href="#media" style="color:var(--cyan)">Image, voice, transcription, video &amp; embedding models ↓</a> Prices are ₹ per 1M tokens. Set your monthly usage and every row shows what it would cost you.</p>
+        <p class="mx-sub" aria-live="polite"><span id="mx-count">Every model</span> behind one key. <a href="#media" style="color:var(--cyan);text-decoration:underline">Image, voice, transcription, video &amp; embedding models ↓</a> Prices are ₹ per 1M tokens. Set your monthly usage and every row shows what it would cost you.</p>
       </div>
       <a class="mx-status" id="mx-status" href="status.html" hidden><i></i><span></span></a>
     </header>
@@ -835,7 +835,7 @@ html{scroll-behavior:smooth;}
   <h2 id="embedding-models">Embedding models</h2>
   <p class="md-sub">Vectors for search, RAG and clustering via <code>/v1/embeddings</code>. Priced per 1 million input tokens. Up to 256 texts per request.</p>
   <div class="md-grid" id="md-emb"><span class="md-empty">Loading…</span></div>
-  <p class="md-voices">Example: <code>curl https://api.aitklabs.in/v1/embeddings -H "Authorization: Bearer yk_live_…" -H "Content-Type: application/json" -d '{"model":"openai/text-embedding-3-small","input":["hello"]}'</code> · <a href="docs.html" style="color:var(--cyan)">Full docs</a></p>
+  <p class="md-voices">Example: <code>curl https://api.aitklabs.in/v1/embeddings -H "Authorization: Bearer yk_live_…" -H "Content-Type: application/json" -d '{"model":"openai/text-embedding-3-small","input":["hello"]}'</code> · <a href="docs.html" style="color:var(--cyan);text-decoration:underline">Full docs</a></p>
 </section>
 <script>
 (function(){

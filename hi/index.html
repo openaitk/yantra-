@@ -22,8 +22,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "hi", "mainEntity": [{"@type": "Question", "name": "क्या AI API इस्तेमाल करने के लिए इंटरनेशनल क्रेडिट कार्ड चाहिए?", "acceptedAnswer": {"@type": "Answer", "text": "नहीं। Yantra में आप UPI से रुपये में बैलेंस जोड़ते हैं, और Yantra मॉडल कंपनियों को भुगतान खुद करता है। न्यूनतम टॉप-अप ₹10 है।"}}, {"@type": "Question", "name": "Yantra AI क्या OpenAI या Anthropic की आधिकारिक API है?", "acceptedAnswer": {"@type": "Answer", "text": "नहीं। Yantra एक स्वतंत्र gateway है। यह आपका अनुरोध मॉडल कंपनी तक पहुँचाता है और आपसे रुपये में बिल लेता है। कंपनियों के नाम सिर्फ़ compatibility बताने के लिए इस्तेमाल होते हैं।"}}, {"@type": "Question", "name": "मेरे कोड में क्या बदलना पड़ेगा?", "acceptedAnswer": {"@type": "Answer", "text": "सिर्फ़ base URL और API key। OpenAI SDK में base_url को https://api.aitklabs.in/v1 करें और अपनी yk_live_ key डालें। बाकी कोड वैसा ही रहता है।"}}, {"@type": "Question", "name": "क्या मेरे prompt सेव होते हैं?", "acceptedAnswer": {"@type": "Answer", "text": "नहीं। prompt और जवाब की सामग्री लॉग नहीं होती। बिलिंग के लिए सिर्फ़ टोकन की गिनती, लागत और स्पीड दर्ज होती है।"}}, {"@type": "Question", "name": "बैलेंस वापस मिल सकता है?", "acceptedAnswer": {"@type": "Answer", "text": "इस्तेमाल न हुआ क्रेडिट टॉप-अप के 7 दिन के भीतर वापस हो सकता है। इस्तेमाल हो चुका क्रेडिट वापस नहीं होता। पूरी नीति refund policy पेज पर है।"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://apikeys.in/"}, {"@type": "ListItem", "position": 2, "name": "हिंदी", "item": "https://apikeys.in/hi/"}]}</script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -36,7 +36,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -81,7 +81,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:13.5px;bac
 <li><b>Key बनाएँ।</b> apikeys.in पर साइन इन करें और dashboard में अपनी <span style="font-family:var(--fm)">yk_live_</span> key बनाएँ। key सिर्फ़ एक बार दिखती है, इसलिए उसे कॉपी कर लें।</li>
 <li><b>बैलेंस जोड़ें।</b> UPI (Google Pay, PhonePe, Paytm, BHIM) से ₹10 या उससे ज़्यादा डालें। कोई सब्सक्रिप्शन नहीं है।</li>
 <li><b>कोड में दो चीज़ें बदलें।</b> base URL और API key। बाकी कोड वैसा ही रहता है।</li></ol>
-<pre>from openai import OpenAI
+<pre tabindex="0">from openai import OpenAI
 
 client = OpenAI(
     base_url=&quot;https://api.aitklabs.in/v1&quot;,

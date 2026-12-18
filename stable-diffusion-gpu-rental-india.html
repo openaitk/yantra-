@@ -103,8 +103,8 @@
 }
 </script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -117,7 +117,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -178,17 +178,17 @@ h3.q{font-family:var(--fd);font-size:16px;margin:14px 0 4px}
 <table><tr><th>GPU</th><th>VRAM</th><th>Price per hour</th></tr><tr><td>RTX 2060</td><td>12 GB</td><td class="p">about ₹6 /hr</td></tr><tr><td>RTX 3060</td><td>12 GB</td><td class="p">about ₹8 /hr</td></tr><tr><td>GTX 1080 Ti</td><td>11 GB</td><td class="p">about ₹9 /hr</td></tr><tr><td>RTX 4060</td><td>8 GB</td><td class="p">about ₹11 /hr</td></tr><tr><td>RTX 4070</td><td>12 GB</td><td class="p">about ₹11 /hr</td></tr><tr><td>RTX A4000</td><td>16 GB</td><td class="p">about ₹11 /hr</td></tr></table><p class="note">Prices seen on 5 December 2026. They move with supply, so the exact hourly price is always shown before you rent. Not every GPU is available every hour.</p>
 <h2>Set up ComfyUI</h2>
 <p>After renting, connect over SSH and run:</p>
-<pre>git clone https://github.com/comfyanonymous/ComfyUI
+<pre tabindex="0">git clone https://github.com/comfyanonymous/ComfyUI
 cd ComfyUI
 pip install -r requirements.txt
 python main.py --listen 127.0.0.1 --port 8188</pre>
 <p>Put the model files you want into <code>ComfyUI/models/checkpoints</code>. Use <code>tmux</code> (already running on your machine) so the job survives a dropped connection.</p>
 <p>Now, from your own computer, open a second terminal and forward the port:</p>
-<pre>ssh -i ~/.ssh/yantra_gpu -p PORT -L 8188:localhost:8188 root@HOST</pre>
+<pre tabindex="0">ssh -i ~/.ssh/yantra_gpu -p PORT -L 8188:localhost:8188 root@HOST</pre>
 <p>Open <code>http://localhost:8188</code> in your browser. Replace PORT and HOST with the values on your machine card.</p>
 <h2>Before you end the machine</h2>
 <p>Copy your images to your own computer:</p>
-<pre>scp -i ~/.ssh/yantra_gpu -P PORT -r root@HOST:/root/ComfyUI/output ./comfy-output</pre>
+<pre tabindex="0">scp -i ~/.ssh/yantra_gpu -P PORT -r root@HOST:/root/ComfyUI/output ./comfy-output</pre>
 <p>Then press <b>End machine</b> so billing stops.</p>
 <h2>How billing works</h2>
 <ul class="l">
@@ -207,9 +207,9 @@ python main.py --listen 127.0.0.1 --port 8188</pre>
 <li>Press <b>End machine</b> when you are done. Billing stops and the disk is erased.</li>
 </ol><h2>Make an SSH key (one minute)</h2>
 <p>On Windows PowerShell, Mac or Linux:</p>
-<pre>ssh-keygen -t ed25519 -f ~/.ssh/yantra_gpu</pre>
+<pre tabindex="0">ssh-keygen -t ed25519 -f ~/.ssh/yantra_gpu</pre>
 <p>Then print the public half and paste that line into the rent dialog:</p>
-<pre># Mac / Linux
+<pre tabindex="0"># Mac / Linux
 cat ~/.ssh/yantra_gpu.pub
 
 # Windows PowerShell

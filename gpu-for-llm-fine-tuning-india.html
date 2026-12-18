@@ -117,8 +117,8 @@
 }
 </script>
 <style>
-:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#0069b8;
- --text:#0f1e33;--text2:#4a5a75;--text3:#78889f;--green:#009453;--saffron:#d16800;
+:root{--bg:#eaeff7;--card:#fff;--border:rgba(15,40,90,.14);--cyan:#005fa8;
+ --text:#0f1e33;--text2:#4a5a75;--text3:#566680;--green:#007a45;--saffron:#d16800;
  --fd:'Bricolage Grotesque',sans-serif;--fm:'JetBrains Mono',monospace;--fb:'Instrument Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.65}
@@ -131,7 +131,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.
 .bn span{color:var(--cyan)}
 main{padding:30px 0 60px}
 .crumb{font-size:13px;color:var(--text3);margin-bottom:16px}
-.crumb a{color:var(--text2);text-decoration:none}.crumb a:hover{color:var(--cyan)}
+.crumb a{color:var(--text2);text-decoration:underline;text-underline-offset:2px}.crumb a:hover{color:var(--cyan)}
 h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,36px);letter-spacing:-1.2px;margin-bottom:8px}
 .by{color:var(--text2);font-size:14.5px;margin-bottom:6px}
 .mid{font-family:var(--fm);font-size:13px;color:var(--cyan);margin-bottom:20px;word-break:break-all}
@@ -208,7 +208,7 @@ h3.q{font-family:var(--fd);font-size:16px;margin:14px 0 4px}
 </ul>
 <h2>Set up a QLoRA run</h2>
 <p>After renting a machine with a PyTorch image and connecting over SSH, run everything inside <code>tmux</code> so the job survives a dropped connection:</p>
-<pre>tmux new -s train
+<pre tabindex="0">tmux new -s train
 pip install -U transformers peft trl bitsandbytes datasets accelerate
 nvidia-smi</pre>
 <p>Then use the Hugging Face <code>trl</code> SFT trainer with a 4-bit <code>BitsAndBytesConfig</code> and a <code>LoraConfig</code>, or a higher-level tool such as Axolotl or Unsloth if you prefer one. Start with a small number of steps to see the memory use in <code>nvidia-smi</code>, then scale up. If you run out of memory, reduce the batch size, shorten the maximum sequence length, turn on gradient checkpointing, or lower the LoRA rank.</p>
@@ -216,7 +216,7 @@ nvidia-smi</pre>
 <ul class="l">
 <li>Save checkpoints often and copy them to your own computer, because the disk is erased when the machine ends and a machine is ended after 72 hours:</li>
 </ul>
-<pre>scp -i ~/.ssh/yantra_gpu -P PORT -r root@HOST:/root/output ./checkpoints</pre>
+<pre tabindex="0">scp -i ~/.ssh/yantra_gpu -P PORT -r root@HOST:/root/output ./checkpoints</pre>
 <ul class="l">
 <li>Do not upload private customer data or secrets to a rented machine. Use data you are allowed to put on shared infrastructure.</li>
 <li>Check that the base model's licence allows your use.</li>

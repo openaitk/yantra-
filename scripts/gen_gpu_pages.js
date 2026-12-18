@@ -109,7 +109,7 @@ PAGES.push({
 </ul>
 <h2>Software notes for Blackwell cards</h2>
 <p>RTX 50-series cards need a recent CUDA toolkit and a PyTorch build that supports them. When you pick an image, choose a recent CUDA 12.8 or newer image, and install a current PyTorch release. Older images and old wheel versions may fail with a message saying the GPU architecture is not supported. Check with:</p>
-<pre>nvidia-smi
+<pre tabindex="0">nvidia-smi
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"</pre>
 <p>If <code>is_available()</code> prints <code>False</code> or you see an architecture error, install a newer PyTorch build for your CUDA version from the PyTorch website.</p>
 <h2>Availability</h2>
@@ -215,7 +215,7 @@ PAGES.push({
 </ul>
 <h2>Set up a QLoRA run</h2>
 <p>After renting a machine with a PyTorch image and connecting over SSH, run everything inside <code>tmux</code> so the job survives a dropped connection:</p>
-<pre>tmux new -s train
+<pre tabindex="0">tmux new -s train
 pip install -U transformers peft trl bitsandbytes datasets accelerate
 nvidia-smi</pre>
 <p>Then use the Hugging Face <code>trl</code> SFT trainer with a 4-bit <code>BitsAndBytesConfig</code> and a <code>LoraConfig</code>, or a higher-level tool such as Axolotl or Unsloth if you prefer one. Start with a small number of steps to see the memory use in <code>nvidia-smi</code>, then scale up. If you run out of memory, reduce the batch size, shorten the maximum sequence length, turn on gradient checkpointing, or lower the LoRA rank.</p>
@@ -223,7 +223,7 @@ nvidia-smi</pre>
 <ul class="l">
 <li>Save checkpoints often and copy them to your own computer, because the disk is erased when the machine ends and a machine is ended after 72 hours:</li>
 </ul>
-<pre>scp -i ~/.ssh/yantra_gpu -P PORT -r root@HOST:/root/output ./checkpoints</pre>
+<pre tabindex="0">scp -i ~/.ssh/yantra_gpu -P PORT -r root@HOST:/root/output ./checkpoints</pre>
 <ul class="l">
 <li>Do not upload private customer data or secrets to a rented machine. Use data you are allowed to put on shared infrastructure.</li>
 <li>Check that the base model's licence allows your use.</li>
@@ -264,17 +264,17 @@ PAGES.push({
 <p class="note">Weights only. Add about 20% for the context cache and runtime, and more for very long contexts or many users at once.</p>
 <h2>Option 1: Ollama (quickest)</h2>
 <p>Ollama is the fastest way to try a model. After you connect over SSH:</p>
-<pre>tmux new -s llm
+<pre tabindex="0">tmux new -s llm
 curl -fsSL https://ollama.com/install.sh | sh
 ollama serve &amp;
 ollama pull llama3.1:8b
 ollama run llama3.1:8b</pre>
 <p>Replace the model name with any model in the Ollama library that fits your card. To call it from your own computer, forward its port (11434) in a second terminal:</p>
-<pre>ssh -i ~/.ssh/yantra_gpu -p PORT -L 11434:localhost:11434 root@HOST</pre>
+<pre tabindex="0">ssh -i ~/.ssh/yantra_gpu -p PORT -L 11434:localhost:11434 root@HOST</pre>
 <p>Now <code>http://localhost:11434</code> on your computer talks to the model on the rented GPU, and Ollama also offers an OpenAI-compatible endpoint at <code>/v1</code>.</p>
 <h2>Option 2: vLLM (more throughput)</h2>
 <p>vLLM is built for serving many requests at once and exposes an OpenAI-compatible server:</p>
-<pre>pip install -U vllm
+<pre tabindex="0">pip install -U vllm
 vllm serve Qwen/Qwen2.5-7B-Instruct --host 127.0.0.1 --port 8000</pre>
 <p>Use any Hugging Face model that fits in memory, and forward port 8000 the same way as above. Some models need you to accept a licence on Hugging Face and log in with a token before they download.</p>
 <h2>When a rented GPU is the wrong choice</h2>

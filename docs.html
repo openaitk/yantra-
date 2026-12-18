@@ -259,11 +259,11 @@
      accents below, which are actually readable on white. */
   --brand-c:#00d4ff; --brand-p:#9d4edd;
 
-  --cyan:#0069b8; --cyan2:#005599;
-  --green:#009453; --purple:#7c3aed; --pink:#d10057; --amber:#985f00;
+  --cyan:#005fa8; --cyan2:#005599;
+  --green:#007a45; --purple:#7c3aed; --pink:#d10057; --amber:#985f00;
   --saffron:#d16800;            /* UPI / India accent — deepened for contrast */
 
-  --text:#0f1e33; --text2:#4a5a75; --text3:#78889f; --muted:#4a5a75;
+  --text:#0f1e33; --text2:#4a5a75; --text3:#566680; --muted:#4a5a75;
 
   /* On light, "glow" becomes a soft coloured shadow rather than emitted light. */
   --glow-c:rgba(0,105,184,0.10); --glow-g:rgba(0,148,83,0.08); --glow-p:rgba(124,58,237,0.10);
@@ -907,7 +907,7 @@ html{scroll-behavior:smooth}
             <button class="dx-tab" role="tab" data-tab="js">Node.js</button>
             <button class="dx-tab" role="tab" data-tab="curl">cURL</button>
           </div>
-          <div class="dx-pane on" data-pane="py"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>from openai import OpenAI
+          <div class="dx-pane on" data-pane="py"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.aitklabs.in/v1",
@@ -920,7 +920,7 @@ resp = client.chat.completions.create(
 )
 print(resp.choices[0].message.content)
 print(resp.yantra)                   # which model and provider answered, and the cost in ₹</pre></div></div>
-          <div class="dx-pane" data-pane="js"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>import OpenAI from "openai";
+          <div class="dx-pane" data-pane="js"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">import OpenAI from "openai";
 
 const client = new OpenAI({
   baseURL: "https://api.aitklabs.in/v1",
@@ -932,7 +932,7 @@ const resp = await client.chat.completions.create({
   messages: [{ role: "user", content: "Hello from Yantra!" }],
 });
 console.log(resp.choices[0].message.content);</pre></div></div>
-          <div class="dx-pane" data-pane="curl"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/chat/completions \
+          <div class="dx-pane" data-pane="curl"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/chat/completions \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{
@@ -946,7 +946,7 @@ console.log(resp.choices[0].message.content);</pre></div></div>
         <section class="dx-sec" id="endpoints">
           <h2>All endpoints</h2>
           <p>Every endpoint lives under <span class="mono">https://api.aitklabs.in/v1</span>, uses the same key and follows the OpenAI format. You pay in ₹ for what you use.</p>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <thead><tr><th>What you do</th><th>Endpoint</th><th>You pay per</th></tr></thead>
             <tbody>
               <tr><td><a href="#quickstart">Chat</a></td><td class="mono">POST /chat/completions</td><td>token</td></tr>
@@ -964,7 +964,7 @@ console.log(resp.choices[0].message.content);</pre></div></div>
         <section class="dx-sec" id="models">
           <h2>Choosing a model</h2>
           <p>Pass an exact model id when you know what you want. Or let Yantra pick for you with one of the <span class="mono">auto</span> modes.</p>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <thead><tr><th>Model value</th><th>What you get</th></tr></thead>
             <tbody>
               <tr><td class="mono">openai/gpt-4o-mini</td><td>Exactly that model</td></tr>
@@ -985,7 +985,7 @@ console.log(resp.choices[0].message.content);</pre></div></div>
           <h2>Images</h2>
           <p>Image generation follows the OpenAI <span class="mono">/v1/images/generations</span> format.</p>
           <a class="dx-try" href="playground.html#image">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/images/generations \
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/images/generations \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{"model":"black-forest-labs/flux-1-schnell","prompt":"A diya on a rainy window, photo","size":"1024x1024","n":1}'
@@ -997,7 +997,7 @@ console.log(resp.choices[0].message.content);</pre></div></div>
           </ul>
           <h3 id="image-edits">Reference images (keep a character consistent)</h3>
           <p>Send one or more reference images to <span class="mono">POST /v1/images/edits</span> together with a prompt. The model keeps the look of the people or objects in your references. This works with <span class="mono">black-forest-labs/flux-2-pro</span> and <span class="mono">black-forest-labs/flux-2-max</span>. Models that support it show <span class="mono">supports_reference_images: true</span> in <span class="mono">GET /v1/images/models</span>.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/images/edits \
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/images/edits \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -F model=black-forest-labs/flux-2-pro \
   -F prompt="The same girl riding a bicycle through a market, watercolor" \
@@ -1017,12 +1017,12 @@ console.log(resp.choices[0].message.content);</pre></div></div>
           <h2>Text to speech</h2>
           <p>Turn text into audio with <span class="mono">/v1/audio/speech</span>. Pick a model and one of its voices. You pay per 1,000 characters.</p>
           <a class="dx-try" href="playground.html#speech">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/audio/speech \
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/audio/speech \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{"model":"elevenlabs/flash-v2.5","input":"Namaste! Welcome to Yantra.","voice":"rachel"}' \
   --output hello.mp3</pre></div>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <thead><tr><th>Model</th><th>Voices (examples)</th></tr></thead>
             <tbody>
               <tr><td class="mono">elevenlabs/flash-v2.5</td><td class="mono">rachel</td></tr>
@@ -1042,7 +1042,7 @@ console.log(resp.choices[0].message.content);</pre></div></div>
           <h2>Speech to text</h2>
           <p>Upload an audio file to <span class="mono">/v1/audio/transcriptions</span> and get the text back. You pay per minute of audio.</p>
           <a class="dx-try" href="playground.html#stt">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/audio/transcriptions \
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/audio/transcriptions \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -F model=openai/gpt-4o-mini-transcribe \
   -F file=@meeting.mp3
@@ -1058,7 +1058,7 @@ console.log(resp.choices[0].message.content);</pre></div></div>
           <h2>Video</h2>
           <p>A video takes a little while to make, so it works in two steps. First you start a job, then you check on it until it is ready. You pay per second of video, and only when the video is finished.</p>
           <a class="dx-try" href="playground.html#video">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre># 1. Start a video. This returns {"id":"vid_...","status":"queued"}
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0"># 1. Start a video. This returns {"id":"vid_...","status":"queued"}
 curl https://api.aitklabs.in/v1/videos \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
@@ -1080,12 +1080,12 @@ curl https://api.aitklabs.in/v1/videos/vid_xxxxxxxx \
           <h2>Embeddings</h2>
           <p>Embeddings turn text into vectors for search, recommendations and RAG. The endpoint is <span class="mono">/v1/embeddings</span>, and you pay per input token.</p>
           <a class="dx-try" href="playground.html#emb">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/embeddings \
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/embeddings \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{"model":"openai/text-embedding-3-small","input":["First text","Second text"]}'
 # returns {"data":[{"index":0,"embedding":[...]}, ...],"usage":{"prompt_tokens":N}}</pre></div>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <thead><tr><th>Model</th><th>Dimensions</th></tr></thead>
             <tbody>
               <tr><td class="mono">openai/text-embedding-3-small</td><td>1536</td></tr>
@@ -1117,7 +1117,7 @@ curl https://api.aitklabs.in/v1/videos/vid_xxxxxxxx \
             <button class="dx-tab" role="tab" data-tab="tc-lc">LangChain</button>
             <button class="dx-tab" role="tab" data-tab="tc-curl">cURL</button>
           </div>
-          <div class="dx-pane on" data-pane="tc-py"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>import json
+          <div class="dx-pane on" data-pane="tc-py"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">import json
 from openai import OpenAI
 
 client = OpenAI(base_url="https://api.aitklabs.in/v1", api_key="yk_live_xxxxxxxxxxxx")
@@ -1147,7 +1147,7 @@ if resp.choices[0].finish_reason == "tool_calls":
         messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
     final = client.chat.completions.create(model="openai/gpt-4o-mini", messages=messages, tools=tools)
     print(final.choices[0].message.content)</pre></div></div>
-          <div class="dx-pane" data-pane="tc-lc"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>from langchain_openai import ChatOpenAI
+          <div class="dx-pane" data-pane="tc-lc"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
 
 @tool
@@ -1163,7 +1163,7 @@ llm = ChatOpenAI(
 
 ai = llm.invoke("What is the weather in Pune?")
 print(ai.tool_calls)   # [{'name': 'get_weather', 'args': {'city': 'Pune'}, 'id': 'call_…'}]</pre></div></div>
-          <div class="dx-pane" data-pane="tc-curl"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>curl https://api.aitklabs.in/v1/chat/completions \
+          <div class="dx-pane" data-pane="tc-curl"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/chat/completions \
   -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1175,7 +1175,7 @@ print(ai.tool_calls)   # [{'name': 'get_weather', 'args': {'city': 'Pune'}, 'id'
           </div>
 
           <h3 style="margin:26px 0 12px;font-size:17px">Request fields</h3>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <thead><tr><th>Field</th><th>What it does</th></tr></thead>
             <tbody>
               <tr><td class="mono">tools</td><td>Up to 128 functions, each <span class="mono">{"type":"function","function":{name, description, parameters}}</span>, where <span class="mono">parameters</span> is a JSON Schema object</td></tr>
@@ -1199,7 +1199,7 @@ print(ai.tool_calls)   # [{'name': 'get_weather', 'args': {'city': 'Pune'}, 'id'
         <section class="dx-sec" id="responses-api">
           <h2>Responses API and JSON output</h2>
           <p><span class="mono">POST /v1/responses</span> is OpenAI's newer API. Yantra supports it for every chat model, with the same routing, failover and ₹ billing as <span class="mono">/v1/chat/completions</span>. The OpenAI SDK works as usual: <span class="mono">client.responses.create(...)</span>.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>from openai import OpenAI
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">from openai import OpenAI
 
 client = OpenAI(base_url="https://api.aitklabs.in/v1", api_key="yk_live_xxxxxxxxxxxx")
 
@@ -1216,7 +1216,7 @@ print(resp.output_text)</pre></div>
           </ul>
           <h3 style="margin:26px 0 12px;font-size:17px">JSON output</h3>
           <p>Ask for valid JSON with <span class="mono">response_format</span> on chat completions, or <span class="mono">text.format</span> on the Responses API.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>{
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
   "model": "openai/gpt-4o-mini",
   "messages": [{"role": "user", "content": "Give me a city and its country."}],
   "response_format": {
@@ -1244,7 +1244,7 @@ print(resp.output_text)</pre></div>
               <button class="dx-tab on" role="tab" data-tab="oc1">opencode.json</button>
               <button class="dx-tab" role="tab" data-tab="oc2">Newer versions</button>
             </div>
-            <div class="dx-pane on" data-pane="oc1"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>{
+            <div class="dx-pane on" data-pane="oc1"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
   "$schema": "https://opencode.ai/config.json",
   "provider": {
     "yantra": {
@@ -1265,7 +1265,7 @@ print(resp.output_text)</pre></div>
   },
   "model": "yantra/anthropic/claude-sonnet-5-5"
 }</pre></div></div>
-            <div class="dx-pane" data-pane="oc2"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>{
+            <div class="dx-pane" data-pane="oc2"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "yantra": {
@@ -1294,7 +1294,7 @@ print(resp.output_text)</pre></div>
         <section class="dx-sec" id="headers">
           <h2>Response headers</h2>
           <p>Chat replies include these headers so you can see where a request went and what it cost.</p>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <tbody>
               <tr><td class="mono">x-yantra-routed-to</td><td>The final model id</td></tr>
               <tr><td class="mono">x-yantra-provider</td><td>The provider that served it</td></tr>
@@ -1308,7 +1308,7 @@ print(resp.output_text)</pre></div>
         <section class="dx-sec" id="errors">
           <h2>Errors</h2>
           <p>Errors use standard HTTP status codes. You are not charged for a request that fails.</p>
-          <div class="dx-tablewrap"><table class="dx-table">
+          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
             <tbody>
               <tr><td class="mono err">400</td><td>The request has a missing or invalid field, or the model is not available on that endpoint</td></tr>
               <tr><td class="mono err">401</td><td>The API key is missing or invalid</td></tr>
@@ -1327,7 +1327,7 @@ print(resp.output_text)</pre></div>
           <p class="dx-note" style="margin-top:0">Advanced. You only need this if you want to choose which host serves an open-weight model.</p>
           <p>Open-weight models such as <span class="mono">openai/gpt-oss-120b</span> or <span class="mono">qwen/qwen3.6-27b</span> have one id, named after the lab that made them. Yantra chooses a host that serves the model, cheapest healthy host first. If that host is down, it tries another host of the <b>same</b> model. The price you pay is the same either way.</p>
           <p>If you want to pick the hosts yourself, add an optional <span class="mono">provider</span> object. It works like OpenRouter's.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre>{
+          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
   "model": "openai/gpt-oss-120b",
   "messages": [{"role":"user","content":"Hello"}],
   "provider": {
