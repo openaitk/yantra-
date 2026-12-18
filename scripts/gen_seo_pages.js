@@ -18,7 +18,7 @@ const IMG = require(process.env.IMAGE_MODULE || './backend/src/router/imageModel
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (id) => id.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: n < 100 && n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-const ctx = (n) => (n >= 1e6 ? (n / 1e6) + 'M' : Math.round(n / 1000) + 'K');
+const ctx = (n) => (n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : Math.round(n / 1000) + 'K');
 const hasPage = (id) => fs.existsSync(path.join(OUT, 'models', slug(id) + '.html'));
 
 const live = () => Object.keys(MODELS).filter((id) => { const m = getModel(id); return m && !m.unverifiedDeploy && m.provider !== 'local' && m.inr && (m.inr.in > 0 || m.inr.out > 0); });

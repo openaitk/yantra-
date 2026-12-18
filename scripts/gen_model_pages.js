@@ -45,7 +45,7 @@ const esc = (s) => String(s == null ? '' : s)
 // so GitHub Pages serves it without extra config)
 const slug = (id) => id.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
-const fmtCtx = (n) => n >= 1e6 ? (n / 1e6) + 'M' : Math.round(n / 1000) + 'K';
+const fmtCtx = (n) => n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : Math.round(n / 1000) + 'K';
 const inr = (n) => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
 /** Roughly how many words of output ₹10 buys. ~0.75 words per token. */
@@ -83,6 +83,8 @@ function canonicalTwinOf(id, m, all) {
   const iAmResold = RESOLD.has(m.provider);
   const twinResold = RESOLD.has(twin[1].provider);
   if (iAmResold && !twinResold) return twin[0];
+  // 'gemini/' is the older route to the same Google models; 'google/' is the primary.
+  if (m.provider === 'gemini' && twin[1].provider === 'google') return twin[0];
   return null;
 }
 
@@ -92,15 +94,23 @@ function page(id, m, all) {
   const twin = canonicalTwinOf(id, m, all);
   const url = `${SITE}/models/${s}.html`;
   const canonical = twin ? `${SITE}/models/${slug(twin)}.html` : url;
+  // Keep titles under ~62 characters so search results do not cut them off.
   let title = `${m.label} API Price in India (₹) — Pay with UPI | Yantra AI`;
-  if (title.length > 62) title = `${m.label} API Price in India (₹) | Yantra AI`;   // keeps it from being cut off in search results
+  for (const alt of [`${m.label} API Price in India (₹) | Yantra AI`, `${m.label} API Price (₹) | Yantra AI`, `${m.label} Price (₹) | Yantra AI`]) {
+    if (title.length <= 62) break;
+    title = alt;
+  }
   const words = wordsPerTenRupees(m.inr.out);
   const { cheaper, stronger } = pick(all, id, m);
 
-  const desc = `${m.label} costs ${inr(m.inr.in)} per 1M input tokens and `
-    + `${inr(m.inr.out)} per 1M output tokens through Yantra AI. `
-    + `${fmtCtx(m.ctx)} context. Pay in Indian rupees with UPI — no international `
-    + `credit card needed, ₹10 minimum top-up.`;
+  // Search results show about 155-160 characters, so try the full sentence first
+  // and drop the tail until it fits.
+  const descHead = `${m.label}: ${inr(m.inr.in)} per 1M input, ${inr(m.inr.out)} per 1M output tokens. ${fmtCtx(m.ctx)} context. `;
+  const desc = [
+    descHead + 'Pay in rupees with UPI from ₹10, no foreign card needed.',
+    descHead + 'Pay in rupees with UPI from ₹10.',
+    descHead + 'Pay with UPI.',
+  ].find((d) => d.length <= 158) || descHead.trim();
 
   const product = {
     '@context': 'https://schema.org', '@type': 'Product',
@@ -403,7 +413,7 @@ try {
     const prod = ld.find((o) => o && o['@type'] === 'Product');
     if (!prod) continue;
     const desc = ((t.match(/<meta name="description" content="(.*?)"/) || [])[1] || '').replace(/&amp;/g, '&');
-    const pm = desc.match(/costs (\S+) per 1M input tokens and (\S+) per 1M output/);
+    const pm = desc.match(/(?:costs |: )(\S+) per 1M input(?: tokens and |, )(\S+) per 1M output/);   // current and older wording
     items.push({ file: f, name: prod.name, brand: (prod.brand && prod.brand.name) || 'Other', pin: pm ? pm[1] : '', pout: pm ? pm[2] : '' });
   }
   const groups = {};

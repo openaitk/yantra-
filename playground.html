@@ -691,8 +691,8 @@ select.pg-sel:focus-visible,.pg-input:focus-visible,.pg-send:focus-visible,.pg-c
           <div class="pg-settings" id="pg-settings">
             <div class="fld"><label class="fld-label">API key <span class="dim">(create one in your <a href="dashboard.html" style="color:inherit;text-decoration:underline">Dashboard</a>)</span></label><input class="pg-input" id="pg-key" placeholder="yk_live_…  (uses your generated key)"></div>
             <div class="g2">
-              <div class="fld"><label class="fld-label">Temperature <span class="dim">(blank = model default)</span></label><input class="pg-input" id="pg-temp" type="number" step="0.1" min="0" max="2" placeholder="1"></div>
-              <div class="fld"><label class="fld-label">Max tokens</label><input class="pg-input" id="pg-maxtok" type="number" min="1" value="1024"></div>
+              <div class="fld"><label class="fld-label" for="pg-temp">Temperature <span class="dim">(blank = model default)</span></label><input class="pg-input" id="pg-temp" type="number" step="0.1" min="0" max="2" placeholder="1"></div>
+              <div class="fld"><label class="fld-label" for="pg-maxtok">Max tokens</label><input class="pg-input" id="pg-maxtok" type="number" min="1" value="1024"></div>
             </div>
             <div class="fld"><label class="fld-label">System prompt</label><input class="pg-input" id="pg-system" placeholder="You are a helpful assistant."></div>
           </div>
@@ -1596,7 +1596,7 @@ function ykGetKey(){ window.location.href = 'dashboard.html'; }
     if(!list.length){ c.innerHTML=unavailable('stt'); return; }
     var maxMb=d.max_file_mb||25, file=null, dur=0;
     c.innerHTML=modelField('stt',list)
-      +'<div class="fld"><label class="fld-label">Audio file <span class="dim">(mp3, wav, m4a, ogg… up to '+maxMb+' MB)</span></label><input class="pgm-in" id="pgm-file-stt" type="file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.webm,.flac"></div>'
+      +'<div class="fld"><label class="fld-label" for="pgm-file-stt">Audio file <span class="dim">(mp3, wav, m4a, ogg… up to '+maxMb+' MB)</span></label><input class="pgm-in" id="pgm-file-stt" type="file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.webm,.flac"></div>'
       +tail('stt','Transcribe ▷');
     var ms=g('pgm-model-stt'), fi=g('pgm-file-stt');
     function m(){ return list[ms.selectedIndex]; }
