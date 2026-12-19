@@ -19,9 +19,10 @@ const fileFor = (href, fromFile) => {
   let h = href.split('#')[0].split('?')[0];
   if (!h) return null;
   if (/^(mailto:|tel:|javascript:|data:)/i.test(h) || /['+"`{}]/.test(h)) return null;   // skip links built by page scripts
+  if (h.startsWith('/cdn-cgi/')) return null;   // Cloudflare rewrites e-mail addresses into these links on the live site; they are not files
   if (/^https?:\/\//i.test(h)) { if (!h.startsWith(SITE)) return null; h = h.slice(SITE.length); }
   let p = h.startsWith('/') ? path.join(ROOT, h) : path.resolve(path.dirname(fromFile), h);
-  if (h === '' || h === '/') p = path.join(ROOT, 'index.html');
+  if (h === '' || h === '/') return path.join(ROOT, 'index.html');
   if (p.endsWith(path.sep) || h.endsWith('/')) p = path.join(p, 'index.html');
   return p;
 };
@@ -53,6 +54,8 @@ async function get(url, tries = 2) {
       if (!canon) note(url, 'no canonical'); else if (canon !== url) note(url, `canonical points to ${canon}`);
       if (h1s !== 1) note(url, `${h1s} h1 headings (needs exactly 1)`);
       if (!/application\/ld\+json/i.test(t)) note(url, 'no JSON-LD structured data');
+      if (!/property="og:image"/i.test(t)) note(url, 'no og:image (link previews on WhatsApp, X and LinkedIn will have no picture)');
+      if (!/<html[^>]*\blang=/i.test(t.slice(0, 600))) note(url, 'no lang attribute on <html>');
       if (/name="robots"[^>]*noindex/i.test(t.slice(0, 3000))) note(url, 'page is in the sitemap but marked noindex');
       // internal links, checked against the repo
       const lf = localFileOf(url);
@@ -67,7 +70,7 @@ async function get(url, tries = 2) {
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   // API
-  const api = await get('https://api.aitklabs.in/status');
+  const api = await get('https://api.aitklabs.in/status.json');
   const apiLine = api.status === 200 ? 'API status endpoint: OK' : `API status endpoint: HTTP ${api.status || 'no response'}`;
   if (api.status !== 200) problems.push(`- API: ${apiLine}`);
   const models = await get('https://api.aitklabs.in/v1/models');
