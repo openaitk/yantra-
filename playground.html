@@ -627,6 +627,7 @@ select.pg-sel:focus-visible,.pg-input:focus-visible,.pg-send:focus-visible,.pg-c
 .pgm-kv b{font-family:var(--fm);color:var(--text)}
 .pgm-note{font-size:12px;color:var(--text3);margin-top:8px;line-height:1.5}
 @media(max-width:900px){.pgm-go{width:100%}.pgm{padding-bottom:96px}}
+.bubble.warn{border-left:3px solid #c77800}.pg-retry{display:block;margin:10px 0 2px;padding:8px 14px;border-radius:10px;border:1px solid var(--cyan);background:transparent;color:var(--cyan);font:600 13px var(--fb,inherit);cursor:pointer}.pg-retry:disabled{opacity:.5}.pg-think summary{cursor:pointer;font-size:12px;color:var(--text3)}
 </style>
 
 <script src="/assets/yk.js" defer></script>
@@ -1316,7 +1317,24 @@ async function realChat(o){
     throw new Error(friendlyError(msg, r.status));
   }
   var y=data.yantra||{};
-  var content=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'(empty response)';
+  var ch=(data.choices&&data.choices[0])||{}, msg=ch.message||{};
+  var content=msg.content||'', finish=ch.finish_reason||'';
+  var thinking=msg.reasoning_content||msg.reasoning||'';
+  var retryTokens=0;
+  if(!content){
+    // An empty answer is never shown bare: say why, and how to fix it.
+    var used=(data.usage&&data.usage.completion_tokens)||o.maxtok||0;
+    if(msg.tool_calls&&msg.tool_calls.length){
+      content='The model asked to call a function instead of writing text:\n'+JSON.stringify(msg.tool_calls,null,2);
+    } else if(finish==='length'){
+      retryTokens=Math.min(16384,Math.max(4096,(o.maxtok||1024)*4));
+      content='The model used all '+used+' tokens thinking and had none left to write the answer. Models that reason before replying need a larger limit. Raise Max tokens (try '+retryTokens+') and send again.';
+    } else if(finish==='content_filter'){
+      content="The provider's safety filter blocked this reply. Try rephrasing your message, or choose another model.";
+    } else {
+      content='The model returned no text (finish reason: '+(finish||'none')+'). This is rare. Send again, or choose another model.';
+    }
+  }
   var usage=data.usage||{};
   var hdr=function(n){ var v=r.headers.get(n); return v==null?null:v; };
   var routedAs=y.routed_to||hdr('x-yantra-routed-to')||o.model;
@@ -1326,7 +1344,7 @@ async function realChat(o){
   var hCost=hdr('x-yantra-cost-paise'); var cp = hCost!=null ? parseInt(hCost,10) : costPaise(routedAs,inTok,outTok);
   var hBal=hdr('x-yantra-balance-paise'); var bal = hBal!=null ? parseInt(hBal,10) : null;
   var fellBack=(y.fell_back===true)||hdr('x-yantra-fell-back')==='1'||hdr('x-yantra-fell-back')==='true';
-  return { content:content, meta:{ routedAs:routedAs, requested:o.model, provider:provider, inTok:inTok, outTok:outTok, costPaise:cp, balancePaise:bal, fellBack:fellBack } };
+  return { content:content, retryTokens:retryTokens, thinking:thinking, wasEmpty:!(msg.content), meta:{ routedAs:routedAs, requested:o.model, provider:provider, inTok:inTok, outTok:outTok, costPaise:cp, balancePaise:bal, fellBack:fellBack } };
 }
 window.sendChat=async function(){
   var input=$('pg-text'); var text=(input.value||'').trim(); if(!text) return;
@@ -1345,7 +1363,12 @@ window.sendChat=async function(){
   try{
     var res = await realChat(o);
     typingEl.remove();
-    addBubble('ai', res.content, res.meta);
+    var bub=addBubble('ai', res.content, res.meta);
+    if(res.wasEmpty){
+      bub.classList.add('warn');
+      if(res.thinking){var det=document.createElement('details'); det.className='pg-think'; var sm=document.createElement('summary'); sm.textContent="Show the model's thinking"; var pre=document.createElement('div'); pre.style.cssText='white-space:pre-wrap;margin-top:6px;font-size:12px;opacity:.85'; pre.textContent=res.thinking; det.appendChild(sm); det.appendChild(pre); bub.insertBefore(det,bub.querySelector('.meta'));}
+      if(res.retryTokens){var rb=document.createElement('button'); rb.type='button'; rb.className='pg-retry'; rb.textContent='Retry with '+res.retryTokens+' max tokens'; var sentText=text; rb.onclick=function(){ rb.disabled=true; $('pg-maxtok').value=res.retryTokens; $('pg-text').value=sentText; window.sendChat(); }; bub.insertBefore(rb,bub.querySelector('.meta'));}
+    }
     animateRoute(res.meta.routedAs, res.meta.provider, res.meta.fellBack, {prefix:'pg-',capId:'pg-diagram-caption'});
     session.reqs++; session.inTok+=res.meta.inTok; session.outTok+=res.meta.outTok; session.costPaise+=res.meta.costPaise; if(res.meta.fellBack) session.fb++;
     renderSession();
