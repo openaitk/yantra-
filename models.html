@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{document.documentElement.setAttribute("data-auth",localStorage.getItem("yantra.jwt")?"in":"out")}catch(e){document.documentElement.setAttribute("data-auth","out")}</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -716,6 +717,32 @@ html{scroll-behavior:smooth;}
 #media .md-voices{font-size:12px;color:var(--text2);margin:-8px 0 26px}
 </style>
 <script src="/assets/yk.js" defer></script>
+<style id="ux-polish">
+/* header shows the right thing for each visitor: new visitors see Sign in + Get API Key, signed-in users see balance + Dashboard */
+.nav-signin{font-family:var(--fd);font-weight:600;font-size:13px;color:var(--text2);text-decoration:none;padding:9px 12px;border-radius:10px;white-space:nowrap}
+.nav-signin:hover{color:var(--cyan);background:rgba(0,105,184,.07)}
+html[data-auth="out"] .bal-pill,html[data-auth="out"] .btn-dash{display:none!important}
+html[data-auth="in"] .btn-getkey,html[data-auth="in"] .nav-signin{display:none}
+html[data-auth="out"] button.btn-getkey{display:inline-block}
+.ticker-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.mx-media-link{display:inline-block;margin-top:6px;color:var(--cyan);font-weight:600;text-decoration:none}
+.mx-media-link:hover{text-decoration:underline}
+@media (max-width:820px){
+  /* 16px stops iPhones zooming the page when a field is tapped */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{font-size:16px!important}
+  .mob-tab{font-size:10.5px}
+  a.btn-connect,button.btn-getkey{min-height:38px}
+  #page-models .mx-p small,#page-models .mx-est-c small{font-size:11.5px}
+}
+@media (max-width:420px){.nav-signin{display:none!important}}
+@media (max-width:700px){
+  /* headline first on phones; the provider logos move under the buttons */
+  #page-home.on{display:flex;flex-direction:column}
+  #page-home.on>.hero{order:-1}
+  #page-home.on>.prov-top{padding-top:8px}
+}
+.dx-toc a{min-height:38px}
+</style>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
@@ -741,8 +768,9 @@ html{scroll-behavior:smooth;}
         <span class="bl">Balance</span>
         <span class="bv" id="nav-balance">—</span>
       </div>
-      <button class="btn-connect" onclick="ykGetKey()">Get API Key</button>
-      <a class="btn-connect" href="dashboard.html" style="background:linear-gradient(135deg,var(--saffron),#c46200);color:#fff3e3;text-decoration:none;display:inline-flex;align-items:center">Dashboard ↗</a>
+      <a class="nav-signin" href="dashboard.html">Sign in</a>
+      <button class="btn-connect btn-getkey" onclick="ykGetKey()">Get API Key</button>
+      <a class="btn-connect btn-dash" href="dashboard.html" style="background:linear-gradient(135deg,var(--saffron),#c46200);color:#fff3e3;text-decoration:none;display:inline-flex;align-items:center">Dashboard</a>
     </div>
   </div>
 </nav>
@@ -766,7 +794,7 @@ html{scroll-behavior:smooth;}
     <header class="mx-head">
       <div>
         <h1 class="s-title">Models</h1>
-        <p class="mx-sub" aria-live="polite"><span id="mx-count">Every model</span> behind one key. <a href="#media" style="color:var(--cyan);text-decoration:underline">Image, voice, transcription, video &amp; embedding models ↓</a> Prices are ₹ per 1M tokens. Set your monthly usage and every row shows what it would cost you.</p>
+        <p class="mx-sub" aria-live="polite"><span id="mx-count">Every model</span> behind one key. Prices are ₹ per 1M tokens. Set your monthly usage and every row shows what it would cost you.<br><a class="mx-media-link" href="#media">Looking for image, voice, video or embedding models? ↓</a></p>
       </div>
       <a class="mx-status" id="mx-status" href="status.html" hidden><i></i><span></span></a>
     </header>
