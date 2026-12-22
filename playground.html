@@ -634,11 +634,9 @@ select.pg-sel:focus-visible,.pg-input:focus-visible,.pg-send:focus-visible,.pg-c
 <script src="/assets/yk.js" defer></script>
 <style id="ux-polish">
 /* header shows the right thing for each visitor: new visitors see Sign in + Get API Key, signed-in users see balance + Dashboard */
-.nav-signin{font-family:var(--fd);font-weight:600;font-size:13px;color:var(--text2);text-decoration:none;padding:9px 12px;border-radius:10px;white-space:nowrap}
-.nav-signin:hover{color:var(--cyan);background:rgba(0,105,184,.07)}
 html[data-auth="out"] .bal-pill,html[data-auth="out"] .btn-dash{display:none!important}
 html[data-auth="in"] .btn-getkey,html[data-auth="in"] .nav-signin{display:none}
-html[data-auth="out"] button.btn-getkey{display:inline-block}
+html[data-auth="out"] button.btn-getkey{display:inline-flex}
 .ticker-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .mx-media-link{display:inline-block;margin-top:6px;color:var(--cyan);font-weight:600;text-decoration:none}
 .mx-media-link:hover{text-decoration:underline}
@@ -657,6 +655,28 @@ html[data-auth="out"] button.btn-getkey{display:inline-block}
   #page-home.on>.prov-top{padding-top:8px}
 }
 .dx-toc a{min-height:38px}
+/* header buttons: one height, one shape, clear hover / press / keyboard-focus states */
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-right .btn-connect,.nav-right .bal-pill,.nav-right .nav-signin{height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;font-family:var(--fd);font-size:13.5px;font-weight:700;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.nav-right .btn-getkey,.nav-right .btn-dash{color:#fff;border:0;padding:0 18px;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.nav-right .btn-getkey{background:linear-gradient(180deg,#1670d2,#0058b3);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,50,120,.3),0 8px 18px -8px rgba(0,88,179,.6)}
+.nav-right .btn-dash{background:linear-gradient(180deg,#c35f00,#a85400);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 2px rgba(90,40,0,.3),0 8px 18px -8px rgba(168,84,0,.55)}
+.nav-right .btn-getkey:hover,.nav-right .btn-dash:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.nav-right .btn-getkey:active,.nav-right .btn-dash:active{transform:translateY(0) scale(.98);filter:brightness(.95)}
+.nav-right .nav-signin{padding:0 14px;color:var(--text2);border:1px solid transparent;background:transparent}
+.nav-right .nav-signin:hover{color:var(--cyan);background:rgba(0,105,184,.07);border-color:rgba(0,105,184,.18)}
+.nav-right .bal-pill{flex-direction:column;gap:3px;padding:0 14px;background:rgba(255,255,255,.75);border:1px solid rgba(0,122,69,.3);box-shadow:0 1px 2px rgba(0,60,40,.06)}
+.nav-right .bal-pill:hover{border-color:rgba(0,122,69,.6);background:#fff}
+.nav-right .bal-pill .bl{display:block;font-size:9px;line-height:1;letter-spacing:.12em;color:var(--text3)}
+.nav-right .bal-pill .bv{display:block;font-size:14px;line-height:1}
+.nav-right .btn-getkey:focus-visible,.nav-right .btn-dash:focus-visible,.nav-right .bal-pill:focus-visible,.nav-right .nav-signin:focus-visible{outline:3px solid rgba(0,105,184,.4);outline-offset:2px}
+@media (max-width:640px){
+  .nav-right{gap:8px}
+  .nav-right .btn-connect,.nav-right .bal-pill,.nav-right .nav-signin{height:38px;font-size:13px}
+  .nav-right .btn-getkey,.nav-right .btn-dash{padding:0 15px}
+  .nav-right .bal-pill{padding:0 11px}
+}
+@media (prefers-reduced-motion:reduce){.nav-right .btn-connect,.nav-right .bal-pill,.nav-right .nav-signin{transition:none}.nav-right .btn-getkey:hover,.nav-right .btn-dash:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -679,13 +699,13 @@ html[data-auth="out"] button.btn-getkey{display:inline-block}
       <a class="ntab" href="gpu-compute-india.html"><span class="ti">▦</span> GPU</a>
     </div>
     <div class="nav-right">
-      <div class="bal-pill" onclick="location.href='dashboard.html'" title="Top up in your dashboard" style="cursor:pointer">
+      <a class="bal-pill" href="dashboard.html" title="Top up in your dashboard" aria-label="Wallet balance. Open dashboard to add money">
         <span class="bl">Balance</span>
         <span class="bv" id="nav-balance">—</span>
-      </div>
+      </a>
       <a class="nav-signin" href="dashboard.html">Sign in</a>
       <button class="btn-connect btn-getkey" onclick="ykGetKey()">Get API Key</button>
-      <a class="btn-connect btn-dash" href="dashboard.html" style="background:linear-gradient(135deg,var(--saffron),#c46200);color:#fff3e3;text-decoration:none;display:inline-flex;align-items:center">Dashboard</a>
+      <a class="btn-connect btn-dash" href="dashboard.html">Dashboard</a>
     </div>
   </div>
 </nav>
