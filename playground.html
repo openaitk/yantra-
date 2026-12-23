@@ -1748,18 +1748,20 @@ function ykGetKey(){ window.location.href = 'dashboard.html'; }
       +tail('video','Generate video ▷');
     var ms=g('pgm-model-video'), du=g('pgm-dur-video'), rs=g('pgm-res-sel-video'), ar=g('pgm-ar-video'), tx=g('pgm-text-video');
     function m(){ return list[ms.selectedIndex]; }
-    function secs(){ var v=Math.round(Number(du.value)); return v>=1&&v<=maxS?v:0; }
+    function lens(){ return m().durations||null; }
+    function lenText(){ var d=lens(); return d?'Choose '+d.join(', ')+' seconds.':'Choose a length from 1 to '+maxS+' seconds.'; }
+    function secs(){ var v=Math.round(Number(du.value)), d=lens(); return (d?d.indexOf(v)>-1:v>=1&&v<=maxS)?v:0; }
     function est(){ return (m().pricing_inr_per_second||{})[rs.value]*secs(); }
     function price(){
       var s=secs(), e=est();
-      g('pgm-price-video').innerHTML=s?('About <b>'+money(e)+'</b> for '+s+' seconds at '+esc(rs.value)+', plus a small fixed fee of about ₹1. You are charged only if the video is finished. Failed videos cost nothing.'):('Choose a length from 1 to '+maxS+' seconds.');
-      g('pgm-go-video').innerHTML=s?('Generate video · about '+money(e+1)+' ▷'):'Generate video ▷';
+      g('pgm-price-video').innerHTML=s?('About <b>'+money(e)+'</b> for '+s+' seconds at '+esc(rs.value)+(m().input_fee===false?'':', plus a small fixed fee of about ₹1')+'. You are charged only if the video is finished. Failed videos cost nothing.'):lenText();
+      g('pgm-go-video').innerHTML=s?('Generate video · about '+money(e+(m().input_fee===false?0:1))+' ▷'):'Generate video ▷';
     }
-    function fillRes(){ var rl=m().resolutions||[]; rs.innerHTML=opts(rl,rl.indexOf('720p')>-1?'720p':rl[0]); g('pgm-desc-video').textContent=m().description||''; price(); }
+    function fillRes(){ var rl=m().resolutions||[]; rs.innerHTML=opts(rl,rl.indexOf('720p')>-1?'720p':rl[0]); var al=m().aspect_ratios||ARS; ar.innerHTML=opts(al,al.indexOf(ar.value)>-1?ar.value:'16:9'); var d=lens(); if(d&&d.indexOf(Number(du.value))<0) du.value=d.filter(function(x){return x>=5;})[0]||d[0]; g('pgm-desc-video').textContent=m().description||''; price(); }
     ms.onchange=fillRes; rs.onchange=price; du.oninput=price; fillRes();
     g('pgm-go-video').onclick=function(){
       var prompt=tx.value.trim(); if(!prompt){ setSt('video','Describe the clip first.','err'); return; }
-      if(!secs()){ setSt('video','Length must be a whole number from 1 to '+maxS+' seconds.','err'); return; }
+      if(!secs()){ setSt('video',lenText(),'err'); return; }
       run('video',this,async function(){
         var r=await fetch(api()+'/v1/videos',{method:'POST',headers:auth({'Content-Type':'application/json'}),body:JSON.stringify({model:m().id,prompt:prompt,duration:secs(),resolution:rs.value,aspect_ratio:ar.value})});
         if(!r.ok) throw new Error(await errText(r));
