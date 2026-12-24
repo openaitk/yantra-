@@ -1513,7 +1513,7 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
         <div class="feat"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg></div><div class="feat-title">Image generation</div><div class="feat-desc">Text to image with FLUX models. <span class="mono">/v1/images/generations</span>, paid per image in ₹ and only when you get a picture back.</div><a class="feat-link" href="playground.html#image">Try image generation <span aria-hidden="true">→</span></a></div>
         <div class="feat"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></div><div class="feat-title">Text to speech</div><div class="feat-desc">Natural voices from ElevenLabs, OpenAI, Gemini and Grok. <span class="mono">/v1/audio/speech</span>, priced per 1,000 characters.</div><a class="feat-link" href="playground.html#speech">Hear a voice <span aria-hidden="true">→</span></a></div>
         <div class="feat"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><div class="feat-title">Speech to text</div><div class="feat-desc">Transcribe audio with OpenAI and Grok models. <span class="mono">/v1/audio/transcriptions</span>, billed per minute of audio.</div><a class="feat-link" href="playground.html#stt">Transcribe audio <span aria-hidden="true">→</span></a></div>
-        <div class="feat"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></div><div class="feat-title">Video generation</div><div class="feat-desc">Text to video with Grok Imagine. <span class="mono">/v1/videos</span>, priced per second in ₹ and charged only when the clip is ready.</div><a class="feat-link" href="playground.html#video">Make a video clip <span aria-hidden="true">→</span></a></div>
+        <div class="feat"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></div><div class="feat-title">Video generation</div><div class="feat-desc">Text to video with Grok Imagine and other models. <span class="mono">/v1/videos</span>, priced per second in ₹ and charged only when the clip is ready.</div><a class="feat-link" href="playground.html#video">Make a video clip <span aria-hidden="true">→</span></a></div>
         <div class="feat"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.7 8.2l3 8M16.5 7.7l-3.3 8.5M8 7h8"/></svg></div><div class="feat-title">Embeddings</div><div class="feat-desc">Vectors for search and RAG from OpenAI, Gemini and Mistral. <span class="mono">/v1/embeddings</span>, billed per input token. From about ₹2 per million tokens.</div><a class="feat-link" href="playground.html#emb">Try embeddings <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
@@ -1671,31 +1671,6 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
       <div class="secret-warn">⚠ Copy this now — it won't be shown again.</div>
       <div class="secret-reveal"><code id="newkey-secret" class="sv"></code><button class="cp" onclick="copySecret()">copy</button></div>
       <button class="btn-block" onclick="closeModals()" style="margin-top:16px">Done</button>
-    </div>
-  </div>
-  <!-- upi -->
-  <div class="modal" id="modal-upi">
-    <div class="modal-head"><span class="modal-title">Pay <span class="sf" id="upi-amt-title">₹500</span> with UPI</span><button class="modal-close" onclick="closeModals()">✕</button></div>
-    <div class="modal-body">
-      <div class="qr-wrap"><div id="upi-qr"></div></div>
-      <div class="kv"><span class="k">Pay to</span><span class="v mono" id="upi-vpa">yantra@upi</span></div>
-      <div class="kv"><span class="k">Payee</span><span class="v">Yantra AI</span></div>
-      <div class="amt-input-row" style="margin-top:8px">
-        <button class="btn-ghost" onclick="copyVpa()">Copy UPI ID</button>
-        <a class="btn-upi" id="upi-open" href="#" style="text-decoration:none;text-align:center">Open in UPI app</a>
-      </div>
-      <button class="btn-block grn" id="upi-verify" onclick="verifyUpi()" style="margin-top:14px">I've paid → Verify &amp; add credit</button>
-      <p class="dim" style="margin:10px 0 0;font-size:12px;text-align:center">Demo mode simulates PSP confirmation. With a real PSP, the webhook credits you automatically.</p>
-    </div>
-  </div>
-
-  <!-- community models (OpenRouter long tail) -->
-  <div class="modal" id="modal-community">
-    <div class="modal-head"><span class="modal-title">Browse community models <span class="dim" style="font-weight:400;font-size:12px">via OpenRouter</span></span><button class="modal-close" onclick="closeModals()">✕</button></div>
-    <div class="modal-body">
-      <p class="dim" style="font-size:12.5px;margin:0 0 10px">300+ open-weight and niche models, routed through OpenRouter. Yantra's own models above stay the cheaper, direct path — this is for everything else.</p>
-      <input class="pg-input" id="community-search" placeholder="Search by name — e.g. llama, qwen, gemma…" oninput="filterCommunityModels()" style="width:100%;margin-bottom:10px">
-      <div id="community-results" style="max-height:320px;overflow-y:auto"></div>
     </div>
   </div>
 </div>
@@ -1868,14 +1843,6 @@ function loadCommunityModels(){
       renderCommunityResults();
       if(typeof renderModels==='function') renderModels();
     });
-}
-
-function openCommunitySearch(){
-  openModal('modal-community');
-  $('community-search').value='';
-  loadCommunityModels(); // no-ops instantly if already loaded/loading
-  renderCommunityResults();
-  setTimeout(function(){ $('community-search').focus(); }, 50);
 }
 
 function filterCommunityModels(){ renderCommunityResults(); }
@@ -2546,29 +2513,6 @@ function renderQR(text){
   }
   box.innerHTML='<div class="mono dim" style="font-size:10px;word-break:break-all;padding:14px;text-align:center;line-height:1.5">'+esc(text)+'<br><br>(QR library offline — open in a UPI app instead)</div>';
 }
-window.startUpi=function(){
-  var rupees=parseInt($('amt-input').value,10);
-  if(!rupees || rupees<10){ toast('Minimum top-up is ₹10'); return; }
-  var orderId='YN'+Date.now().toString(36).toUpperCase();
-  var note='Yantra credit '+orderId;
-  var uri='upi://pay?pa='+encodeURIComponent(UPI_VPA)+'&pn='+encodeURIComponent(UPI_PAYEE)
-    +'&am='+rupees+'&cu=INR&tn='+encodeURIComponent(note)+'&tr='+encodeURIComponent(orderId);
-  pendingOrder={ amount_paise:rupees*100, orderId:orderId, uri:uri };
-  $('upi-amt-title').textContent=rupee(rupees*100);
-  $('upi-vpa').textContent=UPI_VPA;
-  $('upi-open').setAttribute('href', uri);
-  renderQR(uri);
-  openModal('modal-upi');
-};
-window.copyVpa=function(){ copyText(UPI_VPA, 'UPI ID copied'); };
-window.verifyUpi=function(){
-  if(!pendingOrder){ closeModals(); return; }
-  var a=acct(); a.balance_paise=(a.balance_paise||0)+pendingOrder.amount_paise; setAcct(a);
-  pushTxn('credit', 'UPI top-up · '+pendingOrder.orderId, pendingOrder.amount_paise);
-  var added=pendingOrder.amount_paise; pendingOrder=null;
-  closeModals(); refreshBalance(); renderTxns();
-  toast('Payment verified', 'Added '+rupee(added)+' to your balance');
-};
 
 /* ════════════ modals ════════════ */
 function openModal(id){

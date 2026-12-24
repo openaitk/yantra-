@@ -74,6 +74,11 @@ function pick(all, id, m) {
  * primary so Google consolidates onto it.
  */
 function canonicalTwinOf(id, m, all) {
+  // The same Google model listed as both 'gemini/x' and 'google/x' (one provider, two ids).
+  if (id.startsWith('gemini/')) {
+    const g = 'google/' + id.slice('gemini/'.length);
+    if (all.some(([oid]) => oid === g)) return g;
+  }
   const twin = all.find(([oid, om]) =>
     oid !== id && om.label === m.label && om.provider !== m.provider);
   if (!twin) return null;

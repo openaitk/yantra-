@@ -403,12 +403,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://apikeys.in/models/gemini-gemini-4-hydrogen.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://apikeys.in/models/gemini-gemini-helium.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
