@@ -703,18 +703,53 @@ html{scroll-behavior:smooth;}
 </style>
 
 <style>
-#media{max-width:1100px;margin:34px auto 0;padding:0 16px}
-#media h2{font-family:var(--fd);font-size:22px;margin:0 0 4px;color:var(--text)}
+#page-models .mk{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border2);margin-bottom:16px}
+#page-models .mk::-webkit-scrollbar{display:none}
+#page-models .mk button{font:600 14px var(--fd);color:var(--text2);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:11px 14px 9px;white-space:nowrap;cursor:pointer}
+#page-models .mk button:hover{color:var(--cyan)}
+#page-models .mk button[aria-pressed="true"]{color:var(--cyan);border-bottom-color:var(--cyan)}
+#page-models .mk button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+#page-models .mk span{font:500 12px var(--fm);color:var(--text3);margin-left:6px}
+#page-models .mk span:empty{display:none}
+body[data-kind]:not([data-kind="text"]) #page-models :is(.mx-est,.mx-bar,.mx-chips,.mx-list,.mx-tray){display:none}
+body[data-kind]:not([data-kind="text"]) #page-models .mx{padding-bottom:0}
+body[data-kind]:not([data-kind="text"]) #page-models{padding-bottom:0;min-height:0}
+body[data-kind="text"] #media{display:none}
+body[data-kind="image"] .md-group:not([data-k="image"]),body[data-kind="video"] .md-group:not([data-k="video"]),body[data-kind="voice"] .md-group:not([data-k="voice"]),body[data-kind="stt"] .md-group:not([data-k="stt"]),body[data-kind="emb"] .md-group:not([data-k="emb"]){display:none}
+#media{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 20px 40px}
+#media h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #media .md-sub{color:var(--text2);font-size:13px;margin:0 0 14px}
-#media .md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:26px}
-#media .md-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
-#media .md-t{font-weight:700;font-size:14px;color:var(--text)}
-#media .md-id{font-family:monospace;font-size:11px;color:var(--cyan);word-break:break-all;margin:3px 0 6px}
-#media .md-d{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:8px}
-#media .md-p{font-weight:700;font-size:13px;color:var(--text)}
-#media .md-p small{font-weight:500;color:var(--text2)}
+#media #md-q{width:100%;max-width:420px;box-sizing:border-box;padding:11px 13px;border:1.5px solid var(--border2);border-radius:11px;background:var(--card);font-size:14px;color:var(--text);margin-bottom:14px}
+#media #md-q:focus{outline:2px solid var(--cyan);outline-offset:1px}
+#media .md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:20px}
+#media .md-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0}
+#media .md-card[hidden]{display:none}
+#media .md-t{font:700 15px var(--fd);color:var(--text);margin:0}
+#media .md-id{display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:5px 0;cursor:pointer;text-align:left;min-width:0}
+#media .md-id code{font-size:11.5px;color:var(--cyan);word-break:break-all}
+#media .md-id span{font-size:11px;font-weight:600;color:var(--text3);border:1px solid var(--border);border-radius:6px;padding:3px 7px;flex-shrink:0}
+#media .md-id:hover span{color:var(--cyan);border-color:var(--cyan)}
+#media .md-d{font-size:12.5px;color:var(--text2);line-height:1.5;margin:4px 0 0}
+#media .md-x{font-size:12px;color:var(--text2);line-height:1.6;margin:8px 0 0}
+#media .md-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+#media .md-p{font:700 17px var(--fm);color:var(--text)}
+#media .md-p small{font:500 11.5px var(--fb);color:var(--text2)}
+#media .md-f a{font-size:12.5px;font-weight:700;color:var(--cyan);text-decoration:none;border:1.5px solid var(--border2);border-radius:9px;padding:8px 12px;white-space:nowrap}
+#media .md-f a:hover{border-color:var(--cyan);background:rgba(0,105,184,.07)}
 #media .md-empty{color:var(--text2);font-size:13px}
-#media .md-voices{font-size:12px;color:var(--text2);margin:-8px 0 26px}
+#media .md-voices{font-size:12px;color:var(--text2);margin:0 0 16px;overflow-wrap:anywhere}
+@media (max-width:700px){
+  #page-models .mx-head{margin-bottom:8px}
+  #page-models .mx-sub{font-size:13.5px}
+  #page-models .mx-est{padding:12px;gap:10px}
+  #page-models .mx-est-l{min-width:0;max-width:100%}
+  #page-models .mx-presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #page-models .mx-presets button{flex-shrink:0}
+  #page-models .mx-est-r{flex-wrap:nowrap;width:100%;gap:10px}
+  #page-models .mx-est-r label{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px}
+  #page-models .mx-est-r input{width:100%;box-sizing:border-box}
+  #page-models .mx-est-r label span{display:none}
+}
 </style>
 <script src="/assets/yk.js" defer></script>
 <style id="ux-polish">
@@ -814,10 +849,19 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
     <header class="mx-head">
       <div>
         <h1 class="s-title">Models</h1>
-        <p class="mx-sub" aria-live="polite"><span id="mx-count">Every model</span> behind one key. Prices are ₹ per 1M tokens. Set your monthly usage and every row shows what it would cost you.<br><a class="mx-media-link" href="#media">Looking for image, voice, video or embedding models? ↓</a></p>
+        <p class="mx-sub" aria-live="polite"><span id="mx-kind-text"><span id="mx-count">Every model</span> behind one key. Prices are ₹ per 1M tokens. Set your monthly usage and every row shows what it would cost you.</span></p>
       </div>
       <a class="mx-status" id="mx-status" href="status.html" hidden><i></i><span></span></a>
     </header>
+
+    <div class="mk" id="mk" role="group" aria-label="Model type">
+      <button type="button" data-k="text" aria-pressed="true">Text<span></span></button>
+      <button type="button" data-k="image" aria-pressed="false">Image<span></span></button>
+      <button type="button" data-k="video" aria-pressed="false">Video<span></span></button>
+      <button type="button" data-k="voice" aria-pressed="false">Voice<span></span></button>
+      <button type="button" data-k="stt" aria-pressed="false">Speech to text<span></span></button>
+      <button type="button" data-k="emb" aria-pressed="false">Embeddings<span></span></button>
+    </div>
 
     <section class="mx-est" aria-label="Estimate monthly cost">
       <div class="mx-est-l">
@@ -867,49 +911,103 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
   </div>
 </main>
 <section id="media" aria-label="Image, voice, transcription, video and embedding models">
-  <h2>Image models</h2>
+  <input id="md-q" type="search" placeholder="Search by name or ID" aria-label="Search these models" autocomplete="off">
+  <div class="md-group" data-k="image">
+  <h2 id="image-models">Image models</h2>
   <p class="md-sub">Text to image via <code>/v1/images/generations</code>. Pay per image in ₹, only when you get a result.</p>
   <div class="md-grid" id="md-img"><span class="md-empty">Loading…</span></div>
+  </div>
+  <div class="md-group" data-k="voice">
   <h2 id="voice-models">Voice models (text to speech)</h2>
   <p class="md-sub">Text to speech via <code>/v1/audio/speech</code>. Priced per 1,000 characters. Pass the model id as <code>model</code> and one of its voices as <code>voice</code>.</p>
   <div class="md-grid" id="md-tts"><span class="md-empty">Loading…</span></div>
   <p class="md-voices" id="md-voices"></p>
+  </div>
+  <div class="md-group" data-k="stt">
   <h2 id="stt-models">Speech-to-text models</h2>
   <p class="md-sub">Transcription via <code>/v1/audio/transcriptions</code> (multipart upload). Priced per minute of audio, files up to 25 MB.</p>
   <div class="md-grid" id="md-stt"><span class="md-empty">Loading…</span></div>
+  </div>
+  <div class="md-group" data-k="video">
   <h2 id="video-models">Video models</h2>
   <p class="md-sub">Text to video via <code>/v1/videos</code>. Start a job, then check it until it completes. Priced per second of video by resolution, and charged only when the video is ready. Clips up to 10 seconds.</p>
   <div class="md-grid" id="md-vid"><span class="md-empty">Loading…</span></div>
+  </div>
+  <div class="md-group" data-k="emb">
   <h2 id="embedding-models">Embedding models</h2>
   <p class="md-sub">Vectors for search, RAG and clustering via <code>/v1/embeddings</code>. Priced per 1 million input tokens. Up to 256 texts per request.</p>
   <div class="md-grid" id="md-emb"><span class="md-empty">Loading…</span></div>
   <p class="md-voices">Example: <code>curl https://api.aitklabs.in/v1/embeddings -H "Authorization: Bearer yk_live_…" -H "Content-Type: application/json" -d '{"model":"openai/text-embedding-3-small","input":["hello"]}'</code> · <a href="docs.html" style="color:var(--cyan);text-decoration:underline">Full docs</a></p>
+  </div>
+  <p class="md-empty" id="md-none" hidden>No models match that search.</p>
 </section>
 <script>
 (function(){
   var base='https://api.aitklabs.in';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function card(m,price,unit,extra){
-    return '<div class="md-card"><div class="md-t">'+esc(m.label||m.id)+'</div><div class="md-id">'+esc(m.id)+'</div><div class="md-d">'+esc(m.description||'')+'</div>'+(extra?'<div class="md-d">'+extra+'</div>':'')+'<div class="md-p">₹'+esc(price)+' <small>'+unit+'</small></div></div>';
+  function card(m,price,unit,extra,kind){
+    var name=m.label||m.id;
+    return '<article class="md-card" data-price="'+esc(price)+'" data-q="'+esc((name+' '+m.id).toLowerCase())+'"><h3 class="md-t">'+esc(name)+'</h3>'
+      +'<button type="button" class="md-id" data-copy="'+esc(m.id)+'" aria-label="Copy model ID of '+esc(name)+'"><code>'+esc(m.id)+'</code><span>Copy</span></button>'
+      +'<p class="md-d">'+esc(m.description||'')+'</p>'+(extra?'<p class="md-x">'+extra+'</p>':'')
+      +'<div class="md-f"><div class="md-p">₹'+esc(price)+' <small>'+unit+'</small></div><a href="playground.html#'+kind+'" aria-label="Try '+esc(name)+' in the playground">Try it</a></div></article>';
   }
   function load(path,el,fn,empty){
     fetch(base+path).then(function(r){return r.json();}).then(function(d){
       var list=(d&&d.data)||[];
       el.innerHTML=list.length?list.map(fn).join(''):'<span class="md-empty">'+empty+'</span>';
+      /* cheapest first, so prices are easy to compare */
+      Array.prototype.slice.call(el.querySelectorAll('.md-card')).sort(function(a,b){return a.getAttribute('data-price')-b.getAttribute('data-price');}).forEach(function(c){el.appendChild(c);});
+      var tab=document.querySelector('#mk [data-k="'+el.closest('.md-group').getAttribute('data-k')+'"] span'); if(tab&&list.length) tab.textContent=list.length;
+      filter();
       if(path==='/v1/audio/models'){var v=document.getElementById('md-voices');if(v)v.textContent='Up to '+(d.max_characters_per_request||5000)+' characters per request.';}
     }).catch(function(){el.innerHTML='<span class="md-empty">Couldn\'t reach the live list right now. Try again in a moment.</span>';});
   }
-  load('/v1/images/models',document.getElementById('md-img'),function(m){return card(m,m.pricing_inr_per_image_1024,'per 1024×1024 image'+(m.price_scales_with_size?' (scales with size)':''));},'Image models are being enabled. Check back soon.');
+  load('/v1/images/models',document.getElementById('md-img'),function(m){return card(m,m.pricing_inr_per_image_1024,'per 1024×1024 image',[m.price_scales_with_size?'Price grows with image size':'',m.supports_reference_images?'Accepts reference images':''].filter(Boolean).join(' · '),'image');},'Image models are being enabled. Check back soon.');
   load('/v1/audio/models',document.getElementById('md-tts'),function(m){
     var v=(m.voices&&m.voices.length)?'Voices: '+esc(m.voices.slice(0,14).join(', '))+(m.voices.length>14?' and '+(m.voices.length-14)+' more':''):'';
-    return card(m,m.pricing_inr_per_1000_chars,'per 1,000 characters',v);},'Voice models are being enabled. Check back soon.');
-  load('/v1/audio/transcription-models',document.getElementById('md-stt'),function(m){return card(m,m.pricing_inr_per_minute,'per minute of audio');},'Speech-to-text models are being enabled. Check back soon.');
+    return card(m,m.pricing_inr_per_1000_chars,'per 1,000 characters',v,'speech');},'Voice models are being enabled. Check back soon.');
+  load('/v1/audio/transcription-models',document.getElementById('md-stt'),function(m){return card(m,m.pricing_inr_per_minute,'per minute of audio','','stt');},'Speech-to-text models are being enabled. Check back soon.');
   load('/v1/videos/models',document.getElementById('md-vid'),function(m){
-    var pr=m.pricing_inr_per_second||{},ks=Object.keys(pr),low=pr[ks[0]];
-    var rows=ks.map(function(k){return esc(k)+' ₹'+esc(pr[k].toFixed(2))+'/sec';}).join(' · ');
-    return card(m,low.toFixed(2),'per second, from '+esc(ks[0]),rows);},'Video models are being enabled. Check back soon.');
-  load('/v1/embeddings/models',document.getElementById('md-emb'),function(m){return card(m,m.pricing_inr_per_million_tokens,'per 1M tokens',esc(m.dimensions)+' dimensions'+(m.supports_dimensions_param?' (can be shortened)':'')+' · up to '+esc(m.max_input_tokens)+' tokens per text');},'Embedding models are being enabled. Check back soon.');
-  if(location.hash==='#media'){setTimeout(function(){var e=document.getElementById('media');if(e)e.scrollIntoView();},400);}
+    var pr=m.pricing_inr_per_second||{},ks=Object.keys(pr),low=Math.min.apply(null,ks.map(function(k){return pr[k];}));
+    var same=ks.every(function(k){return pr[k]===low;});
+    var rows=same?esc(ks.join(', ')):ks.map(function(k){return esc(k)+' ₹'+esc(pr[k].toFixed(2));}).join(' · ');
+    var len=m.durations?m.durations.join(', ')+' seconds':'1 to '+(m.max_seconds||10)+' seconds';
+    return card(m,low.toFixed(2),same?'per second':'per second and up',rows+'<br>Length: '+esc(len),'video');},'Video models are being enabled. Check back soon.');
+  load('/v1/embeddings/models',document.getElementById('md-emb'),function(m){return card(m,m.pricing_inr_per_million_tokens,'per 1M tokens',esc(m.dimensions)+' dimensions'+(m.supports_dimensions_param?' (can be shortened)':'')+' · up to '+esc(m.max_input_tokens)+' tokens per text','emb');},'Embedding models are being enabled. Check back soon.');
+  /* model type tabs */
+  var HASH={'#media':'image','#image-models':'image','#video-models':'video','#voice-models':'voice','#stt-models':'stt','#embedding-models':'emb'};
+  var ANCHOR={image:'#image-models',video:'#video-models',voice:'#voice-models',stt:'#stt-models',emb:'#embedding-models'};
+  var q=document.getElementById('md-q');
+  function filter(){
+    var k=document.body.getAttribute('data-kind'),t=(q.value||'').toLowerCase().trim(),shown=0,total=0;
+    var group=document.querySelector('.md-group[data-k="'+k+'"]');
+    if(group) Array.prototype.forEach.call(group.querySelectorAll('.md-card'),function(c){var ok=c.getAttribute('data-q').indexOf(t)>-1;c.hidden=!ok;total++;if(ok)shown++;});
+    document.getElementById('md-none').hidden=!(total&&!shown);
+  }
+  function show(k){
+    document.body.setAttribute('data-kind',k);
+    Array.prototype.forEach.call(document.querySelectorAll('#mk button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-k')===k));});
+    document.getElementById('mx-kind-text').hidden=k!=='text';
+    document.querySelector('#page-models .mx-sub').hidden=k!=='text';
+    q.value='';filter();
+  }
+  document.getElementById('mk').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');show(k);
+    history.replaceState(null,'',location.pathname+location.search+(ANCHOR[k]||''));
+  });
+  q.addEventListener('input',filter);
+  document.getElementById('media').addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]');if(!b)return;var s=b.querySelector('span');
+    function say(t){s.textContent=t;setTimeout(function(){s.textContent='Copy';},1500);}
+    if(!navigator.clipboard)return say('Select the ID');
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){say('Copied');},function(){say('Select the ID');});
+  });
+  window.addEventListener('hashchange',function(){show(HASH[location.hash]||'text');});
+  show(HASH[location.hash]||'text');
+  var n=document.getElementById('mx-count');
+  function textCount(){var m=/(\d+) models?$/.exec(n.textContent||'');var t=document.querySelector('#mk [data-k="text"] span');if(m&&t&&!t.textContent)t.textContent=m[1];}
+  new MutationObserver(textCount).observe(n,{childList:true,characterData:true,subtree:true});textCount();
 })();
 </script>
 
