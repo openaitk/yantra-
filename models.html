@@ -716,6 +716,14 @@ body[data-kind]:not([data-kind="text"]) #page-models .mx{padding-bottom:0}
 body[data-kind]:not([data-kind="text"]) #page-models{padding-bottom:0;min-height:0}
 body[data-kind="text"] #media{display:none}
 body[data-kind="image"] .md-group:not([data-k="image"]),body[data-kind="video"] .md-group:not([data-k="video"]),body[data-kind="voice"] .md-group:not([data-k="voice"]),body[data-kind="stt"] .md-group:not([data-k="stt"]),body[data-kind="emb"] .md-group:not([data-k="emb"]){display:none}
+/* the title starts just under the price ticker instead of leaving a tall blank band */
+#page-models.page{padding-top:50px}
+#page-models .mx-head{margin-bottom:12px}
+#page-models .mx-head .s-title{font-size:clamp(26px,3vw,34px);letter-spacing:-.8px;margin-bottom:4px}
+#page-models .mx-sub{max-width:none;margin:0;font-size:14px}
+#page-models .mk{margin-bottom:12px}
+#page-models .mx-est{padding:12px 16px}
+#page-models .mx-est-l b{margin-bottom:7px}
 #media{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 20px 40px}
 #media h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #media .md-sub{color:var(--text2);font-size:13px;margin:0 0 14px}
@@ -1006,7 +1014,7 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
   window.addEventListener('hashchange',function(){show(HASH[location.hash]||'text');});
   show(HASH[location.hash]||'text');
   var n=document.getElementById('mx-count');
-  function textCount(){var m=/(\d+) models?$/.exec(n.textContent||'');var t=document.querySelector('#mk [data-k="text"] span');if(m&&t&&!t.textContent)t.textContent=m[1];}
+  function textCount(){var m=/(\d+) models?$/.exec(n.textContent||''),c=document.querySelector('#model-filters .chip.on');var t=document.querySelector('#mk [data-k="text"] span');if(m&&t&&!(c&&c.getAttribute('data-cap')==='community'))t.textContent=m[1];}
   new MutationObserver(textCount).observe(n,{childList:true,characterData:true,subtree:true});textCount();
 })();
 </script>
