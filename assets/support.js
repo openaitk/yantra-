@@ -121,7 +121,7 @@
 
     function start() {
       if (log.firstChild) return;
-      add('yks-bot', 'Hi! Ask me about payments, API keys, models, prices or errors.');
+      add('yks-bot', 'Hi! Ask me about payments, API keys, models, GPU rental or errors.');
       if (history.length) {
         history.forEach(function (m) { add(m.role === 'user' ? 'yks-me' : 'yks-bot', m.content); });
         return;
