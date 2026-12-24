@@ -1,5 +1,12 @@
 /* Yantra funnel analytics: counts visits and key steps, no cookies, no personal data.
    Respects Do Not Track. Exposes window.ykTrack(name). */
+/* Loads the support chat button on every page that includes this file. */
+(function () {
+  if (window.__ykSupport) return; window.__ykSupport = 1;
+  var s = document.createElement('script'); s.src = '/assets/support.js'; s.defer = true;
+  document.head.appendChild(s);
+})();
+
 (function () {
   'use strict';
   var API = 'https://api.aitklabs.in/app/collect';
