@@ -1041,7 +1041,7 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
   <div class="modal" id="modal-community">
     <div class="modal-head"><span class="modal-title">Browse community models</span><button class="modal-close" onclick="closeModals()">✕</button></div>
     <div class="modal-body">
-      <p class="dim" style="font-size:12.5px;margin:0 0 10px">300+ open-weight and niche models. Yantra's own 30+ models above stay the cheaper, direct path — this is for everything else.</p>
+      <p class="dim" style="font-size:12.5px;margin:0 0 10px">300+ open-weight and niche models. Yantra's own models above stay the cheaper, direct path — this is for everything else.</p>
       <input class="pg-input" id="community-search" placeholder="Search by name — e.g. llama, qwen, gemma…" oninput="filterCommunityModels()" style="width:100%;margin-bottom:10px">
       <div id="community-results" style="max-height:320px;overflow-y:auto"></div>
     </div>
@@ -1481,8 +1481,21 @@ function ctxLabel(n){ if(n>=1000000) return (n/1000000)+'M ctx'; if(n>=1000) ret
     host.innerHTML='<div class="mx-th" aria-hidden="true"><span></span><span>Model</span><span class="r">Context</span><span class="r">Input</span><span class="r">Output</span><span class="r">Your monthly cost</span><span></span></div>'
       +shown.map(function(m){return row(m,lo,hi);}).join('')
       +(list.length>shown.length?'<div class="mx-more">Showing '+shown.length+' of '+list.length+'. Search to narrow it down.</div>':'');
-    buildChips(); tray(); saveState();
+    buildChips(); tray(); saveState(); unlinkMissing();
   };
+  /* a model added since last night's build has no page yet: show its name without a link instead of a 404 */
+  var PAGES=null;
+  function unlinkMissing(){
+    if(!PAGES) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#models-grid .mx-name > a[href^="models/"]'),function(a){
+      if(PAGES[a.getAttribute('href')]) return;
+      var sp=document.createElement('span'); sp.className='mx-nm'; sp.textContent=a.textContent; a.parentNode.replaceChild(sp,a);
+    });
+  }
+  fetch('sitemap.xml').then(function(r){return r.ok?r.text():'';}).then(function(x){
+    var m=x.match(/models\/[a-z0-9-]+\.html/g); if(!m) return;
+    PAGES={}; m.forEach(function(u){PAGES[u]=1;}); unlinkMissing();
+  }).catch(function(){});
   /* filters live in the address bar (?q=&sort=&prov=&cap=&in=&out=) so a link, a refresh or the back button keeps your view */
   var DEF={sort:'popular',prov:'all',cap:'all',inM:'0.7',outM:'0.3'};
   function saveState(){
