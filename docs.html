@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Yantra AI">
 <meta property="og:locale" content="en_IN">
-<meta property="article:modified_time" content="2026-11-12T00:00:00+05:30">
+<meta property="article:modified_time" content="2026-12-26T00:00:00+05:30">
 <meta property="og:url" content="https://apikeys.in/docs.html">
 <meta property="og:image" content="https://apikeys.in/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -100,7 +100,7 @@
   "url": "https://apikeys.in/docs.html",
   "mainEntityOfPage": "https://apikeys.in/docs.html",
   "inLanguage": "en-IN",
-  "dateModified": "2026-11-12",
+  "dateModified": "2026-12-26",
   "proficiencyLevel": "Beginner",
   "about": [
     "OpenAI-compatible API",
@@ -140,7 +140,7 @@
       "name": "Does Yantra support tool calling (function calling)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Send tools in /v1/chat/completions and the response contains tool_calls in the standard OpenAI format, including streaming. It works with OpenAI-style models and Claude, and with LangChain and n8n agents. Gemini models do not support tools through Yantra yet."
+        "text": "Yes. Send tools to /v1/chat/completions and the reply carries tool_calls in the OpenAI format, with streaming. Gemini models do not support tools through Yantra yet."
       }
     },
     {
@@ -148,7 +148,7 @@
       "name": "Does Yantra support the OpenAI Responses API and JSON output?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. POST /v1/responses works with every chat model, including streaming, function tools and image input. JSON output works through response_format and text.format. Responses are not stored, so previous_response_id is not supported."
+        "text": "Yes. POST /v1/responses supports streaming and function tools. JSON output works through response_format and text.format. Responses are not stored, so previous_response_id is not supported."
       }
     },
     {
@@ -156,7 +156,7 @@
       "name": "Does Yantra work with the OpenAI SDK?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Yantra follows the OpenAI request and response format for chat, images, embeddings, speech and transcription. If your code already works with OpenAI, you only change the base URL and the API key."
+        "text": "Yes. Yantra follows the OpenAI format for chat, images, embeddings, speech and transcription. If your code already works with OpenAI, change the base URL and the API key."
       }
     },
     {
@@ -164,7 +164,7 @@
       "name": "How do I pay, and what does it cost to start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You pay in Indian rupees with UPI. Add credit to your wallet from ₹10, and each request is charged against it by what you use: tokens for chat and embeddings, images, characters for speech, minutes for transcription and seconds for video. There is no subscription."
+        "text": "You pay in Indian rupees with UPI. Add credit to your wallet from ₹10, and each request is charged by what you use: tokens for chat and embeddings, images, characters for speech, minutes for transcription and seconds for video. There is no subscription."
       }
     },
     {
@@ -172,7 +172,7 @@
       "name": "Which models can I use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hundreds of models from OpenAI, Anthropic, Google, DeepSeek, xAI, Mistral and open-weight labs. The models page lists every model with its live price in ₹, and GET /v1/models returns the same list."
+        "text": "Models from OpenAI, Anthropic, Google, DeepSeek, xAI, Mistral and open-weight labs. The Models page lists them with live prices in ₹, and GET /v1/models returns the chat models."
       }
     },
     {
@@ -180,7 +180,7 @@
       "name": "What do the auto modes do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Instead of a model id you can send auto, auto:cheap, auto:fast, auto:reasoning or auto:long-context. Yantra then picks a suitable model for you. The reply tells you which model answered."
+        "text": "Send auto, auto:cheap, auto:fast, auto:reasoning or auto:long-context instead of a model id and Yantra picks one. The reply says which model answered."
       }
     },
     {
@@ -188,7 +188,7 @@
       "name": "What happens if a provider is down?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For a retryable error (429, 5xx or a timeout), Yantra switches to a similar model of the same kind and sets the header x-yantra-fell-back: true so you can see it happened."
+        "text": "For a rate limit, server error or timeout, Yantra tries another host of the same model, then a similar model. A switch of model is marked with the header x-yantra-fell-back: 1."
       }
     },
     {
@@ -204,7 +204,7 @@
       "name": "How can I see what a request cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every chat reply has the headers x-yantra-cost-paise and x-yantra-balance-paise. Your dashboard also shows your balance and the cost of each request."
+        "text": "Non-streaming replies have x-yantra-cost-paise and x-yantra-balance-paise headers and a yantra object. On streams, the object is in the last chunk. Your dashboard shows each request."
       }
     },
     {
@@ -212,7 +212,7 @@
       "name": "Does Yantra store my prompts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Prompt and reply content is not logged. Only token counts, cost and latency are recorded for billing."
+        "text": "No. Prompt and reply content is not stored. Only usage details such as token counts, cost and latency are recorded. See the privacy policy."
       }
     },
     {
@@ -220,7 +220,7 @@
       "name": "Can I use Yantra in OpenCode, n8n and other tools?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Any tool that lets you set a custom OpenAI-compatible base URL can use Yantra. See the OpenCode setup above or the n8n guide."
+        "text": "Yes. Any tool that accepts a custom OpenAI-compatible base URL can use Yantra. See the OpenCode setup or the n8n guide."
       }
     },
     {
@@ -719,93 +719,6 @@ html{scroll-behavior:smooth;}
 .toast-note{display:none;}
 .toast-note.on{display:flex;flex-direction:column;}
 .page-head .s-sub{margin-left:0;margin-right:0;max-width:64ch;font-size:15px}
-
-/* ═══ DOCS PAGE (dx-) ═══ */
-html{scroll-behavior:smooth}
-.dx-head{margin-bottom:26px}
-.dx-head .s-title{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
-.dx-sub{color:var(--text2);font-size:16px;line-height:1.65;max-width:62ch;margin:0}
-.dx-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px;align-items:start}
-.dx-toc{position:sticky;top:calc(var(--nav-h) + 20px);display:flex;flex-direction:column;gap:2px;padding-bottom:20px;max-height:calc(100vh - var(--nav-h) - 40px);overflow-y:auto}
-.dx-toc-group{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--text3);margin:16px 0 6px 12px}
-.dx-toc-group:first-child{margin-top:0}
-.dx-toc a{display:block;padding:7px 12px;border-radius:9px;font-size:14px;color:var(--text2);border-left:2px solid transparent;transition:background .15s,color .15s}
-.dx-toc a:hover{background:rgba(0,105,184,.06);color:var(--text)}
-.dx-toc a.on{background:rgba(0,105,184,.09);color:var(--cyan);font-weight:600;border-left-color:var(--cyan)}
-.dx-body{min-width:0;max-width:780px}
-.dx-sec{padding:6px 0 34px;scroll-margin-top:calc(var(--nav-h) + 24px)}
-.dx-sec h2{font-family:var(--fd);font-weight:800;font-size:26px;letter-spacing:-.6px;margin:0 0 12px;color:var(--text)}
-.dx-sec p,.dx-lead{color:var(--text2);font-size:15px;line-height:1.75;margin:0 0 14px}
-.dx-sec p b{color:var(--text)}
-.dx-sec a,.dx-lead a,.dx-note a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(0,105,184,.3);text-underline-offset:3px}
-.dx-sec .mono,.dx-lead .mono{font-family:var(--fm);font-size:12.5px;background:rgba(15,40,90,.06);padding:1px 6px;border-radius:6px;color:#16294a;white-space:nowrap}
-.dx-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 18px}
-.dx-fact{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
-.dx-fact span{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text3)}
-.dx-fact code{font-family:var(--fm);font-size:13px;color:var(--text);overflow-wrap:anywhere}
-.dx-tabs{display:flex;gap:4px;margin:0 0 -1px;position:relative;z-index:1}
-.dx-tab{font-family:var(--fb);font-size:13px;font-weight:600;color:var(--text2);padding:9px 16px;border:1px solid transparent;border-bottom:none;border-radius:11px 11px 0 0;background:transparent;cursor:pointer}
-.dx-tab:hover{color:var(--text)}
-.dx-tab.on{background:#eaf0f9;border-color:var(--border);color:var(--cyan)}
-.dx-pane{display:none}.dx-pane.on{display:block}
-.dx-pane .codeblock{border-top-left-radius:0}
-.dx-sec .codeblock{margin:0 0 14px}
-.dx-sec .codeblock pre{margin:0}
-.dx-note{background:rgba(209,104,0,.07);border:1px solid rgba(209,104,0,.2);border-radius:12px;padding:12px 15px;font-size:14px!important;line-height:1.65!important;color:var(--text2)!important;margin-top:16px!important}
-.dx-list{margin:0 0 6px;padding:0;list-style:none}
-.dx-list li{position:relative;padding:5px 0 5px 22px;font-size:15px;line-height:1.7;color:var(--text2)}
-.dx-list li::before{content:'';position:absolute;left:5px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--cyan);opacity:.55}
-.dx-tablewrap{overflow-x:auto;margin:0 0 16px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
-.dx-table{width:100%;border-collapse:collapse;font-size:14px}
-.dx-table th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text3);padding:11px 16px;background:var(--card2);border-bottom:1px solid var(--border)}
-.dx-table td{padding:11px 16px;color:var(--text2);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
-.dx-table tr:last-child td{border-bottom:none}
-.dx-sec .dx-table td.mono{font-family:var(--fm);font-size:12.5px;color:var(--text);white-space:nowrap;font-weight:600;background:none;padding:11px 16px;border-radius:0}
-.dx-table td.err{color:#c0392b}
-.dx-steps{margin:0 0 18px;padding:0;list-style:none;counter-reset:dx}
-.dx-steps li{counter-increment:dx;position:relative;padding:6px 0 6px 40px;font-size:15px;line-height:1.7;color:var(--text2)}
-.dx-steps li::before{content:counter(dx);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:rgba(0,105,184,.1);color:var(--cyan);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.dx-steps li b{color:var(--text)}
-.dx-divider{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
-.dx-divider::before,.dx-divider::after{content:'';flex:1;height:1px;background:var(--border)}
-.dx-divider span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3)}
-.dx-lead{margin-bottom:22px!important}
-@media(max-width:900px){
-  .dx-layout{grid-template-columns:minmax(0,1fr);gap:18px}
-  .dx-toc{position:sticky;top:var(--nav-h);z-index:50;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;max-height:none;margin:0 -20px;width:calc(100% + 40px);max-width:100vw;box-sizing:border-box;padding:10px 20px;background:rgba(234,239,247,.985);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);scrollbar-width:none}
-  .dx-toc::-webkit-scrollbar{display:none}
-  .dx-toc-group{display:none}
-  .dx-toc a{flex:0 0 auto;white-space:nowrap;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--card);font-size:13px}
-  .dx-toc a.on{border-color:var(--cyan);border-left-width:1px}
-  .dx-sec{scroll-margin-top:calc(var(--nav-h) + 62px)}
-}
-@media(max-width:560px){
-  .dx-sec .codeblock{padding-top:46px}
-  .dx-facts{grid-template-columns:1fr}
-  .dx-sec h2{font-size:23px}
-  .dx-sec .mono,.dx-lead .mono{white-space:normal;overflow-wrap:anywhere}
-}
-
-/* docs v3: start strip, "try it" links, FAQ */
-.dx-meta{font-size:12.5px;color:var(--text3);margin:14px 0 0}
-.dx-start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0}
-.dx-st{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;min-width:0}
-.dx-st b{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:15px;color:var(--text);margin-bottom:6px}
-.dx-st b i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;background:rgba(0,105,184,.1);color:var(--cyan);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-family:var(--fb)}
-.dx-st p{margin:0;font-size:13.5px;line-height:1.6;color:var(--text2)}
-.dx-st a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(0,105,184,.3);text-underline-offset:3px}
-.dx-st .mono{font-family:var(--fm);font-size:12px;background:rgba(15,40,90,.06);padding:1px 6px;border-radius:6px;color:#16294a;overflow-wrap:anywhere}
-.dx-sec a.dx-try{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,105,184,.28);padding:6px 14px;border-radius:100px;margin:0 0 14px;background:rgba(0,105,184,.05);transition:background .15s}
-.dx-sec a.dx-try:hover{background:rgba(0,105,184,.11)}
-.dx-table td a{color:var(--cyan)}
-.dx-faq details{border:1px solid var(--border);border-radius:14px;background:var(--card);margin:0 0 10px}
-.dx-faq summary{cursor:pointer;list-style:none;padding:14px 46px 14px 16px;font-weight:700;font-size:15px;line-height:1.5;color:var(--text);position:relative}
-.dx-faq summary::-webkit-details-marker{display:none}
-.dx-faq summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;color:var(--cyan);font-weight:500}
-.dx-faq details[open] summary::after{content:'\2013'}
-.dx-faq details p{padding:0 16px 14px;margin:0!important}
-.dx-next{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;font-size:14px}
-@media(max-width:900px){.dx-start{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <script src="/assets/yk.js" defer></script>
@@ -831,7 +744,6 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
   #page-home.on>.hero{order:-1}
   #page-home.on>.prov-top{padding-top:8px}
 }
-.dx-toc a{min-height:38px}
 /* header buttons: one height, one shape, clear hover / press / keyboard-focus states */
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-right .btn-connect,.nav-right .bal-pill,.nav-right .nav-signin{height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;font-family:var(--fd);font-size:13.5px;font-weight:700;line-height:1;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
@@ -855,6 +767,9 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){.nav-right .btn-connect,.nav-right .bal-pill,.nav-right .nav-signin{transition:none}.nav-right .btn-getkey:hover,.nav-right .btn-dash:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="/assets/docs.css">
+<script>document.documentElement.className+=' dx-js';</script>
+<script src="/assets/docs.js" defer></script>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
@@ -904,524 +819,1139 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
 <main class="page on" id="page-docs">
   <div class="wrap">
     <header class="dx-head">
-      <h1 class="s-title">Yantra API documentation</h1>
-      <p class="dx-sub">Use GPT, Claude, Gemini, DeepSeek and open-weight models through one OpenAI-compatible API. Change two things in your code, the base URL and the key, and pay in ₹ with UPI.</p>
-      <div class="dx-start">
-        <div class="dx-st"><b><i>1</i>Get a key</b><p>Top up from ₹10 with UPI and create a key in your <a href="dashboard.html">dashboard</a>.</p></div>
-        <div class="dx-st"><b><i>2</i>Change two lines</b><p>Set the base URL to <span class="mono">https://api.aitklabs.in/v1</span> and use your key.</p></div>
-        <div class="dx-st"><b><i>3</i>Call any model</b><p>Send a model id or <span class="mono">auto:cheap</span>. See the <a href="#quickstart">quick start</a>.</p></div>
+      <div>
+        <h1 class="s-title">Yantra API documentation</h1>
+        <p class="dx-sub">Use GPT, Claude, Gemini, DeepSeek and open-weight models through one OpenAI-compatible API, and pay in ₹ with UPI.</p>
       </div>
-      <p class="dx-meta">Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+      <div class="dx-base"><span>Base URL</span><code>https://api.aitklabs.in/v1</code><button type="button" class="dx-copy" data-copy="https://api.aitklabs.in/v1" aria-label="Copy base URL">Copy</button></div>
     </header>
 
-    <div class="dx-layout">
-      <div class="dx-toc" id="dx-toc" role="navigation" aria-label="On this page">
-        <div class="dx-toc-group">Get started</div>
-        <a href="#quickstart">Quick start</a>
-        <a href="#endpoints">All endpoints</a>
-        <a href="#models">Choosing a model</a>
-        <div class="dx-toc-group">Beyond chat</div>
-        <a href="#images">Images</a>
-        <a href="#speech">Text to speech</a>
-        <a href="#transcription">Speech to text</a>
-        <a href="#video">Video</a>
-        <a href="#embeddings">Embeddings</a>
-        <div class="dx-toc-group">Agents &amp; tools</div>
-        <a href="#tool-calling">Tool calling</a>
-        <a href="#responses-api">Responses API &amp; JSON</a>
-        <div class="dx-toc-group">Integrations</div>
-        <a href="#opencode">OpenCode</a>
-        <div class="dx-toc-group">Reference</div>
-        <a href="#headers">Response headers</a>
-        <a href="#errors">Errors</a>
-        <a href="#open-weight">Open-weight hosts</a>
-        <div class="dx-toc-group">Help</div>
-        <a href="#faq">FAQ</a>
+    <div class="dx-toolbar">
+      <button type="button" class="dx-menu" id="dx-menu" aria-controls="dx-side" aria-expanded="true"><span aria-hidden="true"></span>Menu</button>
+      <div class="dx-search" role="search">
+        <label class="dx-sr" for="dx-q">Search the documentation</label>
+        <input type="search" id="dx-q" placeholder="Search the docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="dx-results" aria-autocomplete="list">
+        <kbd aria-hidden="true">/</kbd>
+        <div class="dx-results" id="dx-results" role="listbox" aria-label="Search results" hidden></div>
       </div>
+      <div class="dx-links"><a href="playground.html">Playground</a><a href="models.html">Models</a><a href="dashboard.html">Dashboard</a></div>
+    </div>
 
-      <div class="dx-body">
+    <div class="dx-grid" id="dx-grid">
+      <aside class="dx-side" id="dx-side" aria-label="Documentation menu">
+        <div class="dx-group"><button type="button" class="dx-gbtn" aria-expanded="true" aria-controls="dx-g0">Get started</button><ul id="dx-g0"><li><a href="#quickstart">Quick start</a></li><li><a href="#authentication">Authentication</a></li><li><a href="#endpoints">All endpoints</a></li></ul></div><div class="dx-group"><button type="button" class="dx-gbtn" aria-expanded="true" aria-controls="dx-g1">Models</button><ul id="dx-g1"><li><a href="#models">Choosing a model</a></li><li><a href="#routing">Routing and fallback</a></li><li><a href="#open-weight">Open-weight hosts</a></li></ul></div><div class="dx-group"><button type="button" class="dx-gbtn" aria-expanded="true" aria-controls="dx-g2">Text</button><ul id="dx-g2"><li><a href="#chat-completions">Chat completions</a></li><li><a href="#streaming">Streaming</a></li><li><a href="#tool-calling">Tool calling</a></li><li><a href="#responses-api">Responses API and JSON</a></li><li><a href="#messages-api">Messages API</a></li></ul></div><div class="dx-group"><button type="button" class="dx-gbtn" aria-expanded="true" aria-controls="dx-g3">Media and search</button><ul id="dx-g3"><li><a href="#images">Images</a></li><li><a href="#speech">Text to speech</a></li><li><a href="#transcription">Speech to text</a></li><li><a href="#video">Video</a></li><li><a href="#embeddings">Embeddings</a></li></ul></div><div class="dx-group"><button type="button" class="dx-gbtn" aria-expanded="true" aria-controls="dx-g4">Reference</button><ul id="dx-g4"><li><a href="#headers">Response headers</a></li><li><a href="#errors">Errors</a></li><li><a href="#rate-limits">Rate limits</a></li><li><a href="#billing">Billing and credits</a></li></ul></div><div class="dx-group"><button type="button" class="dx-gbtn" aria-expanded="true" aria-controls="dx-g5">Integrations and help</button><ul id="dx-g5"><li><a href="#opencode">OpenCode</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div class="dx-side-links"><a href="playground.html">Playground</a><a href="models.html">Models</a><a href="dashboard.html">Dashboard</a></div>
+      </aside>
 
-        <section class="dx-sec" id="quickstart">
-          <h2>Quick start</h2>
-          <p>Point any OpenAI library at Yantra. Your prompts, streaming and tools keep working as they are.</p>
-          <div class="dx-facts">
-            <div class="dx-fact"><span>Base URL</span><code>https://api.aitklabs.in/v1</code></div>
-            <div class="dx-fact"><span>Auth header</span><code>Authorization: Bearer yk_live_…</code></div>
-          </div>
+      <div class="dx-main">
+<section class="dx-sec " id="quickstart"><h2>Quick start<a class="dx-anchor" href="#quickstart" aria-label="Link to Quick start">#</a></h2>
 
-          <div class="dx-tabset">
-          <div class="dx-tabs" role="tablist" aria-label="Code language">
-            <button class="dx-tab on" role="tab" data-tab="py">Python</button>
-            <button class="dx-tab" role="tab" data-tab="js">Node.js</button>
-            <button class="dx-tab" role="tab" data-tab="curl">cURL</button>
-          </div>
-          <div class="dx-pane on" data-pane="py"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">from openai import OpenAI
+<p>Yantra speaks the OpenAI API. Keep your OpenAI library, change the base URL and the key, and your chat, streaming and tool code carries on working.</p>
+<ol class="dx-steps">
+<li><b>Create a key.</b> Sign up, then create a key in your <a href="dashboard.html">dashboard</a>. The key starts with <code>yk_live_</code> and is shown once, so copy it straight away.</li>
+<li><b>Add credit.</b> Verify your email, then top up your wallet with UPI. The minimum is ₹10.</li>
+<li><b>Install the SDK.</b> Run <code>pip install openai</code> for Python or <code>npm install openai</code> for Node.js. cURL needs nothing.</li>
+<li><b>Send your first request.</b> Copy the example below and replace the key.</li>
+</ol>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt1-py" aria-controls="dxt1-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt1-js" aria-controls="dxt1-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt1-curl" aria-controls="dxt1-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt1-py-p" aria-labelledby="dxt1-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
 
 client = OpenAI(
-    base_url="https://api.aitklabs.in/v1",
-    api_key="yk_live_xxxxxxxxxxxx",   # your Yantra key
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
 )
 
 resp = client.chat.completions.create(
-    model="auto:cheap",              # or "openai/gpt-4o-mini", "anthropic/claude-sonnet-4-6", …
-    messages=[{"role": "user", "content": "Hello from Yantra!"}],
+    model=<span class="t-s">"auto:cheap"</span>,   <span class="t-c"># or any id from the Models page</span>
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Hello from Yantra!"</span>}],
 )
-print(resp.choices[0].message.content)
-print(resp.yantra)                   # which model and provider answered, and the cost in ₹</pre></div></div>
-          <div class="dx-pane" data-pane="js"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">import OpenAI from "openai";
+<span class="t-k">print</span>(resp.choices[<span class="t-n">0</span>].message.content)
+<span class="t-k">print</span>(resp.yantra)        <span class="t-c"># model, provider and cost in paise</span></code></pre></div><div class="dx-pane" role="tabpanel" id="dxt1-js-p" aria-labelledby="dxt1-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
 
-const client = new OpenAI({
-  baseURL: "https://api.aitklabs.in/v1",
-  apiKey: "yk_live_xxxxxxxxxxxx",    // your Yantra key
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
 });
 
-const resp = await client.chat.completions.create({
-  model: "auto:cheap",               // or "openai/gpt-4o-mini", "anthropic/claude-sonnet-4-6", …
-  messages: [{ role: "user", content: "Hello from Yantra!" }],
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"auto:cheap"</span>,    <span class="t-c">// or any id from the Models page</span>
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Hello from Yantra!"</span> }],
 });
-console.log(resp.choices[0].message.content);</pre></div></div>
-          <div class="dx-pane" data-pane="curl"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/chat/completions \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "auto:reasoning",
-    "messages": [{"role":"user","content":"Prove sqrt(2) is irrational."}]
-  }'</pre></div></div>
-          </div>
-          <p class="dx-note">You pay in ₹ from your wallet, and a top-up starts at ₹10 with UPI. If your balance runs out, requests return a <span class="mono">402</span> until you add credit.</p>
-        </section>
+console.log(resp.choices[<span class="t-n">0</span>].message.content);
+console.log(resp.yantra); <span class="t-c">// model, provider and cost in paise</span></code></pre></div><div class="dx-pane" role="tabpanel" id="dxt1-curl-p" aria-labelledby="dxt1-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"auto:cheap"</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hello from Yantra!"</span>}]
+  }<span class="t-s">'</span></code></pre></div></div>
+<h3 id="quickstart-response">Example response<a class="dx-anchor" href="#quickstart-response" aria-label="Link to Example response">#</a></h3>
+<p>A reply is a normal OpenAI response with one extra object, <code>yantra</code>, that says which model answered and what it cost. Amounts are in paise (100 paise = ₹1). Values here are examples.</p>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response (shortened)</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"id"</span>: <span class="t-s">"chatcmpl-e448b3813ef80162ff902733"</span>,
+  <span class="t-p">"object"</span>: <span class="t-s">"chat.completion"</span>,
+  <span class="t-p">"created"</span>: <span class="t-n">1798284481</span>,
+  <span class="t-p">"model"</span>: <span class="t-s">"auto:cheap"</span>,
+  <span class="t-p">"choices"</span>: [{
+    <span class="t-p">"index"</span>: <span class="t-n">0</span>,
+    <span class="t-p">"message"</span>: { <span class="t-p">"role"</span>: <span class="t-s">"assistant"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hello! How can I help you today?"</span> },
+    <span class="t-p">"finish_reason"</span>: <span class="t-s">"stop"</span>
+  }],
+  <span class="t-p">"usage"</span>: { <span class="t-p">"prompt_tokens"</span>: <span class="t-n">12</span>, <span class="t-p">"completion_tokens"</span>: <span class="t-n">9</span>, <span class="t-p">"total_tokens"</span>: <span class="t-n">21</span> },
+  <span class="t-p">"yantra"</span>: {
+    <span class="t-p">"routed_to"</span>: <span class="t-s">"deepseek/deepseek-v4.1-flash"</span>,
+    <span class="t-p">"provider"</span>: <span class="t-s">"deepseek"</span>,
+    <span class="t-p">"fell_back"</span>: <span class="t-k">false</span>,
+    <span class="t-p">"cost_paise"</span>: <span class="t-n">1</span>,
+    <span class="t-p">"balance_paise"</span>: <span class="t-n">499999</span>,
+    <span class="t-p">"latency_ms"</span>: <span class="t-n">53</span>
+  }
+}</code></pre></div>
 
-        <section class="dx-sec" id="endpoints">
-          <h2>All endpoints</h2>
-          <p>Every endpoint lives under <span class="mono">https://api.aitklabs.in/v1</span>, uses the same key and follows the OpenAI format. You pay in ₹ for what you use.</p>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <thead><tr><th>What you do</th><th>Endpoint</th><th>You pay per</th></tr></thead>
-            <tbody>
-              <tr><td><a href="#quickstart">Chat</a></td><td class="mono">POST /chat/completions</td><td>token</td></tr>
-              <tr><td><a href="#responses-api">Responses API</a></td><td class="mono">POST /responses</td><td>token</td></tr>
-              <tr><td><a href="#images">Images</a></td><td class="mono">POST /images/generations</td><td>image</td></tr>
-              <tr><td><a href="#speech">Text to speech</a></td><td class="mono">POST /audio/speech</td><td>1,000 characters</td></tr>
-              <tr><td><a href="#transcription">Speech to text</a></td><td class="mono">POST /audio/transcriptions</td><td>minute of audio</td></tr>
-              <tr><td><a href="#video">Video</a></td><td class="mono">POST /videos</td><td>second of video</td></tr>
-              <tr><td><a href="#embeddings">Embeddings</a></td><td class="mono">POST /embeddings</td><td>input token</td></tr>
-              <tr><td><a href="models.html">List models</a></td><td class="mono">GET /models</td><td>free</td></tr>
-            </tbody>
-          </table></div>
-        </section>
+</section>
+<section class="dx-sec " id="authentication"><h2>Authentication<a class="dx-anchor" href="#authentication" aria-label="Link to Authentication">#</a></h2>
 
-        <section class="dx-sec" id="models">
-          <h2>Choosing a model</h2>
-          <p>Pass an exact model id when you know what you want. Or let Yantra pick for you with one of the <span class="mono">auto</span> modes.</p>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <thead><tr><th>Model value</th><th>What you get</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">openai/gpt-4o-mini</td><td>Exactly that model</td></tr>
-              <tr><td class="mono">auto</td><td>A balanced default</td></tr>
-              <tr><td class="mono">auto:cheap</td><td>The cheapest model that can do the job</td></tr>
-              <tr><td class="mono">auto:fast</td><td>The model with the lowest latency</td></tr>
-              <tr><td class="mono">auto:reasoning</td><td>A model that is strong at step-by-step reasoning</td></tr>
-              <tr><td class="mono">auto:long-context</td><td>The largest context window</td></tr>
-            </tbody>
-          </table></div>
-          <p>If a provider returns a retryable error (429, a 5xx, or a timeout), Yantra switches to a similar model of the same kind and sets <span class="mono">x-yantra-fell-back: true</span> on the reply, so you can see it happened. Browse every model and its price on the <a href="models.html">models page</a>, or call <span class="mono">GET /v1/models</span>.</p>
-        </section>
+<p>Send your key as a bearer token on every request that spends money. The OpenAI SDKs do this for you when you set <code>api_key</code>.</p>
+<div class="dx-code "><div class="dx-bar"><span class="dx-label">Header</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>Authorization: Bearer yk_live_xxxxxxxxxxxx</code></pre></div>
+<p>Keep the key out of your source code. Read it from an environment variable instead.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt2-py" aria-controls="dxt2-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt2-js" aria-controls="dxt2-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt2-curl" aria-controls="dxt2-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt2-py-p" aria-labelledby="dxt2-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">import</span> os
+<span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
 
-        <div class="dx-divider"><span>Beyond chat</span></div>
-        <p class="dx-lead">Images, speech, transcription, video and embeddings use the same key and the same ₹ wallet. You are charged only when a result is returned. Each section below shows how to list the live models and prices, and you can see them all on the <a href="models.html#media">models page</a>.</p>
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=os.environ[<span class="t-s">"YANTRA_API_KEY"</span>],
+)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt2-js-p" aria-labelledby="dxt2-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
 
-        <section class="dx-sec" id="images">
-          <h2>Images</h2>
-          <p>Image generation follows the OpenAI <span class="mono">/v1/images/generations</span> format.</p>
-          <a class="dx-try" href="playground.html#image">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/images/generations \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"black-forest-labs/flux-1-schnell","prompt":"A diya on a rainy window, photo","size":"1024x1024","n":1}'
-# returns {"data":[{"b64_json":"..."}]}</pre></div>
-          <ul class="dx-list">
-            <li>Up to 4 images per request, from 256 to 2048 px.</li>
-            <li>Add <span class="mono">"response_format":"url"</span> to get a hosted link instead of base64. The link is valid for 1 hour.</li>
-            <li>List live models and prices with <span class="mono">GET /v1/images/models</span>.</li>
-          </ul>
-          <h3 id="image-edits">Reference images (keep a character consistent)</h3>
-          <p>Send one or more reference images to <span class="mono">POST /v1/images/edits</span> together with a prompt. The model keeps the look of the people or objects in your references. This works with <span class="mono">black-forest-labs/flux-2-pro</span> and <span class="mono">black-forest-labs/flux-2-max</span>. Models that support it show <span class="mono">supports_reference_images: true</span> in <span class="mono">GET /v1/images/models</span>.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/images/edits \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -F model=black-forest-labs/flux-2-pro \
-  -F prompt="The same girl riding a bicycle through a market, watercolor" \
-  -F image=@character.png \
-  -F image=@outfit.png
-# returns {"data":[{"b64_json":"..."}]}</pre></div>
-          <ul class="dx-list">
-            <li>Up to 4 reference images per request, each PNG, JPEG or WebP and up to 8 MB. Repeat the <span class="mono">image</span> field for each one.</li>
-            <li>You can also send JSON with <span class="mono">"images": ["&lt;base64&gt;", ...]</span> (or one <span class="mono">"image"</span>). A data URL such as <span class="mono">data:image/png;base64,...</span> works too. JSON requests are limited to about 3 MB in total, so use multipart for bigger files.</li>
-            <li>Image URLs are not downloaded. Upload the file or send base64.</li>
-            <li>Each reference image adds a small amount to the price on top of the per-image price. <span class="mono">response_format</span> and <span class="mono">n</span> work as in generations.</li>
-            <li><span class="mono">/v1/images/generations</span> does not take reference images. If you send <span class="mono">input_image</span> there you get an error that points you to <span class="mono">/v1/images/edits</span>, and you are not charged.</li>
-          </ul>
-        </section>
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: process.env.YANTRA_API_KEY,
+});</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt2-curl-p" aria-labelledby="dxt2-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">export</span> YANTRA_API_KEY=yk_live_xxxxxxxxxxxx
 
-        <section class="dx-sec" id="speech">
-          <h2>Text to speech</h2>
-          <p>Turn text into audio with <span class="mono">/v1/audio/speech</span>. Pick a model and one of its voices. You pay per 1,000 characters.</p>
-          <a class="dx-try" href="playground.html#speech">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/audio/speech \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"elevenlabs/flash-v2.5","input":"Namaste! Welcome to Yantra.","voice":"rachel"}' \
-  --output hello.mp3</pre></div>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <thead><tr><th>Model</th><th>Voices (examples)</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">elevenlabs/flash-v2.5</td><td class="mono">rachel</td></tr>
-              <tr><td class="mono">openai/gpt-4o-mini-tts</td><td class="mono">alloy, nova, onyx, shimmer</td></tr>
-              <tr><td class="mono">xai/grok-tts</td><td class="mono">ara, eve, leo, rex, sal</td></tr>
-              <tr><td class="mono">gemini/flash-tts</td><td class="mono">Kore, Puck, Zephyr</td></tr>
-            </tbody>
-          </table></div>
-          <ul class="dx-list">
-            <li>Up to 5,000 characters per request. Output is MP3 (Gemini voices return WAV). Speed can be 0.7 to 1.2.</li>
-            <li>OpenAI voices also accept an <span class="mono">instructions</span> field to steer tone and pace.</li>
-            <li>Each voice belongs to its model's provider. List every model and voice with <span class="mono">GET /v1/audio/models</span>.</li>
-          </ul>
-        </section>
+<span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer $YANTRA_API_KEY"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{<span class="t-p">"model"</span>: <span class="t-s">"auto:cheap"</span>, <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hi"</span>}]}<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-note warn"><b>Call Yantra from your server, not from a browser or mobile app.</b> Anyone who can read your app can read the key inside it and spend your wallet.</div>
+<h3 id="key-limits">Limit what a key can spend<a class="dx-anchor" href="#key-limits" aria-label="Link to Limit what a key can spend">#</a></h3>
+<p>When you create a key in the <a href="dashboard.html">dashboard</a> you can set:</p>
+<ul class="dx-list">
+<li><b>Expiry:</b> 1, 7, 30, 90 or 365 days, or never.</li>
+<li><b>Credit limit:</b> from ₹1 to ₹100,000.</li>
+<li><b>Reset period:</b> the limit can renew daily, weekly (Mondays) or monthly, all in UTC.</li>
+</ul>
+<p>A separate key per project, each with its own limit, keeps one bug from draining your wallet. If a key leaks, revoke it in the dashboard and create a new one.</p>
+<h3 id="auth-errors">Authentication errors<a class="dx-anchor" href="#auth-errors" aria-label="Link to Authentication errors">#</a></h3>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Authentication errors</caption><thead><tr><th scope="col">Status</th><th scope="col">Error type</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>missing_api_key</code></td><td data-l="Meaning">No key was sent.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>invalid_api_key</code></td><td data-l="Meaning">The key is wrong or was revoked.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>account_not_found</code></td><td data-l="Meaning">The account behind the key no longer exists.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">The key has expired.</td></tr><tr><td data-l="Status"><code>402</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">The key's credit limit is used up.</td></tr><tr><td data-l="Status"><code>403</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">This key is not allowed to use that model (team keys).</td></tr><tr><td data-l="Status"><code>429</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">This key's requests-per-minute limit is reached (team keys).</td></tr></tbody></table></div>
+<p>The model lists (<code>GET /v1/models</code> and the media model lists) are public and need no key.</p>
 
-        <section class="dx-sec" id="transcription">
-          <h2>Speech to text</h2>
-          <p>Upload an audio file to <span class="mono">/v1/audio/transcriptions</span> and get the text back. You pay per minute of audio.</p>
-          <a class="dx-try" href="playground.html#stt">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/audio/transcriptions \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -F model=openai/gpt-4o-mini-transcribe \
-  -F file=@meeting.mp3
-# returns {"text":"..."}</pre></div>
-          <ul class="dx-list">
-            <li>Models: <span class="mono">openai/gpt-4o-mini-transcribe</span>, <span class="mono">openai/whisper-1</span>, <span class="mono">xai/grok-stt</span>.</li>
-            <li>Files up to 25 MB. Optional fields are <span class="mono">language</span>, <span class="mono">prompt</span> and <span class="mono">response_format</span> (json, text or verbose_json).</li>
-            <li>List live models and prices with <span class="mono">GET /v1/audio/transcription-models</span>.</li>
-          </ul>
-        </section>
+</section>
+<section class="dx-sec " id="endpoints"><h2>All endpoints<a class="dx-anchor" href="#endpoints" aria-label="Link to All endpoints">#</a></h2>
 
-        <section class="dx-sec" id="video">
-          <h2>Video</h2>
-          <p>A video takes a little while to make, so it works in two steps. First you start a job, then you check on it until it is ready. You pay per second of video, and only when the video is finished.</p>
-          <a class="dx-try" href="playground.html#video">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0"># 1. Start a video. This returns {"id":"vid_...","status":"queued"}
-curl https://api.aitklabs.in/v1/videos \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"xai/grok-imagine-video-1.5-lite","prompt":"A paper boat drifting down a rain-soaked street","duration":5,"resolution":"720p"}'
+<p>Everything lives on <code>https://api.aitklabs.in</code>. One key and one ₹ wallet cover all of it.</p>
+<div class="dx-tw"><table class="dx-table dx-eps"><caption class="dx-sr">All API endpoints</caption><thead><tr><th scope="col">Endpoint</th><th scope="col">What it does</th><th scope="col">Billed by</th></tr></thead><tbody><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/chat/completions</code></span></td><td data-l="What it does"><a href="#chat-completions">Chat</a></td><td data-l="Billed by">Tokens</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/responses</code></span></td><td data-l="What it does"><a href="#responses-api">Responses API</a></td><td data-l="Billed by">Tokens</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/messages</code></span></td><td data-l="What it does"><a href="#messages-api">Messages (Anthropic format)</a></td><td data-l="Billed by">Tokens</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/messages/count_tokens</code></span></td><td data-l="What it does"><a href="#messages-api">Estimate input tokens</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/models</code></span></td><td data-l="What it does"><a href="#list-models">List chat models</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/images/generations</code></span></td><td data-l="What it does"><a href="#images">Generate images</a></td><td data-l="Billed by">Image</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/images/edits</code></span></td><td data-l="What it does"><a href="#image-edits">Images from reference pictures</a></td><td data-l="Billed by">Image</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/images/models</code></span></td><td data-l="What it does"><a href="#images">List image models</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/audio/speech</code></span></td><td data-l="What it does"><a href="#speech">Text to speech</a></td><td data-l="Billed by">Character</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/audio/models</code></span></td><td data-l="What it does"><a href="#speech">List speech models and voices</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/audio/transcriptions</code></span></td><td data-l="What it does"><a href="#transcription">Speech to text</a></td><td data-l="Billed by">Audio length</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/audio/transcription-models</code></span></td><td data-l="What it does"><a href="#transcription">List transcription models</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/videos</code></span></td><td data-l="What it does"><a href="#video">Start a video</a></td><td data-l="Billed by">Second of video</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/videos/{id}</code></span></td><td data-l="What it does"><a href="#video">Check a video</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/videos/models</code></span></td><td data-l="What it does"><a href="#video">List video models</a></td><td data-l="Billed by">Free</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-post">POST</span><code>/v1/embeddings</code></span></td><td data-l="What it does"><a href="#embeddings">Embeddings</a></td><td data-l="Billed by">Input tokens</td></tr><tr><td data-l="Endpoint"><span class="dx-ep in"><span class="m m-get">GET</span><code>/v1/embeddings/models</code></span></td><td data-l="What it does"><a href="#embeddings">List embedding models</a></td><td data-l="Billed by">Free</td></tr></tbody></table></div>
 
-# 2. Check it every few seconds. When status is "completed", download the "url".
-curl https://api.aitklabs.in/v1/videos/vid_xxxxxxxx \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx"</pre></div>
-          <ul class="dx-list">
-            <li>Models: <span class="mono">xai/grok-imagine-video-1.5-lite</span>, <span class="mono">xai/grok-imagine-video</span>, <span class="mono">xai/grok-imagine-video-1.5</span>.</li>
-            <li>Fields: <span class="mono">prompt</span>, <span class="mono">duration</span> (1 to 10 seconds), <span class="mono">resolution</span> (480p, 720p or 1080p) and <span class="mono">aspect_ratio</span>.</li>
-            <li>Failed, blocked or timed-out videos cost nothing. Each account can have 2 videos in progress at a time.</li>
-            <li>The download link is temporary, so save the file soon after it completes.</li>
-            <li>List live models and prices with <span class="mono">GET /v1/videos/models</span>.</li>
-          </ul>
-        </section>
+</section>
+<section class="dx-sec " id="models"><h2>Choosing a model<a class="dx-anchor" href="#models" aria-label="Link to Choosing a model">#</a></h2>
 
-        <section class="dx-sec" id="embeddings">
-          <h2>Embeddings</h2>
-          <p>Embeddings turn text into vectors for search, recommendations and RAG. The endpoint is <span class="mono">/v1/embeddings</span>, and you pay per input token.</p>
-          <a class="dx-try" href="playground.html#emb">Try it in the playground →</a>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/embeddings \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"openai/text-embedding-3-small","input":["First text","Second text"]}'
-# returns {"data":[{"index":0,"embedding":[...]}, ...],"usage":{"prompt_tokens":N}}</pre></div>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <thead><tr><th>Model</th><th>Dimensions</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">openai/text-embedding-3-small</td><td>1536</td></tr>
-              <tr><td class="mono">openai/text-embedding-3-large</td><td>3072</td></tr>
-              <tr><td class="mono">gemini/gemini-embedding-001</td><td>3072</td></tr>
-              <tr><td class="mono">mistral/mistral-embed</td><td>1024</td></tr>
-            </tbody>
-          </table></div>
-          <ul class="dx-list">
-            <li>Send up to 256 texts per request. Inputs must be strings.</li>
-            <li>Use <span class="mono">dimensions</span> to shorten the vector on the OpenAI and Gemini models, and <span class="mono">encoding_format</span> for <span class="mono">float</span> or <span class="mono">base64</span>.</li>
-            <li>The OpenAI SDK works as usual: <span class="mono">client.embeddings.create(model="openai/text-embedding-3-small", input=["hello"])</span>.</li>
-            <li>List live models and prices with <span class="mono">GET /v1/embeddings/models</span>.</li>
-          </ul>
-        </section>
+<p>Model ids look like <code>maker/model</code>, for example <code>openai/gpt-4o-mini</code> or <code>anthropic/claude-sonnet-5-5</code>. A bare name such as <code>gpt-4o-mini</code> also works when only one model has it. Or let Yantra choose with an <a href="#routing">auto mode</a>.</p>
+<p>Compare prices and capabilities on the <a href="models.html">Models page</a>, or try a model in the <a href="playground.html">Playground</a>.</p>
+<h3 id="list-models">List models from code<a class="dx-anchor" href="#list-models" aria-label="Link to List models from code">#</a></h3>
+<p class="dx-ep"><span class="m m-get">GET</span><code>/v1/models</code></p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt3-py" aria-controls="dxt3-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt3-js" aria-controls="dxt3-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt3-curl" aria-controls="dxt3-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt3-py-p" aria-labelledby="dxt3-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
 
-        <div class="dx-divider"><span>Agents &amp; tools</span></div>
-        <section class="dx-sec" id="tool-calling">
-          <h2>Tool calling (function calling)</h2>
-          <p>Give the model a list of functions it may call, and it replies with the function name and arguments instead of text. Your code runs the function and sends the result back. This is how AI agents work, and it is what LangChain, n8n and the OpenAI Agents SDK use. Yantra passes <span class="mono">tools</span> to the model and returns the calls in the standard OpenAI format, so existing agent code runs unchanged.</p>
-          <div class="dx-facts">
-            <div class="dx-fact"><span>Works on</span><code>OpenAI, DeepSeek, Mistral, xAI, Kimi, GLM, Fireworks, Novita and Claude models</code></div>
-            <div class="dx-fact"><span>Not yet on</span><code>Gemini models (they return a 400 error, never a wrong answer)</code></div>
-          </div>
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
 
-          <div class="dx-tabset">
-          <div class="dx-tabs" role="tablist" aria-label="Code language">
-            <button class="dx-tab on" role="tab" data-tab="tc-py">Python</button>
-            <button class="dx-tab" role="tab" data-tab="tc-lc">LangChain</button>
-            <button class="dx-tab" role="tab" data-tab="tc-curl">cURL</button>
-          </div>
-          <div class="dx-pane on" data-pane="tc-py"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">import json
-from openai import OpenAI
+<span class="t-k">for</span> m <span class="t-k">in</span> client.models.list().data:
+    <span class="t-k">print</span>(m.id)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt3-js-p" aria-labelledby="dxt3-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
 
-client = OpenAI(base_url="https://api.aitklabs.in/v1", api_key="yk_live_xxxxxxxxxxxx")
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> models = <span class="t-k">await</span> client.models.list();
+<span class="t-k">for</span> (<span class="t-k">const</span> m <span class="t-k">of</span> models.data) console.log(m.id);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt3-curl-p" aria-labelledby="dxt3-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/models</code></pre></div></div>
+<p>Each entry carries the context window, the live price in ₹ per million tokens and a list of capabilities. Look for <code>tools</code> before building an agent, and <code>vision</code> before sending images.</p>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response (one entry shown)</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"object"</span>: <span class="t-s">"list"</span>,
+  <span class="t-p">"data"</span>: [{
+    <span class="t-p">"id"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+    <span class="t-p">"object"</span>: <span class="t-s">"model"</span>,
+    <span class="t-p">"owned_by"</span>: <span class="t-s">"openai"</span>,
+    <span class="t-p">"label"</span>: <span class="t-s">"…"</span>,
+    <span class="t-p">"description"</span>: <span class="t-s">"…"</span>,
+    <span class="t-p">"context_window"</span>: <span class="t-n">128000</span>,
+    <span class="t-p">"pricing_inr_per_1m"</span>: { <span class="t-p">"in"</span>: …, <span class="t-p">"out"</span>: … },
+    <span class="t-p">"capabilities"</span>: [<span class="t-s">"…"</span>]
+  }]
+}</code></pre></div>
+
+</section>
+<section class="dx-sec " id="routing"><h2>Automatic routing and fallback<a class="dx-anchor" href="#routing" aria-label="Link to Automatic routing and fallback">#</a></h2>
+
+<p>Send an auto mode as the <code>model</code> and Yantra picks one for you. <code>yantra.routed_to</code> in the reply tells you which it was.</p>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Auto modes</caption><thead><tr><th scope="col">Model value</th><th scope="col">What it picks</th></tr></thead><tbody><tr><td data-l="Model value"><code>auto</code></td><td data-l="What it picks">The cheapest model tagged as balanced.</td></tr><tr><td data-l="Model value"><code>auto:cheap</code></td><td data-l="What it picks">DeepSeek V4.1 Flash, then Qwen 3.7 Plus, then GPT-6 Luna.</td></tr><tr><td data-l="Model value"><code>auto:fast</code></td><td data-l="What it picks">Nemotron 3 Ultra, then DeepSeek V4.1 Flash, then GPT-6 Luna.</td></tr><tr><td data-l="Model value"><code>auto:reasoning</code></td><td data-l="What it picks">Kimi K3, then DeepSeek V4 Pro, then GPT-6.1 Sol.</td></tr><tr><td data-l="Model value"><code>auto:long-context</code></td><td data-l="What it picks">DeepSeek V4.1 Flash, then Gemini 3.8 Flash.</td></tr></tbody></table></div>
+<p>Where a list is shown, it is the order of preference: an unhealthy model is skipped and the next is used. These lists change as models improve.</p>
+<h3 id="fallback">When a provider fails<a class="dx-anchor" href="#fallback" aria-label="Link to When a provider fails">#</a></h3>
+<p>On a rate limit (429), a server error or a timeout, Yantra first tries another host of the same model where one exists, then a similar model. This also happens when you asked for an exact model id.</p>
+<ul class="dx-list">
+<li>A switch to a different model is marked with <code>yantra.fell_back: true</code> and the header <code>x-yantra-fell-back: 1</code>.</li>
+<li><b>You pay the price of the model that actually answered.</b></li>
+<li>If you must have one model or nothing, turn fallback off.</li>
+</ul>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt4-py" aria-controls="dxt4-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt4-js" aria-controls="dxt4-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt4-curl" aria-controls="dxt4-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt4-py-p" aria-labelledby="dxt4-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="t-s">"openai/gpt-4o-mini"</span>,
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Hi"</span>}],
+    extra_body={<span class="t-s">"provider"</span>: {<span class="t-s">"allow_fallbacks"</span>: <span class="t-k">False</span>}},
+)
+<span class="t-k">print</span>(resp.choices[<span class="t-n">0</span>].message.content)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt4-js-p" aria-labelledby="dxt4-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"openai/gpt-4o-mini"</span>,
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Hi"</span> }],
+  provider: { allow_fallbacks: <span class="t-k">false</span> },
+});
+console.log(resp.choices[<span class="t-n">0</span>].message.content);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt4-curl-p" aria-labelledby="dxt4-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hi"</span>}],
+    <span class="t-p">"provider"</span>: {<span class="t-p">"allow_fallbacks"</span>: <span class="t-k">false</span>}
+  }<span class="t-s">'</span></code></pre></div></div>
+
+</section>
+<section class="dx-sec " id="open-weight"><h2>Open-weight models and hosts<a class="dx-anchor" href="#open-weight" aria-label="Link to Open-weight models and hosts">#</a></h2>
+
+<p>This is optional. An open-weight model such as <code>openai/gpt-oss-20b</code> has one id, named after the lab that made it, and can be served by several hosts. Yantra uses the cheapest healthy host, and if it fails, another host of the <b>same</b> model at the same price.</p>
+<p>To choose hosts yourself, add a <code>provider</code> object. <code>GET /v1/models</code> lists each model's <code>hosts</code>.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt5-py" aria-controls="dxt5-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt5-js" aria-controls="dxt5-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt5-curl" aria-controls="dxt5-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt5-py-p" aria-labelledby="dxt5-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="t-s">"openai/gpt-oss-20b"</span>,
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Hello"</span>}],
+    extra_body={<span class="t-s">"provider"</span>: {<span class="t-s">"order"</span>: [<span class="t-s">"fireworks"</span>, <span class="t-s">"openrouter"</span>]}},
+)
+<span class="t-k">print</span>(resp.yantra[<span class="t-s">"provider"</span>])</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt5-js-p" aria-labelledby="dxt5-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"openai/gpt-oss-20b"</span>,
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Hello"</span> }],
+  provider: { order: [<span class="t-s">"fireworks"</span>, <span class="t-s">"openrouter"</span>] },
+});
+console.log(resp.yantra.provider);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt5-curl-p" aria-labelledby="dxt5-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-oss-20b"</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hello"</span>}],
+    <span class="t-p">"provider"</span>: {<span class="t-p">"order"</span>: [<span class="t-s">"fireworks"</span>, <span class="t-s">"openrouter"</span>]}
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">provider object fields</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>order</code></th><td data-l="Type">string[]</td><td data-l="Required">No</td><td data-l="Description">Try these hosts first, in this order.</td></tr><tr><th scope="row"><code>only</code></th><td data-l="Type">string[]</td><td data-l="Required">No</td><td data-l="Description">Use only these hosts.</td></tr><tr><th scope="row"><code>ignore</code></th><td data-l="Type">string[]</td><td data-l="Required">No</td><td data-l="Description">Never use these hosts.</td></tr><tr><th scope="row"><code>allow_fallbacks</code></th><td data-l="Type">boolean</td><td data-l="Required">No</td><td data-l="Description">Set to <code>false</code> to stop a switch to a different model.</td></tr></tbody></table></div>
+<p>If no host matches, the request fails with <code>400 no_matching_provider</code>. Older host-prefixed ids such as <code>fireworks/gpt-oss-20b</code> still work.</p>
+
+</section>
+<section class="dx-sec " id="chat-completions"><h2>Chat completions<a class="dx-anchor" href="#chat-completions" aria-label="Link to Chat completions">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/chat/completions</code></p>
+<p>The main endpoint for every chat model. Send the whole conversation each time; Yantra does not store it.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt6-py" aria-controls="dxt6-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt6-js" aria-controls="dxt6-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt6-curl" aria-controls="dxt6-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt6-py-p" aria-labelledby="dxt6-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="t-s">"openai/gpt-4o-mini"</span>,
+    messages=[
+        {<span class="t-s">"role"</span>: <span class="t-s">"system"</span>, <span class="t-s">"content"</span>: <span class="t-s">"You are a helpful assistant."</span>},
+        {<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Suggest a name for a chai shop."</span>},
+    ],
+    temperature=<span class="t-n">0.7</span>,
+    max_tokens=<span class="t-n">300</span>,
+)
+<span class="t-k">print</span>(resp.choices[<span class="t-n">0</span>].message.content)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt6-js-p" aria-labelledby="dxt6-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"openai/gpt-4o-mini"</span>,
+  messages: [
+    { role: <span class="t-s">"system"</span>, content: <span class="t-s">"You are a helpful assistant."</span> },
+    { role: <span class="t-s">"user"</span>, content: <span class="t-s">"Suggest a name for a chai shop."</span> },
+  ],
+  temperature: <span class="t-n">0.7</span>,
+  max_tokens: <span class="t-n">300</span>,
+});
+console.log(resp.choices[<span class="t-n">0</span>].message.content);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt6-curl-p" aria-labelledby="dxt6-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+    <span class="t-p">"messages"</span>: [
+      {<span class="t-p">"role"</span>: <span class="t-s">"system"</span>, <span class="t-p">"content"</span>: <span class="t-s">"You are a helpful assistant."</span>},
+      {<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Suggest a name for a chai shop."</span>}
+    ],
+    <span class="t-p">"temperature"</span>: <span class="t-n">0.7</span>,
+    <span class="t-p">"max_tokens"</span>: <span class="t-n">300</span>
+  }<span class="t-s">'</span></code></pre></div></div>
+<h3 id="chat-parameters">Request parameters<a class="dx-anchor" href="#chat-parameters" aria-label="Link to Request parameters">#</a></h3>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">Chat completion request parameters</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>model</code></th><td data-l="Type">string</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">A model id or an <a href='#routing'>auto mode</a>.</td></tr><tr><th scope="row"><code>messages</code></th><td data-l="Type">array</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">The conversation. Each item has a <code>role</code> and <code>content</code>.</td></tr><tr><th scope="row"><code>temperature</code></th><td data-l="Type">number</td><td data-l="Required">No</td><td data-l="Description">Higher values give more varied answers.</td></tr><tr><th scope="row"><code>max_tokens</code></th><td data-l="Type">integer</td><td data-l="Required">No</td><td data-l="Description">Longest reply allowed. <code>max_completion_tokens</code> also works. <b>Default 1024.</b></td></tr><tr><th scope="row"><code>stream</code></th><td data-l="Type">boolean</td><td data-l="Required">No</td><td data-l="Description">Send the reply as it is written. See <a href='#streaming'>Streaming</a>.</td></tr><tr><th scope="row"><code>tools</code></th><td data-l="Type">array</td><td data-l="Required">No</td><td data-l="Description">Functions the model may call. See <a href='#tool-calling'>Tool calling</a>.</td></tr><tr><th scope="row"><code>tool_choice</code></th><td data-l="Type">string or object</td><td data-l="Required">No</td><td data-l="Description"><code>auto</code>, <code>none</code>, <code>required</code> or one named function.</td></tr><tr><th scope="row"><code>parallel_tool_calls</code></th><td data-l="Type">boolean</td><td data-l="Required">No</td><td data-l="Description"><code>false</code> limits the model to one call per turn.</td></tr><tr><th scope="row"><code>reasoning_effort</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description"><code>none</code>, <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code> or <code>xhigh</code>. Passed to OpenAI models only.</td></tr><tr><th scope="row"><code>response_format</code></th><td data-l="Type">object</td><td data-l="Required">No</td><td data-l="Description">Ask for JSON. See <a href='#json-output'>JSON output</a>.</td></tr><tr><th scope="row"><code>provider</code></th><td data-l="Type">object</td><td data-l="Required">No</td><td data-l="Description">Choose <a href='#open-weight'>hosts</a> or turn <a href='#fallback'>fallback</a> off.</td></tr></tbody></table></div>
+<div class="dx-note ">Only the fields in this table are passed to the model. Other OpenAI fields, such as <code>top_p</code>, <code>stop</code>, <code>n</code> or <code>seed</code>, are accepted but have no effect.</div>
+<h3 id="chat-images">Sending images<a class="dx-anchor" href="#chat-images" aria-label="Link to Sending images">#</a></h3>
+<p>Image parts in <code>content</code> reach vision-capable models on OpenAI-compatible providers, such as <code>openai/gpt-4o-mini</code>.</p>
+<div class="dx-note warn"><b>Do not send images to Claude or Gemini models yet.</b> Claude models currently receive only the text and ignore the picture without an error.</div>
+
+</section>
+<section class="dx-sec " id="streaming"><h2>Streaming<a class="dx-anchor" href="#streaming" aria-label="Link to Streaming">#</a></h2>
+
+<p>Set <code>stream: true</code> to receive the reply in pieces, as server-sent events. Use it for chat interfaces and for long answers.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt7-py" aria-controls="dxt7-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt7-js" aria-controls="dxt7-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt7-curl" aria-controls="dxt7-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt7-py-p" aria-labelledby="dxt7-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+stream = client.chat.completions.create(
+    model=<span class="t-s">"auto:cheap"</span>,
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Write a haiku about monsoon."</span>}],
+    stream=<span class="t-k">True</span>,
+)
+<span class="t-k">for</span> chunk <span class="t-k">in</span> stream:
+    <span class="t-k">print</span>(chunk.choices[<span class="t-n">0</span>].delta.content <span class="t-k">or</span> <span class="t-s">""</span>, end=<span class="t-s">""</span>, flush=<span class="t-k">True</span>)
+    info = getattr(chunk, <span class="t-s">"yantra"</span>, <span class="t-k">None</span>)   <span class="t-c"># only on the last chunk</span>
+    <span class="t-k">if</span> info:
+        <span class="t-k">print</span>(<span class="t-s">"\nCost:"</span>, info[<span class="t-s">"cost_paise"</span>], <span class="t-s">"paise"</span>)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt7-js-p" aria-labelledby="dxt7-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> stream = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"auto:cheap"</span>,
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Write a haiku about monsoon."</span> }],
+  stream: <span class="t-k">true</span>,
+});
+<span class="t-k">for</span> <span class="t-k">await</span> (<span class="t-k">const</span> chunk <span class="t-k">of</span> stream) {
+  process.stdout.write(chunk.choices[<span class="t-n">0</span>].delta.content || <span class="t-s">""</span>);
+  <span class="t-k">if</span> (chunk.yantra) console.log(<span class="t-s">"\nCost:"</span>, chunk.yantra.cost_paise, <span class="t-s">"paise"</span>);
+}</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt7-curl-p" aria-labelledby="dxt7-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> <span class="t-p">-N</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"auto:cheap"</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Write a haiku about monsoon."</span>}],
+    <span class="t-p">"stream"</span>: <span class="t-k">true</span>
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Event stream (shortened)</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code><span class="t-p">data:</span> {<span class="t-p">"choices"</span>:[{<span class="t-p">"index"</span>:<span class="t-n">0</span>,<span class="t-p">"delta"</span>:{<span class="t-p">"role"</span>:<span class="t-s">"assistant"</span>},<span class="t-p">"finish_reason"</span>:null}], …}
+
+<span class="t-p">data:</span> {<span class="t-p">"choices"</span>:[{<span class="t-p">"index"</span>:<span class="t-n">0</span>,<span class="t-p">"delta"</span>:{<span class="t-p">"content"</span>:<span class="t-s">"Hello! "</span>},<span class="t-p">"finish_reason"</span>:null}], …}
+
+<span class="t-p">data:</span> {<span class="t-p">"choices"</span>:[{<span class="t-p">"index"</span>:<span class="t-n">0</span>,<span class="t-p">"delta"</span>:{},<span class="t-p">"finish_reason"</span>:<span class="t-s">"stop"</span>}],<span class="t-p">"usage"</span>:{…},<span class="t-p">"yantra"</span>:{<span class="t-p">"routed_to"</span>:<span class="t-s">"…"</span>,<span class="t-p">"cost_paise"</span>:<span class="t-n">1</span>,<span class="t-p">"balance_paise"</span>:<span class="t-n">499998</span>,<span class="t-p">"ttfb_ms"</span>:<span class="t-n">8</span>}, …}
+
+<span class="t-p">data:</span> [DONE]</code></pre></div>
+<ul class="dx-list">
+<li>The last chunk carries <code>usage</code> and <code>yantra</code>. You do not need <code>stream_options</code>.</li>
+<li>Cost headers are not sent on streams. Read the cost from the last chunk.</li>
+<li>Tool calls arrive in <code>delta.tool_calls</code>, and reasoning text in <code>delta.reasoning_content</code> where a model provides it.</li>
+<li>If something fails part-way, you get a <code>data: {"error": …}</code> event, then <code>[DONE]</code>.</li>
+<li>If you disconnect mid-stream, you are billed for the tokens already generated.</li>
+</ul>
+<div class="dx-note ">Without streaming, a request with a large <code>max_tokens</code> (over 2000) can take long enough that Yantra sends blank space to keep the connection open. An error may then arrive in the body with status 200. Stream long answers to avoid this.</div>
+
+</section>
+<section class="dx-sec " id="tool-calling"><h2>Tool calling<a class="dx-anchor" href="#tool-calling" aria-label="Link to Tool calling">#</a></h2>
+
+<p>Describe your functions and the model replies with the one to call and its arguments. Your code runs it and sends the result back. Agent frameworks such as LangChain and n8n use this.</p>
+<p><b>Works with</b> OpenAI, Claude and most OpenAI-compatible models marked <code>tools</code> in the model list. <b>Gemini models do not support it yet</b> and return <code>400 tools_not_supported</code>.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt8-py" aria-controls="dxt8-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt8-js" aria-controls="dxt8-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt8-curl" aria-controls="dxt8-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt8-py-p" aria-labelledby="dxt8-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">import</span> json
+<span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
 
 tools = [{
-    "type": "function",
-    "function": {
-        "name": "get_weather",
-        "description": "Get the current weather for a city",
-        "parameters": {
-            "type": "object",
-            "properties": {"city": {"type": "string"}},
-            "required": ["city"],
+    <span class="t-s">"type"</span>: <span class="t-s">"function"</span>,
+    <span class="t-s">"function"</span>: {
+        <span class="t-s">"name"</span>: <span class="t-s">"get_weather"</span>,
+        <span class="t-s">"description"</span>: <span class="t-s">"Get the current weather for a city"</span>,
+        <span class="t-s">"parameters"</span>: {
+            <span class="t-s">"type"</span>: <span class="t-s">"object"</span>,
+            <span class="t-s">"properties"</span>: {<span class="t-s">"city"</span>: {<span class="t-s">"type"</span>: <span class="t-s">"string"</span>}},
+            <span class="t-s">"required"</span>: [<span class="t-s">"city"</span>],
         },
     },
 }]
 
-messages = [{"role": "user", "content": "What is the weather in Pune?"}]
-resp = client.chat.completions.create(model="openai/gpt-4o-mini", messages=messages, tools=tools)
+messages = [{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"What is the weather in Pune?"</span>}]
+resp = client.chat.completions.create(
+    model=<span class="t-s">"openai/gpt-4o-mini"</span>, messages=messages, tools=tools)
 
-msg = resp.choices[0].message
-if resp.choices[0].finish_reason == "tool_calls":
-    messages.append(msg)                              # keep the assistant's tool call in the history
-    for call in msg.tool_calls:
-        args = json.loads(call.function.arguments)    # {"city": "Pune"}
-        result = f"32°C and sunny in {args['city']}"  # run your real function here
-        messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
-    final = client.chat.completions.create(model="openai/gpt-4o-mini", messages=messages, tools=tools)
-    print(final.choices[0].message.content)</pre></div></div>
-          <div class="dx-pane" data-pane="tc-lc"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">from langchain_openai import ChatOpenAI
-from langchain_core.tools import tool
+msg = resp.choices[<span class="t-n">0</span>].message
+<span class="t-k">if</span> msg.tool_calls:
+    messages.append(msg)                             <span class="t-c"># keep the call in the history</span>
+    <span class="t-k">for</span> call <span class="t-k">in</span> msg.tool_calls:
+        args = json.loads(call.function.arguments)   <span class="t-c"># {"city": "Pune"}</span>
+        result = <span class="t-s">f"32°C and sunny in {args['city']}"</span> <span class="t-c"># run your real function here</span>
+        messages.append({<span class="t-s">"role"</span>: <span class="t-s">"tool"</span>, <span class="t-s">"tool_call_id"</span>: call.id, <span class="t-s">"content"</span>: result})
+    final = client.chat.completions.create(
+        model=<span class="t-s">"openai/gpt-4o-mini"</span>, messages=messages, tools=tools)
+    <span class="t-k">print</span>(final.choices[<span class="t-n">0</span>].message.content)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt8-js-p" aria-labelledby="dxt8-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> tools = [{
+  type: <span class="t-s">"function"</span>,
+  <span class="t-k">function</span>: {
+    name: <span class="t-s">"get_weather"</span>,
+    description: <span class="t-s">"Get the current weather for a city"</span>,
+    parameters: {
+      type: <span class="t-s">"object"</span>,
+      properties: { city: { type: <span class="t-s">"string"</span> } },
+      required: [<span class="t-s">"city"</span>],
+    },
+  },
+}];
+
+<span class="t-k">const</span> messages = [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"What is the weather in Pune?"</span> }];
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"openai/gpt-4o-mini"</span>, messages, tools,
+});
+
+<span class="t-k">const</span> msg = resp.choices[<span class="t-n">0</span>].message;
+<span class="t-k">if</span> (msg.tool_calls) {
+  messages.push(msg);                                   <span class="t-c">// keep the call in the history</span>
+  <span class="t-k">for</span> (<span class="t-k">const</span> call <span class="t-k">of</span> msg.tool_calls) {
+    <span class="t-k">const</span> args = JSON.parse(call.<span class="t-k">function</span>.arguments);   <span class="t-c">// { city: "Pune" }</span>
+    <span class="t-k">const</span> result = <span class="t-s">`32°C and sunny in ${args.city}`</span>;    <span class="t-c">// run your real function here</span>
+    messages.push({ role: <span class="t-s">"tool"</span>, tool_call_id: call.id, content: result });
+  }
+  <span class="t-k">const</span> final = <span class="t-k">await</span> client.chat.completions.create({
+    model: <span class="t-s">"openai/gpt-4o-mini"</span>, messages, tools,
+  });
+  console.log(final.choices[<span class="t-n">0</span>].message.content);
+}</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt8-curl-p" aria-labelledby="dxt8-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"What is the weather in Pune?"</span>}],
+    <span class="t-p">"tools"</span>: [{<span class="t-p">"type"</span>: <span class="t-s">"function"</span>, <span class="t-p">"function"</span>: {
+      <span class="t-p">"name"</span>: <span class="t-s">"get_weather"</span>,
+      <span class="t-p">"description"</span>: <span class="t-s">"Get the current weather for a city"</span>,
+      <span class="t-p">"parameters"</span>: {<span class="t-p">"type"</span>: <span class="t-s">"object"</span>, <span class="t-p">"properties"</span>: {<span class="t-p">"city"</span>: {<span class="t-p">"type"</span>: <span class="t-s">"string"</span>}}, <span class="t-p">"required"</span>: [<span class="t-s">"city"</span>]}
+    }}]
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response (the part that matters)</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"choices"</span>: [{
+    <span class="t-p">"message"</span>: {
+      <span class="t-p">"role"</span>: <span class="t-s">"assistant"</span>,
+      <span class="t-p">"content"</span>: <span class="t-k">null</span>,
+      <span class="t-p">"tool_calls"</span>: [{
+        <span class="t-p">"id"</span>: <span class="t-s">"call_abc123"</span>,
+        <span class="t-p">"type"</span>: <span class="t-s">"function"</span>,
+        <span class="t-p">"function"</span>: { <span class="t-p">"name"</span>: <span class="t-s">"get_weather"</span>, <span class="t-p">"arguments"</span>: <span class="t-s">"{\"city\":\"Pune\"}"</span> }
+      }]
+    },
+    <span class="t-p">"finish_reason"</span>: <span class="t-s">"tool_calls"</span>
+  }]
+}</code></pre></div>
+<h3 id="tool-rules">Rules to remember<a class="dx-anchor" href="#tool-rules" aria-label="Link to Rules to remember">#</a></h3>
+<ul class="dx-list">
+<li>Send each result as a <code>role: "tool"</code> message with the matching <code>tool_call_id</code>, after the assistant message that asked for it.</li>
+<li><code>function.arguments</code> is a JSON <b>string</b>. Parse it, and check it before acting on it.</li>
+<li>Up to 128 tools per request. Their definitions count as input tokens.</li>
+<li>Some OpenAI reasoning models refuse tools here unless you add <code>"reasoning_effort": "none"</code>. The <a href="#responses-api">Responses API</a> is the other option.</li>
+</ul>
+<h3 id="langchain">With LangChain<a class="dx-anchor" href="#langchain" aria-label="Link to With LangChain">#</a></h3>
+<div class="dx-code "><div class="dx-bar"><span class="dx-label">Python, needs langchain-openai</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code><span class="t-k">from</span> langchain_openai <span class="t-k">import</span> ChatOpenAI
+<span class="t-k">from</span> langchain_core.tools <span class="t-k">import</span> tool
 
 @tool
-def get_weather(city: str) -&gt; str:
-    """Get the current weather for a city."""
-    return f"32°C and sunny in {city}"
+<span class="t-k">def</span> get_weather(city: str) -&gt; str:
+    <span class="t-s">"""Get the current weather for a city."""</span>
+    <span class="t-k">return</span> <span class="t-s">f"32°C and sunny in {city}"</span>
 
 llm = ChatOpenAI(
-    base_url="https://api.aitklabs.in/v1",
-    api_key="yk_live_xxxxxxxxxxxx",
-    model="openai/gpt-4o-mini",
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+    model=<span class="t-s">"openai/gpt-4o-mini"</span>,
 ).bind_tools([get_weather])
 
-ai = llm.invoke("What is the weather in Pune?")
-print(ai.tool_calls)   # [{'name': 'get_weather', 'args': {'city': 'Pune'}, 'id': 'call_…'}]</pre></div></div>
-          <div class="dx-pane" data-pane="tc-curl"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">curl https://api.aitklabs.in/v1/chat/completions \
-  -H "Authorization: Bearer yk_live_xxxxxxxxxxxx" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "openai/gpt-4o-mini",
-    "messages": [{"role":"user","content":"What is the weather in Pune?"}],
-    "tools": [{"type":"function","function":{"name":"get_weather","description":"Get the current weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}}]
-  }'
-# the reply has "finish_reason": "tool_calls" and message.tool_calls[0].function.arguments = "{\"city\":\"Pune\"}"</pre></div></div>
-          </div>
+<span class="t-k">print</span>(llm.invoke(<span class="t-s">"What is the weather in Pune?"</span>).tool_calls)</code></pre></div>
 
-          <h3 style="margin:26px 0 12px;font-size:17px">Request fields</h3>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <thead><tr><th>Field</th><th>What it does</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">tools</td><td>Up to 128 functions, each <span class="mono">{"type":"function","function":{name, description, parameters}}</span>, where <span class="mono">parameters</span> is a JSON Schema object</td></tr>
-              <tr><td class="mono">tool_choice</td><td><span class="mono">"auto"</span> (default), <span class="mono">"none"</span>, <span class="mono">"required"</span> (must call a tool), or <span class="mono">{"type":"function","function":{"name":"get_weather"}}</span> to force one</td></tr>
-              <tr><td class="mono">parallel_tool_calls</td><td><span class="mono">false</span> makes the model call at most one tool per turn</td></tr>
-              <tr><td class="mono">reasoning_effort</td><td><span class="mono">none</span>, <span class="mono">minimal</span>, <span class="mono">low</span>, <span class="mono">medium</span>, <span class="mono">high</span> or <span class="mono">xhigh</span>. Sent to OpenAI models only</td></tr>
-            </tbody>
-          </table></div>
+</section>
+<section class="dx-sec " id="responses-api"><h2>Responses API<a class="dx-anchor" href="#responses-api" aria-label="Link to Responses API">#</a></h2>
 
-          <ul class="dx-list">
-            <li>When the model calls a tool, <span class="mono">message.content</span> is <span class="mono">null</span> (or short text), <span class="mono">message.tool_calls</span> lists the calls, and <span class="mono">finish_reason</span> is <span class="mono">"tool_calls"</span>. Each call has an <span class="mono">id</span>, and its <span class="mono">function.arguments</span> is a JSON string.</li>
-            <li>Send each result back as a message with <span class="mono">role: "tool"</span> and the matching <span class="mono">tool_call_id</span>. Keep the assistant message that contains the calls in the history.</li>
-            <li>Streaming works: with <span class="mono">stream: true</span> the calls arrive in <span class="mono">delta.tool_calls</span> pieces (the name first, then fragments of the arguments), exactly as the OpenAI SDK expects.</li>
-            <li>Claude models take the same OpenAI-format request. Yantra converts it to Anthropic's format and back for you.</li>
-            <li>Pick a specific model id for tool calls. A request with <span class="mono">tools</span> is only ever sent to models that support them, and if the model you chose cannot, you get a <span class="mono">400</span> error.</li>
-            <li>The tool definitions count as input tokens, so many large tools cost a little more per request.</li>
-          </ul>
-          <p class="dx-note">Some OpenAI reasoning models refuse tools on <span class="mono">/v1/chat/completions</span> unless reasoning is off. If you see that error, add <span class="mono">"reasoning_effort": "none"</span>, or call the <a href="#responses-api">Responses API</a> instead.</p>
-        </section>
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/responses</code></p>
+<p>OpenAI's newer request format, available for Yantra's chat models with the same routing and billing as chat completions.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt9-py" aria-controls="dxt9-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt9-js" aria-controls="dxt9-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt9-curl" aria-controls="dxt9-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt9-py-p" aria-labelledby="dxt9-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
 
-        <section class="dx-sec" id="responses-api">
-          <h2>Responses API and JSON output</h2>
-          <p><span class="mono">POST /v1/responses</span> is OpenAI's newer API. Yantra supports it for every chat model, with the same routing, failover and ₹ billing as <span class="mono">/v1/chat/completions</span>. The OpenAI SDK works as usual: <span class="mono">client.responses.create(...)</span>.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">from openai import OpenAI
-
-client = OpenAI(base_url="https://api.aitklabs.in/v1", api_key="yk_live_xxxxxxxxxxxx")
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
 
 resp = client.responses.create(
-    model="openai/gpt-4o-mini",
-    instructions="Answer in one short sentence.",
-    input="Why is the sky blue?",
+    model=<span class="t-s">"openai/gpt-4o-mini"</span>,
+    instructions=<span class="t-s">"Answer in one short sentence."</span>,
+    input=<span class="t-s">"Why is the sky blue?"</span>,
 )
-print(resp.output_text)</pre></div>
-          <ul class="dx-list">
-            <li>Supported: text and image <span class="mono">input</span>, <span class="mono">instructions</span>, function tools, <span class="mono">tool_choice</span>, <span class="mono">max_output_tokens</span>, <span class="mono">temperature</span>, <span class="mono">reasoning.effort</span>, <span class="mono">text.format</span> and streaming.</li>
-            <li>Tool calls come back as <span class="mono">function_call</span> items. Send the result back as a <span class="mono">function_call_output</span> item with the same <span class="mono">call_id</span>.</li>
-            <li>Not supported: <span class="mono">previous_response_id</span> (Yantra does not store responses, so send the whole conversation in <span class="mono">input</span>) and built-in tools such as web search and file search. These return a clear <span class="mono">400</span>.</li>
-          </ul>
-          <h3 style="margin:26px 0 12px;font-size:17px">JSON output</h3>
-          <p>Ask for valid JSON with <span class="mono">response_format</span> on chat completions, or <span class="mono">text.format</span> on the Responses API.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
-  "model": "openai/gpt-4o-mini",
-  "messages": [{"role": "user", "content": "Give me a city and its country."}],
-  "response_format": {
-    "type": "json_schema",
-    "json_schema": {
-      "name": "place",
-      "schema": {"type": "object", "properties": {"city": {"type": "string"}, "country": {"type": "string"}}, "required": ["city", "country"]}
-    }
-  }
-}</pre></div>
-          <p class="dx-note">OpenAI-style models enforce the format themselves. Claude has no such switch, so Yantra asks it for JSON in the instructions, which works well but is not a hard guarantee. Gemini models ignore <span class="mono">response_format</span>.</p>
-        </section>
+<span class="t-k">print</span>(resp.output_text)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt9-js-p" aria-labelledby="dxt9-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
 
-        <div class="dx-divider"><span>Integrations</span></div>
-        <section class="dx-sec" id="opencode">
-          <h2>Use with OpenCode</h2>
-          <p>OpenCode is an open-source coding agent for your terminal. It can talk to any OpenAI-compatible endpoint, so Yantra works as a provider. You can use Claude, GPT, Grok, DeepSeek and the other models in the same OpenCode session, and pay in ₹ with UPI.</p>
-          <ol class="dx-steps">
-            <li><b>Set your key.</b> Put your Yantra key in an environment variable: <span class="mono">export YANTRA_API_KEY=yk_live_xxxxxxxxxxxx</span></li>
-            <li><b>Add the provider.</b> Save the config below as <span class="mono">opencode.json</span> in your project folder, or as <span class="mono">~/.config/opencode/opencode.json</span> to use it everywhere.</li>
-            <li><b>Pick a model.</b> Run <span class="mono">opencode</span>, type <span class="mono">/models</span> and choose a Yantra model.</li>
-          </ol>
-          <div class="dx-tabset">
-            <div class="dx-tabs" role="tablist" aria-label="OpenCode config format">
-              <button class="dx-tab on" role="tab" data-tab="oc1">opencode.json</button>
-              <button class="dx-tab" role="tab" data-tab="oc2">Newer versions</button>
-            </div>
-            <div class="dx-pane on" data-pane="oc1"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "yantra": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Yantra AI",
-      "options": {
-        "baseURL": "https://api.aitklabs.in/v1",
-        "apiKey": "{env:YANTRA_API_KEY}"
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.responses.create({
+  model: <span class="t-s">"openai/gpt-4o-mini"</span>,
+  instructions: <span class="t-s">"Answer in one short sentence."</span>,
+  input: <span class="t-s">"Why is the sky blue?"</span>,
+});
+console.log(resp.output_text);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt9-curl-p" aria-labelledby="dxt9-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/responses \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+    <span class="t-p">"instructions"</span>: <span class="t-s">"Answer in one short sentence."</span>,
+    <span class="t-p">"input"</span>: <span class="t-s">"Why is the sky blue?"</span>
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response (shortened)</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"id"</span>: <span class="t-s">"resp_eb0085dcc4c8d6468b114dd5"</span>,
+  <span class="t-p">"object"</span>: <span class="t-s">"response"</span>,
+  <span class="t-p">"status"</span>: <span class="t-s">"completed"</span>,
+  <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+  <span class="t-p">"output"</span>: [{
+    <span class="t-p">"type"</span>: <span class="t-s">"message"</span>,
+    <span class="t-p">"role"</span>: <span class="t-s">"assistant"</span>,
+    <span class="t-p">"content"</span>: [{ <span class="t-p">"type"</span>: <span class="t-s">"output_text"</span>, <span class="t-p">"text"</span>: <span class="t-s">"…"</span>, <span class="t-p">"annotations"</span>: [] }]
+  }],
+  <span class="t-p">"usage"</span>: { <span class="t-p">"input_tokens"</span>: <span class="t-n">12</span>, <span class="t-p">"output_tokens"</span>: <span class="t-n">9</span>, <span class="t-p">"total_tokens"</span>: <span class="t-n">21</span> }
+}</code></pre></div>
+<ul class="dx-list">
+<li><b>Supported:</b> <code>input</code>, <code>instructions</code>, function tools, <code>tool_choice</code>, <code>max_output_tokens</code>, <code>temperature</code>, <code>reasoning.effort</code>, <code>text.format</code> and streaming.</li>
+<li>Tool calls come back as <code>function_call</code> items. Return results as <code>function_call_output</code> items with the same <code>call_id</code>.</li>
+<li><b>Not supported:</b> <code>previous_response_id</code>, <code>conversation</code>, <code>background</code> and built-in tools such as web search. These return <code>400</code>.</li>
+<li>Image input follows the <a href="#chat-images">same limits as chat</a>.</li>
+</ul>
+<h3 id="json-output">JSON output<a class="dx-anchor" href="#json-output" aria-label="Link to JSON output">#</a></h3>
+<p>Use <code>response_format</code> with chat completions, or <code>text.format</code> with the Responses API.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt10-py" aria-controls="dxt10-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt10-js" aria-controls="dxt10-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt10-curl" aria-controls="dxt10-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt10-py-p" aria-labelledby="dxt10-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="t-s">"openai/gpt-4o-mini"</span>,
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Give me a city and its country."</span>}],
+    response_format={<span class="t-s">"type"</span>: <span class="t-s">"json_schema"</span>, <span class="t-s">"json_schema"</span>: {
+        <span class="t-s">"name"</span>: <span class="t-s">"place"</span>,
+        <span class="t-s">"schema"</span>: {
+            <span class="t-s">"type"</span>: <span class="t-s">"object"</span>,
+            <span class="t-s">"properties"</span>: {<span class="t-s">"city"</span>: {<span class="t-s">"type"</span>: <span class="t-s">"string"</span>}, <span class="t-s">"country"</span>: {<span class="t-s">"type"</span>: <span class="t-s">"string"</span>}},
+            <span class="t-s">"required"</span>: [<span class="t-s">"city"</span>, <span class="t-s">"country"</span>],
+        },
+    }},
+)
+<span class="t-k">print</span>(resp.choices[<span class="t-n">0</span>].message.content)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt10-js-p" aria-labelledby="dxt10-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"openai/gpt-4o-mini"</span>,
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Give me a city and its country."</span> }],
+  response_format: { type: <span class="t-s">"json_schema"</span>, json_schema: {
+    name: <span class="t-s">"place"</span>,
+    schema: {
+      type: <span class="t-s">"object"</span>,
+      properties: { city: { type: <span class="t-s">"string"</span> }, country: { type: <span class="t-s">"string"</span> } },
+      required: [<span class="t-s">"city"</span>, <span class="t-s">"country"</span>],
+    },
+  } },
+});
+console.log(JSON.parse(resp.choices[<span class="t-n">0</span>].message.content));</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt10-curl-p" aria-labelledby="dxt10-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/gpt-4o-mini"</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Give me a city and its country."</span>}],
+    <span class="t-p">"response_format"</span>: {<span class="t-p">"type"</span>: <span class="t-s">"json_schema"</span>, <span class="t-p">"json_schema"</span>: {<span class="t-p">"name"</span>: <span class="t-s">"place"</span>, <span class="t-p">"schema"</span>: {
+      <span class="t-p">"type"</span>: <span class="t-s">"object"</span>,
+      <span class="t-p">"properties"</span>: {<span class="t-p">"city"</span>: {<span class="t-p">"type"</span>: <span class="t-s">"string"</span>}, <span class="t-p">"country"</span>: {<span class="t-p">"type"</span>: <span class="t-s">"string"</span>}},
+      <span class="t-p">"required"</span>: [<span class="t-s">"city"</span>, <span class="t-s">"country"</span>]
+    }}}
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-note ">OpenAI models enforce the schema themselves. Claude is only instructed to reply in JSON, which is not a guarantee, and Gemini models ignore <code>response_format</code>. Always parse defensively.</div>
+
+</section>
+<section class="dx-sec " id="messages-api"><h2>Messages API (Anthropic format)<a class="dx-anchor" href="#messages-api" aria-label="Link to Messages API (Anthropic format)">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/messages</code></p>
+<p>Use this with the Anthropic SDKs and with Claude Code.</p>
+<div class="dx-note warn">For Anthropic tools the base URL is <code>https://api.aitklabs.in</code> <b>without</b> <code>/v1</code>. The SDK adds it.</div>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt11-py" aria-controls="dxt11-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt11-js" aria-controls="dxt11-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt11-curl" aria-controls="dxt11-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt11-py-p" aria-labelledby="dxt11-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> anthropic <span class="t-k">import</span> Anthropic
+
+client = Anthropic(base_url=<span class="t-s">"https://api.aitklabs.in"</span>, api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>)
+
+msg = client.messages.create(
+    model=<span class="t-s">"anthropic/claude-sonnet-5-5"</span>,
+    max_tokens=<span class="t-n">512</span>,
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Hello!"</span>}],
+)
+<span class="t-k">print</span>(msg.content[<span class="t-n">0</span>].text)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt11-js-p" aria-labelledby="dxt11-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> Anthropic <span class="t-k">from</span> <span class="t-s">"@anthropic-ai/sdk"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> Anthropic({ baseURL: <span class="t-s">"https://api.aitklabs.in"</span>, apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span> });
+
+<span class="t-k">const</span> msg = <span class="t-k">await</span> client.messages.create({
+  model: <span class="t-s">"anthropic/claude-sonnet-5-5"</span>,
+  max_tokens: <span class="t-n">512</span>,
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Hello!"</span> }],
+});
+console.log(msg.content[<span class="t-n">0</span>].text);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt11-curl-p" aria-labelledby="dxt11-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/messages \
+  <span class="t-p">-H</span> <span class="t-s">"x-api-key: yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"content-type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"anthropic/claude-sonnet-5-5"</span>,
+    <span class="t-p">"max_tokens"</span>: <span class="t-n">512</span>,
+    <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hello!"</span>}]
+  }<span class="t-s">'</span></code></pre></div></div>
+<ul class="dx-list">
+<li><code>model</code> and <code>max_tokens</code> are required. <code>system</code>, custom tools, <code>tool_choice</code> and streaming work.</li>
+<li>Document blocks are not accepted. Image blocks do not reach Claude models yet, as described under <a href="#chat-images">Sending images</a>.</li>
+<li>Errors use Anthropic's shape, with an extra <code>yantra_code</code>.</li>
+<li><code>POST /v1/messages/count_tokens</code> returns an <b>estimate</b> of input tokens.</li>
+</ul>
+<h3 id="claude-code">Claude Code<a class="dx-anchor" href="#claude-code" aria-label="Link to Claude Code">#</a></h3>
+<p>Set these variables, then start <code>claude</code> in the same terminal. There is also a <a href="claude-code-india.html">step-by-step guide</a>.</p>
+<div class="dx-code "><div class="dx-bar"><span class="dx-label">Terminal</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code><span class="t-k">export</span> ANTHROPIC_BASE_URL=https://api.aitklabs.in
+<span class="t-k">export</span> ANTHROPIC_API_KEY=yk_live_xxxxxxxxxxxx
+<span class="t-k">export</span> ANTHROPIC_MODEL=anthropic/claude-sonnet-5-5
+<span class="t-k">export</span> ANTHROPIC_SMALL_FAST_MODEL=anthropic/claude-haiku-5-5
+<span class="t-k">claude</span></code></pre></div>
+
+</section>
+<section class="dx-sec " id="images"><h2>Images<a class="dx-anchor" href="#images" aria-label="Link to Images">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/images/generations</code></p>
+<p>Create pictures from a prompt, in OpenAI's image format. You pay per image, and only when one is returned.</p>
+<a class="dx-try" href="playground.html#image">Try it in the Playground</a>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt12-py" aria-controls="dxt12-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt12-js" aria-controls="dxt12-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt12-curl" aria-controls="dxt12-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt12-py-p" aria-labelledby="dxt12-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">import</span> base64
+<span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.images.generate(
+    model=<span class="t-s">"black-forest-labs/flux-1-schnell"</span>,
+    prompt=<span class="t-s">"A diya on a rainy window, photo"</span>,
+    size=<span class="t-s">"1024x1024"</span>,
+    n=<span class="t-n">1</span>,
+)
+<span class="t-k">with</span> open(<span class="t-s">"diya.png"</span>, <span class="t-s">"wb"</span>) <span class="t-k">as</span> f:
+    f.write(base64.b64decode(resp.data[<span class="t-n">0</span>].b64_json))</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt12-js-p" aria-labelledby="dxt12-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> fs <span class="t-k">from</span> <span class="t-s">"node:fs"</span>;
+<span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.images.generate({
+  model: <span class="t-s">"black-forest-labs/flux-1-schnell"</span>,
+  prompt: <span class="t-s">"A diya on a rainy window, photo"</span>,
+  size: <span class="t-s">"1024x1024"</span>,
+  n: <span class="t-n">1</span>,
+});
+fs.writeFileSync(<span class="t-s">"diya.png"</span>, Buffer.<span class="t-k">from</span>(resp.data[<span class="t-n">0</span>].b64_json, <span class="t-s">"base64"</span>));</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt12-curl-p" aria-labelledby="dxt12-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/images/generations \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"black-forest-labs/flux-1-schnell"</span>,
+    <span class="t-p">"prompt"</span>: <span class="t-s">"A diya on a rainy window, photo"</span>,
+    <span class="t-p">"size"</span>: <span class="t-s">"1024x1024"</span>,
+    <span class="t-p">"n"</span>: <span class="t-n">1</span>
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">Image generation parameters</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>prompt</code></th><td data-l="Type">string</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">What to draw. Up to 4,000 characters.</td></tr><tr><th scope="row"><code>model</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">An id from <code>GET /v1/images/models</code>.</td></tr><tr><th scope="row"><code>size</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Width x height. Each side 256 to 2048 px, at most 2.4 million pixels in total. Default <code>1024x1024</code>.</td></tr><tr><th scope="row"><code>n</code></th><td data-l="Type">integer</td><td data-l="Required">No</td><td data-l="Description">1 to 4 images.</td></tr><tr><th scope="row"><code>response_format</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description"><code>b64_json</code> (default) or <code>url</code>. A URL works for 60 minutes.</td></tr></tbody></table></div>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"created"</span>: <span class="t-n">1798284481</span>,
+  <span class="t-p">"data"</span>: [{ <span class="t-p">"b64_json"</span>: <span class="t-s">"…"</span> }],
+  <span class="t-p">"yantra"</span>: { <span class="t-p">"model"</span>: <span class="t-s">"black-forest-labs/flux-1-schnell"</span>, <span class="t-p">"size"</span>: <span class="t-s">"1024x1024"</span>, <span class="t-p">"n"</span>: <span class="t-n">1</span>, <span class="t-p">"cost_paise"</span>: …, <span class="t-p">"balance_paise"</span>: … }
+}</code></pre></div>
+<h3 id="image-edits">Reference images<a class="dx-anchor" href="#image-edits" aria-label="Link to Reference images">#</a></h3>
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/images/edits</code></p>
+<p>Send pictures with your prompt to keep a character or product looking the same. <code>black-forest-labs/flux-2-pro</code> and <code>flux-2-max</code> support this. The list endpoint marks supporting models with <code>supports_reference_images: true</code>.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt13-py" aria-controls="dxt13-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt13-js" aria-controls="dxt13-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt13-curl" aria-controls="dxt13-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt13-py-p" aria-labelledby="dxt13-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">import</span> base64
+<span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.images.edit(
+    model=<span class="t-s">"black-forest-labs/flux-2-pro"</span>,
+    image=[open(<span class="t-s">"character.png"</span>, <span class="t-s">"rb"</span>), open(<span class="t-s">"outfit.png"</span>, <span class="t-s">"rb"</span>)],
+    prompt=<span class="t-s">"The same girl riding a bicycle through a market, watercolor"</span>,
+)
+<span class="t-k">with</span> open(<span class="t-s">"market.png"</span>, <span class="t-s">"wb"</span>) <span class="t-k">as</span> f:
+    f.write(base64.b64decode(resp.data[<span class="t-n">0</span>].b64_json))</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt13-js-p" aria-labelledby="dxt13-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> fs <span class="t-k">from</span> <span class="t-s">"node:fs"</span>;
+<span class="t-k">import</span> OpenAI, { toFile } <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> image = <span class="t-k">await</span> Promise.all([<span class="t-s">"character.png"</span>, <span class="t-s">"outfit.png"</span>].map((name) =&gt;
+  toFile(fs.createReadStream(name), name, { type: <span class="t-s">"image/png"</span> })));
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.images.edit({
+  model: <span class="t-s">"black-forest-labs/flux-2-pro"</span>,
+  image,
+  prompt: <span class="t-s">"The same girl riding a bicycle through a market, watercolor"</span>,
+});
+fs.writeFileSync(<span class="t-s">"market.png"</span>, Buffer.<span class="t-k">from</span>(resp.data[<span class="t-n">0</span>].b64_json, <span class="t-s">"base64"</span>));</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt13-curl-p" aria-labelledby="dxt13-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/images/edits \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-F</span> model=black-forest-labs/flux-2-pro \
+  <span class="t-p">-F</span> prompt=<span class="t-s">"The same girl riding a bicycle through a market, watercolor"</span> \
+  <span class="t-p">-F</span> image=@character.png \
+  <span class="t-p">-F</span> image=@outfit.png</code></pre></div></div>
+<ul class="dx-list">
+<li>Up to 4 references, each PNG, JPEG or WebP, up to 8 MB. Each adds a small amount to the price.</li>
+<li>JSON also works, with <code>"images": ["&lt;base64&gt;"]</code> or data URLs, up to about 3 MB in total.</li>
+<li>Image URLs are not downloaded. Upload the file or send base64.</li>
+<li><code>/v1/images/generations</code> does not accept reference images.</li>
+</ul>
+
+</section>
+<section class="dx-sec " id="speech"><h2>Text to speech<a class="dx-anchor" href="#speech" aria-label="Link to Text to speech">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/audio/speech</code></p>
+<p>Turn text into audio. The response is the audio file itself. You pay by the number of characters.</p>
+<a class="dx-try" href="playground.html#speech">Try it in the Playground</a>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt14-py" aria-controls="dxt14-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt14-js" aria-controls="dxt14-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt14-curl" aria-controls="dxt14-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt14-py-p" aria-labelledby="dxt14-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+<span class="t-k">with</span> client.audio.speech.with_streaming_response.create(
+    model=<span class="t-s">"elevenlabs/flash-v2.5"</span>,
+    voice=<span class="t-s">"rachel"</span>,
+    input=<span class="t-s">"Namaste! Welcome to Yantra."</span>,
+) <span class="t-k">as</span> resp:
+    resp.stream_to_file(<span class="t-s">"hello.mp3"</span>)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt14-js-p" aria-labelledby="dxt14-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> fs <span class="t-k">from</span> <span class="t-s">"node:fs"</span>;
+<span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.audio.speech.create({
+  model: <span class="t-s">"elevenlabs/flash-v2.5"</span>,
+  voice: <span class="t-s">"rachel"</span>,
+  input: <span class="t-s">"Namaste! Welcome to Yantra."</span>,
+});
+fs.writeFileSync(<span class="t-s">"hello.mp3"</span>, Buffer.<span class="t-k">from</span>(<span class="t-k">await</span> resp.arrayBuffer()));</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt14-curl-p" aria-labelledby="dxt14-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/audio/speech \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"elevenlabs/flash-v2.5"</span>,
+    <span class="t-p">"voice"</span>: <span class="t-s">"rachel"</span>,
+    <span class="t-p">"input"</span>: <span class="t-s">"Namaste! Welcome to Yantra."</span>
+  }<span class="t-s">'</span> \
+  <span class="t-p">--output</span> hello.mp3</code></pre></div></div>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">Speech parameters</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>input</code></th><td data-l="Type">string</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">The text to speak. Up to 5,000 characters.</td></tr><tr><th scope="row"><code>model</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Default <code>elevenlabs/flash-v2.5</code>.</td></tr><tr><th scope="row"><code>voice</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">A voice that belongs to the model.</td></tr><tr><th scope="row"><code>speed</code></th><td data-l="Type">number</td><td data-l="Required">No</td><td data-l="Description">0.7 to 1.2.</td></tr><tr><th scope="row"><code>response_format</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description"><code>mp3</code>. Gemini voices return <code>wav</code>.</td></tr><tr><th scope="row"><code>instructions</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Tone and pace, for OpenAI voices.</td></tr></tbody></table></div>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Speech models and voices</caption><thead><tr><th scope="col">Model</th><th scope="col">Example voices</th></tr></thead><tbody><tr><td data-l="Model"><code>elevenlabs/flash-v2.5</code></td><td data-l="Example voices"><code>rachel</code> <code>adam</code> <code>bella</code></td></tr><tr><td data-l="Model"><code>openai/gpt-4o-mini-tts</code></td><td data-l="Example voices"><code>alloy</code> <code>nova</code> <code>onyx</code> <code>shimmer</code></td></tr><tr><td data-l="Model"><code>xai/grok-tts</code></td><td data-l="Example voices"><code>ara</code> <code>eve</code> <code>leo</code> <code>rex</code> <code>sal</code></td></tr><tr><td data-l="Model"><code>gemini/flash-tts</code></td><td data-l="Example voices"><code>Kore</code> <code>Puck</code> <code>Zephyr</code></td></tr></tbody></table></div>
+<p><code>GET /v1/audio/models</code> lists the models and voices that are live now.</p>
+
+</section>
+<section class="dx-sec " id="transcription"><h2>Speech to text<a class="dx-anchor" href="#transcription" aria-label="Link to Speech to text">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/audio/transcriptions</code></p>
+<p>Upload a recording and get the text. You pay for the length of the audio.</p>
+<a class="dx-try" href="playground.html#stt">Try it in the Playground</a>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt15-py" aria-controls="dxt15-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt15-js" aria-controls="dxt15-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt15-curl" aria-controls="dxt15-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt15-py-p" aria-labelledby="dxt15-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+<span class="t-k">with</span> open(<span class="t-s">"meeting.mp3"</span>, <span class="t-s">"rb"</span>) <span class="t-k">as</span> audio:
+    result = client.audio.transcriptions.create(model=<span class="t-s">"openai/gpt-4o-mini-transcribe"</span>, file=audio)
+<span class="t-k">print</span>(result.text)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt15-js-p" aria-labelledby="dxt15-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> fs <span class="t-k">from</span> <span class="t-s">"node:fs"</span>;
+<span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> result = <span class="t-k">await</span> client.audio.transcriptions.create({
+  model: <span class="t-s">"openai/gpt-4o-mini-transcribe"</span>,
+  file: fs.createReadStream(<span class="t-s">"meeting.mp3"</span>),
+});
+console.log(result.text);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt15-curl-p" aria-labelledby="dxt15-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/audio/transcriptions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-F</span> model=openai/gpt-4o-mini-transcribe \
+  <span class="t-p">-F</span> file=@meeting.mp3</code></pre></div></div>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">Transcription parameters</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>file</code></th><td data-l="Type">file</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">The recording, up to 25 MB.</td></tr><tr><th scope="row"><code>model</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description"><code>openai/gpt-4o-mini-transcribe</code>, <code>openai/whisper-1</code> or <code>xai/grok-stt</code>.</td></tr><tr><th scope="row"><code>language</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Language of the audio, for example <code>hi</code> or <code>en</code>.</td></tr><tr><th scope="row"><code>prompt</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Names or terms to expect, up to 500 characters.</td></tr><tr><th scope="row"><code>response_format</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description"><code>json</code> (default), <code>text</code> or <code>verbose_json</code>.</td></tr></tbody></table></div>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{ <span class="t-p">"text"</span>: <span class="t-s">"…"</span> }</code></pre></div>
+<p><code>GET /v1/audio/transcription-models</code> lists live models and prices.</p>
+
+</section>
+<section class="dx-sec " id="video"><h2>Video<a class="dx-anchor" href="#video" aria-label="Link to Video">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/videos</code></p>
+<p>Video takes a while, so it has two steps: start a job, then check it until it finishes. You pay per second, only for a video that completes.</p>
+<a class="dx-try" href="playground.html#video">Try it in the Playground</a>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt16-py" aria-controls="dxt16-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt16-js" aria-controls="dxt16-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt16-curl" aria-controls="dxt16-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt16-py-p" aria-labelledby="dxt16-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">import</span> os, time, requests
+
+API = <span class="t-s">"https://api.aitklabs.in/v1"</span>
+AUTH = {<span class="t-s">"Authorization"</span>: <span class="t-s">"Bearer "</span> + os.environ[<span class="t-s">"YANTRA_API_KEY"</span>]}
+
+job = requests.post(<span class="t-s">f"{API}/videos"</span>, headers=AUTH, json={
+    <span class="t-s">"model"</span>: <span class="t-s">"xai/grok-imagine-video-1.5-lite"</span>,
+    <span class="t-s">"prompt"</span>: <span class="t-s">"A paper boat drifting down a rain-soaked street"</span>,
+    <span class="t-s">"duration"</span>: <span class="t-n">5</span>,
+    <span class="t-s">"resolution"</span>: <span class="t-s">"720p"</span>,
+}).json()
+<span class="t-k">if</span> <span class="t-s">"error"</span> <span class="t-k">in</span> job:
+    <span class="t-k">raise</span> SystemExit(job[<span class="t-s">"error"</span>][<span class="t-s">"message"</span>])
+
+<span class="t-k">while</span> job[<span class="t-s">"status"</span>] <span class="t-k">in</span> (<span class="t-s">"queued"</span>, <span class="t-s">"in_progress"</span>):
+    time.sleep(<span class="t-n">5</span>)
+    job = requests.get(<span class="t-s">f"{API}/videos/{job['id']}"</span>, headers=AUTH).json()
+
+<span class="t-k">print</span>(job.get(<span class="t-s">"url"</span>) <span class="t-k">or</span> job[<span class="t-s">"error"</span>][<span class="t-s">"message"</span>])</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt16-js-p" aria-labelledby="dxt16-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">const</span> API = <span class="t-s">"https://api.aitklabs.in/v1"</span>;
+<span class="t-k">const</span> headers = {
+  Authorization: <span class="t-s">`Bearer ${process.env.YANTRA_API_KEY}`</span>,
+  <span class="t-s">"Content-Type"</span>: <span class="t-s">"application/json"</span>,
+};
+
+<span class="t-k">let</span> job = <span class="t-k">await</span> (<span class="t-k">await</span> fetch(<span class="t-s">`${API}/videos`</span>, {
+  method: <span class="t-s">"POST"</span>,
+  headers,
+  body: JSON.stringify({
+    model: <span class="t-s">"xai/grok-imagine-video-1.5-lite"</span>,
+    prompt: <span class="t-s">"A paper boat drifting down a rain-soaked street"</span>,
+    duration: <span class="t-n">5</span>,
+    resolution: <span class="t-s">"720p"</span>,
+  }),
+})).json();
+<span class="t-k">if</span> (!job.id) <span class="t-k">throw</span> <span class="t-k">new</span> Error(job.error.message);
+
+<span class="t-k">while</span> (job.status === <span class="t-s">"queued"</span> || job.status === <span class="t-s">"in_progress"</span>) {
+  <span class="t-k">await</span> <span class="t-k">new</span> Promise((done) =&gt; setTimeout(done, <span class="t-n">5000</span>));
+  job = <span class="t-k">await</span> (<span class="t-k">await</span> fetch(<span class="t-s">`${API}/videos/${job.id}`</span>, { headers })).json();
+}
+console.log(job.url || job.error.message);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt16-curl-p" aria-labelledby="dxt16-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-c"># 1. Start the job. It returns {"id": "vid_…", "status": "queued", …}</span>
+<span class="t-k">curl</span> https://api.aitklabs.in/v1/videos \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{<span class="t-p">"model"</span>: <span class="t-s">"xai/grok-imagine-video-1.5-lite"</span>, <span class="t-p">"prompt"</span>: <span class="t-s">"A paper boat drifting down a rain-soaked street"</span>, <span class="t-p">"duration"</span>: <span class="t-n">5</span>, <span class="t-p">"resolution"</span>: <span class="t-s">"720p"</span>}<span class="t-s">'</span>
+
+<span class="t-c"># 2. Repeat every few seconds until "status" is "completed", then download "url"</span>
+<span class="t-k">curl</span> https://api.aitklabs.in/v1/videos/vid_xxxxxxxx \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span></code></pre></div></div>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">Video parameters</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>prompt</code></th><td data-l="Type">string</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">What should happen in the clip. Up to 2,000 characters.</td></tr><tr><th scope="row"><code>model</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Default <code>xai/grok-imagine-video-1.5-lite</code>.</td></tr><tr><th scope="row"><code>duration</code></th><td data-l="Type">integer</td><td data-l="Required">No</td><td data-l="Description">Whole seconds, 1 to 10. Some models accept only fixed lengths.</td></tr><tr><th scope="row"><code>resolution</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Default <code>720p</code>. Choices depend on the model.</td></tr><tr><th scope="row"><code>aspect_ratio</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Default <code>16:9</code>. Choices depend on the model.</td></tr></tbody></table></div>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Video model resolutions</caption><thead><tr><th scope="col">Model</th><th scope="col">Resolutions</th></tr></thead><tbody><tr><td data-l="Model"><code>xai/grok-imagine-video-1.5-lite</code></td><td data-l="Resolutions">480p, 720p, 1080p</td></tr><tr><td data-l="Model"><code>xai/grok-imagine-video</code></td><td data-l="Resolutions">480p, 720p</td></tr><tr><td data-l="Model"><code>xai/grok-imagine-video-1.5</code></td><td data-l="Resolutions">480p, 720p, 1080p</td></tr></tbody></table></div>
+<p><code>GET /v1/videos/models</code> lists every live model with its lengths, resolutions, aspect ratios and price per second.</p>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Finished job</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"id"</span>: <span class="t-s">"vid_…"</span>,
+  <span class="t-p">"object"</span>: <span class="t-s">"video"</span>,
+  <span class="t-p">"status"</span>: <span class="t-s">"completed"</span>,
+  <span class="t-p">"model"</span>: <span class="t-s">"xai/grok-imagine-video-1.5-lite"</span>,
+  <span class="t-p">"resolution"</span>: <span class="t-s">"720p"</span>,
+  <span class="t-p">"duration"</span>: <span class="t-n">5</span>,
+  <span class="t-p">"url"</span>: <span class="t-s">"https://…"</span>,
+  <span class="t-p">"cost_paise"</span>: …
+}</code></pre></div>
+<ul class="dx-list">
+<li>Status is <code>queued</code>, <code>in_progress</code>, <code>completed</code> or <code>failed</code>. Failed and timed-out jobs cost nothing.</li>
+<li>The link is temporary. Download the file soon. Job records are dropped after 6 hours.</li>
+<li>Each account can run 2 videos at a time.</li>
+</ul>
+
+</section>
+<section class="dx-sec " id="embeddings"><h2>Embeddings<a class="dx-anchor" href="#embeddings" aria-label="Link to Embeddings">#</a></h2>
+
+<p class="dx-ep"><span class="m m-post">POST</span><code>/v1/embeddings</code></p>
+<p>Turn text into vectors for search, recommendations and retrieval (RAG). You pay for input tokens.</p>
+<a class="dx-try" href="playground.html#emb">Try it in the Playground</a>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt17-py" aria-controls="dxt17-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt17-js" aria-controls="dxt17-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt17-curl" aria-controls="dxt17-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt17-py-p" aria-labelledby="dxt17-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+resp = client.embeddings.create(
+    model=<span class="t-s">"openai/text-embedding-3-small"</span>,
+    input=[<span class="t-s">"First text"</span>, <span class="t-s">"Second text"</span>],
+)
+<span class="t-k">print</span>(len(resp.data[<span class="t-n">0</span>].embedding))</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt17-js-p" aria-labelledby="dxt17-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.embeddings.create({
+  model: <span class="t-s">"openai/text-embedding-3-small"</span>,
+  input: [<span class="t-s">"First text"</span>, <span class="t-s">"Second text"</span>],
+});
+console.log(resp.data[<span class="t-n">0</span>].embedding.length);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt17-curl-p" aria-labelledby="dxt17-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> https://api.aitklabs.in/v1/embeddings \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{
+    <span class="t-p">"model"</span>: <span class="t-s">"openai/text-embedding-3-small"</span>,
+    <span class="t-p">"input"</span>: [<span class="t-s">"First text"</span>, <span class="t-s">"Second text"</span>]
+  }<span class="t-s">'</span></code></pre></div></div>
+<div class="dx-tw"><table class="dx-params"><caption class="dx-sr">Embedding parameters</caption><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>input</code></th><td data-l="Type">string or string[]</td><td data-l="Required"><b class=dx-req>Yes</b></td><td data-l="Description">Text to embed. Up to 256 non-empty strings.</td></tr><tr><th scope="row"><code>model</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description">Default <code>openai/text-embedding-3-small</code>.</td></tr><tr><th scope="row"><code>dimensions</code></th><td data-l="Type">integer</td><td data-l="Required">No</td><td data-l="Description">Shorter vectors, on OpenAI and Gemini models.</td></tr><tr><th scope="row"><code>encoding_format</code></th><td data-l="Type">string</td><td data-l="Required">No</td><td data-l="Description"><code>float</code> or <code>base64</code>.</td></tr></tbody></table></div>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Response</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"object"</span>: <span class="t-s">"list"</span>,
+  <span class="t-p">"data"</span>: [
+    { <span class="t-p">"object"</span>: <span class="t-s">"embedding"</span>, <span class="t-p">"index"</span>: <span class="t-n">0</span>, <span class="t-p">"embedding"</span>: [<span class="t-n">0.0123</span>, -0.0456, …] },
+    { <span class="t-p">"object"</span>: <span class="t-s">"embedding"</span>, <span class="t-p">"index"</span>: <span class="t-n">1</span>, <span class="t-p">"embedding"</span>: [<span class="t-n">0.0311</span>, <span class="t-n">0.0042</span>, …] }
+  ],
+  <span class="t-p">"model"</span>: <span class="t-s">"openai/text-embedding-3-small"</span>,
+  <span class="t-p">"usage"</span>: { <span class="t-p">"prompt_tokens"</span>: <span class="t-n">6</span>, <span class="t-p">"total_tokens"</span>: <span class="t-n">6</span> }
+}</code></pre></div>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Embedding models</caption><thead><tr><th scope="col">Model</th><th scope="col">Dimensions</th></tr></thead><tbody><tr><td data-l="Model"><code>openai/text-embedding-3-small</code></td><td data-l="Dimensions">1536</td></tr><tr><td data-l="Model"><code>openai/text-embedding-3-large</code></td><td data-l="Dimensions">3072</td></tr><tr><td data-l="Model"><code>gemini/gemini-embedding-001</code></td><td data-l="Dimensions">3072</td></tr><tr><td data-l="Model"><code>mistral/mistral-embed</code></td><td data-l="Dimensions">1024</td></tr></tbody></table></div>
+<p><code>GET /v1/embeddings/models</code> lists live models and prices.</p>
+
+</section>
+<section class="dx-sec " id="headers"><h2>Response headers<a class="dx-anchor" href="#headers" aria-label="Link to Response headers">#</a></h2>
+
+<p>Non-streaming chat replies carry these headers. Media endpoints send the cost and balance pair.</p>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Response headers</caption><thead><tr><th scope="col">Header</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Header"><code>x-yantra-routed-to</code></td><td data-l="Meaning">Model that answered.</td></tr><tr><td data-l="Header"><code>x-yantra-provider</code></td><td data-l="Meaning">Provider that served it.</td></tr><tr><td data-l="Header"><code>x-yantra-cost-paise</code></td><td data-l="Meaning">Cost of this request, in paise.</td></tr><tr><td data-l="Header"><code>x-yantra-balance-paise</code></td><td data-l="Meaning">Wallet balance left, in paise.</td></tr><tr><td data-l="Header"><code>x-yantra-latency-ms</code></td><td data-l="Meaning">Total time inside Yantra, provider included.</td></tr><tr><td data-l="Header"><code>x-yantra-upstream-ms</code></td><td data-l="Meaning">Time spent in the provider.</td></tr><tr><td data-l="Header"><code>x-yantra-attempts</code></td><td data-l="Meaning">How many providers were tried.</td></tr><tr><td data-l="Header"><code>x-yantra-fell-back</code></td><td data-l="Meaning"><code>1</code> when a different model answered. Absent otherwise.</td></tr><tr><td data-l="Header"><code>x-yantra-via-mirror</code></td><td data-l="Meaning"><code>1</code> when another host of the same model answered.</td></tr><tr><td data-l="Header"><code>x-yantra-max-tokens-clamped</code></td><td data-l="Meaning">Your wallet balance lowered <code>max_tokens</code> to this value.</td></tr><tr><td data-l="Header"><code>x-yantra-free-remaining</code></td><td data-l="Meaning">Requests left today, on free models.</td></tr><tr><td data-l="Header"><code>X-RateLimit-Limit</code> <code>X-RateLimit-Remaining</code></td><td data-l="Meaning">Your <a href='#rate-limits'>rate limit</a> and what is left of it.</td></tr></tbody></table></div>
+
+</section>
+<section class="dx-sec " id="errors"><h2>Errors<a class="dx-anchor" href="#errors" aria-label="Link to Errors">#</a></h2>
+
+<p>Errors use HTTP status codes and a small JSON body. A failed request is not charged.</p>
+<div class="dx-code dx-resp"><div class="dx-bar"><span class="dx-label">Error body</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>{
+  <span class="t-p">"error"</span>: {
+    <span class="t-p">"type"</span>: <span class="t-s">"model_not_found"</span>,
+    <span class="t-p">"message"</span>: <span class="t-s">"Unknown model \"nope/x\". See GET /v1/models, or use \"auto\"."</span>
+  }
+}</code></pre></div>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Error codes</caption><thead><tr><th scope="col">Status</th><th scope="col">Common type</th><th scope="col">What to do</th></tr></thead><tbody><tr><td data-l="Status"><code>400</code></td><td data-l="Common type"><code>invalid_request</code> <code>model_not_found</code> <code>tools_not_supported</code> <code>no_matching_provider</code></td><td data-l="What to do">Fix the request. The message says which field or model.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Common type"><code>missing_api_key</code> <code>invalid_api_key</code></td><td data-l="What to do">Check the <a href='#authentication'>key</a>.</td></tr><tr><td data-l="Status"><code>402</code></td><td data-l="Common type"><code>insufficient_credits</code> <code>key_restricted</code></td><td data-l="What to do">Top up in the <a href='dashboard.html'>dashboard</a>, or raise the key's limit.</td></tr><tr><td data-l="Status"><code>403</code></td><td data-l="Common type"><code>key_restricted</code></td><td data-l="What to do">Use a model this key allows.</td></tr><tr><td data-l="Status"><code>404</code></td><td data-l="Common type"></td><td data-l="What to do">Wrong path, an expired video job, or an unknown model on <code>/v1/messages</code>.</td></tr><tr><td data-l="Status"><code>413</code></td><td data-l="Common type"><code>invalid_request</code> <code>file_too_large</code></td><td data-l="What to do">Send a smaller body (4 MB for JSON, 25 MB for audio).</td></tr><tr><td data-l="Status"><code>429</code></td><td data-l="Common type"><code>rate_limited</code> <code>free_limit_reached</code> <code>daily_limit</code></td><td data-l="What to do">Wait, then retry. See <a href='#rate-limits'>rate limits</a>.</td></tr><tr><td data-l="Status"><code>502</code> <code>503</code></td><td data-l="Common type"></td><td data-l="What to do">The provider failed. Retry after a short wait or pick another model.</td></tr></tbody></table></div>
+<h3 id="handling-errors">Handle errors in code<a class="dx-anchor" href="#handling-errors" aria-label="Link to Handle errors in code">#</a></h3>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt18-py" aria-controls="dxt18-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt18-js" aria-controls="dxt18-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt18-curl" aria-controls="dxt18-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt18-py-p" aria-labelledby="dxt18-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">import</span> openai
+<span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+)
+
+<span class="t-k">try</span>:
+    resp = client.chat.completions.create(
+        model=<span class="t-s">"auto:cheap"</span>,
+        messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Hi"</span>}],
+    )
+    <span class="t-k">print</span>(resp.choices[<span class="t-n">0</span>].message.content)
+<span class="t-k">except</span> openai.APIStatusError <span class="t-k">as</span> e:
+    <span class="t-k">print</span>(e.status_code, e.body)
+<span class="t-k">except</span> openai.APIConnectionError:
+    <span class="t-k">print</span>(<span class="t-s">"Could not reach the API"</span>)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt18-js-p" aria-labelledby="dxt18-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+});
+
+<span class="t-k">try</span> {
+  <span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+    model: <span class="t-s">"auto:cheap"</span>,
+    messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Hi"</span> }],
+  });
+  console.log(resp.choices[<span class="t-n">0</span>].message.content);
+} <span class="t-k">catch</span> (err) {
+  <span class="t-k">if</span> (err instanceof OpenAI.APIError) console.log(err.status, err.message);
+  <span class="t-k">else</span> <span class="t-k">throw</span> err;
+}</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt18-curl-p" aria-labelledby="dxt18-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> <span class="t-p">-i</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{<span class="t-p">"model"</span>: <span class="t-s">"auto:cheap"</span>, <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hi"</span>}]}<span class="t-s">'</span></code></pre></div></div>
+
+</section>
+<section class="dx-sec " id="rate-limits"><h2>Rate limits<a class="dx-anchor" href="#rate-limits" aria-label="Link to Rate limits">#</a></h2>
+
+<p>The API allows <b>240 requests per minute per IP address</b>, counted across all <code>/v1</code> paths, including video status checks. Over that you get <code>429 rate_limited</code> with a <code>Retry-After</code> header.</p>
+<p>Both OpenAI SDKs retry a 429 automatically. You can allow more attempts.</p>
+<div class="dx-code dx-tabset" data-group="lang"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="Code language"><button type="button" role="tab" id="dxt19-py" aria-controls="dxt19-py-p" aria-selected="true" tabindex="0" data-k="py">Python</button><button type="button" role="tab" id="dxt19-js" aria-controls="dxt19-js-p" aria-selected="false" tabindex="-1" data-k="js">JavaScript</button><button type="button" role="tab" id="dxt19-curl" aria-controls="dxt19-curl-p" aria-selected="false" tabindex="-1" data-k="curl">cURL</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt19-py-p" aria-labelledby="dxt19-py" data-k="py"><p class="dx-nojs">Python</p><pre tabindex="0"><code><span class="t-k">from</span> openai <span class="t-k">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="t-s">"https://api.aitklabs.in/v1"</span>,
+    api_key=<span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+    max_retries=<span class="t-n">5</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="t-s">"auto:cheap"</span>,
+    messages=[{<span class="t-s">"role"</span>: <span class="t-s">"user"</span>, <span class="t-s">"content"</span>: <span class="t-s">"Hi"</span>}],
+)
+<span class="t-k">print</span>(resp.choices[<span class="t-n">0</span>].message.content)</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt19-js-p" aria-labelledby="dxt19-js" data-k="js"><p class="dx-nojs">JavaScript</p><pre tabindex="0"><code><span class="t-k">import</span> OpenAI <span class="t-k">from</span> <span class="t-s">"openai"</span>;
+
+<span class="t-k">const</span> client = <span class="t-k">new</span> OpenAI({
+  baseURL: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+  apiKey: <span class="t-s">"yk_live_xxxxxxxxxxxx"</span>,
+  maxRetries: <span class="t-n">5</span>,
+});
+
+<span class="t-k">const</span> resp = <span class="t-k">await</span> client.chat.completions.create({
+  model: <span class="t-s">"auto:cheap"</span>,
+  messages: [{ role: <span class="t-s">"user"</span>, content: <span class="t-s">"Hi"</span> }],
+});
+console.log(resp.choices[<span class="t-n">0</span>].message.content);</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt19-curl-p" aria-labelledby="dxt19-curl" data-k="curl"><p class="dx-nojs">cURL</p><pre tabindex="0"><code><span class="t-k">curl</span> <span class="t-p">--retry</span> <span class="t-n">5</span> https://api.aitklabs.in/v1/chat/completions \
+  <span class="t-p">-H</span> <span class="t-s">"Authorization: Bearer yk_live_xxxxxxxxxxxx"</span> \
+  <span class="t-p">-H</span> <span class="t-s">"Content-Type: application/json"</span> \
+  <span class="t-p">-d</span> <span class="t-s">'</span>{<span class="t-p">"model"</span>: <span class="t-s">"auto:cheap"</span>, <span class="t-p">"messages"</span>: [{<span class="t-p">"role"</span>: <span class="t-s">"user"</span>, <span class="t-p">"content"</span>: <span class="t-s">"Hi"</span>}]}<span class="t-s">'</span></code></pre></div></div>
+<h3 id="daily-limits">Daily media limits<a class="dx-anchor" href="#daily-limits" aria-label="Link to Daily media limits">#</a></h3>
+<p>Media has its own limits per account. These are the current defaults.</p>
+<div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Daily media limits</caption><thead><tr><th scope="col">Service</th><th scope="col">Limit in 24 hours</th></tr></thead><tbody><tr><td data-l="Service">Images</td><td data-l="Limit in 24 hours">200 images</td></tr><tr><td data-l="Service">Text to speech</td><td data-l="Limit in 24 hours">100,000 characters</td></tr><tr><td data-l="Service">Speech to text</td><td data-l="Limit in 24 hours">4 hours of audio</td></tr><tr><td data-l="Service">Video</td><td data-l="Limit in 24 hours">120 seconds, and 2 jobs at a time</td></tr></tbody></table></div>
+
+</section>
+<section class="dx-sec " id="billing"><h2>Billing and credits<a class="dx-anchor" href="#billing" aria-label="Link to Billing and credits">#</a></h2>
+
+<p>Yantra is prepaid. You add rupees to a wallet with UPI, from ₹10, and each request draws from it. There is no subscription. Verify your email before your first top-up.</p>
+<ul class="dx-list">
+<li><b>Price:</b> each model has its own rate. See the <a href="models.html">Models page</a> for live prices, and <a href="llm-api-pricing-india.html">LLM API pricing in India</a> for context.</li>
+<li><b>Tokens:</b> input and output are priced separately, and each request is rounded up to a whole paisa.</li>
+<li><b>Holds:</b> before a request runs, its estimated maximum cost is set aside, then the real cost is charged and the rest released. If your balance cannot cover <code>max_tokens</code>, it is lowered and reported in <code>x-yantra-max-tokens-clamped</code>.</li>
+<li><b>Empty wallet:</b> requests return <code>402 insufficient_credits</code>. Your balance never goes negative.</li>
+<li><b>Failures:</b> a failed request is not charged.</li>
+<li><b>Fallback:</b> you pay for the model that answered.</li>
+<li><b>Free models:</b> they have a daily request cap.</li>
+<li><b>Refunds:</b> see the <a href="legal/refund.html">refund policy</a>.</li>
+</ul>
+<p>To see what you spent, read <code>yantra.cost_paise</code> in each reply or open your <a href="dashboard.html">dashboard</a>.</p>
+
+</section>
+<section class="dx-sec " id="opencode"><h2>OpenCode<a class="dx-anchor" href="#opencode" aria-label="Link to OpenCode">#</a></h2>
+
+<p>OpenCode is an open-source coding agent for the terminal. It can use any OpenAI-compatible endpoint.</p>
+<ol class="dx-steps">
+<li><b>Set your key:</b> <code>export YANTRA_API_KEY=yk_live_xxxxxxxxxxxx</code></li>
+<li><b>Add the provider:</b> save the config below as <code>opencode.json</code> in your project, or as <code>~/.config/opencode/opencode.json</code> to use it everywhere.</li>
+<li><b>Pick a model:</b> run <code>opencode</code>, type <code>/models</code> and choose a Yantra model.</li>
+</ol>
+<div class="dx-code dx-tabset" data-group="opencode"><div class="dx-bar"><div class="dx-tabs" role="tablist" aria-label="OpenCode config format"><button type="button" role="tab" id="dxt20-oc1" aria-controls="dxt20-oc1-p" aria-selected="true" tabindex="0" data-k="oc1">opencode.json</button><button type="button" role="tab" id="dxt20-oc2" aria-controls="dxt20-oc2-p" aria-selected="false" tabindex="-1" data-k="oc2">Newer versions</button></div><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><div class="dx-pane on" role="tabpanel" id="dxt20-oc1-p" aria-labelledby="dxt20-oc1" data-k="oc1"><p class="dx-nojs">opencode.json</p><pre tabindex="0"><code>{
+  <span class="t-p">"$schema"</span>: <span class="t-s">"https://opencode.ai/config.json"</span>,
+  <span class="t-p">"provider"</span>: {
+    <span class="t-p">"yantra"</span>: {
+      <span class="t-p">"npm"</span>: <span class="t-s">"@ai-sdk/openai-compatible"</span>,
+      <span class="t-p">"name"</span>: <span class="t-s">"Yantra AI"</span>,
+      <span class="t-p">"options"</span>: {
+        <span class="t-p">"baseURL"</span>: <span class="t-s">"https://api.aitklabs.in/v1"</span>,
+        <span class="t-p">"apiKey"</span>: <span class="t-s">"{env:YANTRA_API_KEY}"</span>
       },
-      "models": {
-        "anthropic/claude-sonnet-5-5": { "name": "Claude Sonnet 5.5" },
-        "anthropic/claude-fable-5-2":  { "name": "Claude Fable 5.2" },
-        "openai/gpt-5.5":              { "name": "GPT-5.5" },
-        "xai/grok-4.6":                { "name": "Grok 4.6" },
-        "deepseek/deepseek-v4-flash":  { "name": "DeepSeek V4 Flash" }
+      <span class="t-p">"models"</span>: {
+        <span class="t-p">"anthropic/claude-sonnet-5-5"</span>: { <span class="t-p">"name"</span>: <span class="t-s">"Claude Sonnet 5.5"</span> },
+        <span class="t-p">"anthropic/claude-fable-5-2"</span>:  { <span class="t-p">"name"</span>: <span class="t-s">"Claude Fable 5.2"</span> },
+        <span class="t-p">"openai/gpt-5.5"</span>:              { <span class="t-p">"name"</span>: <span class="t-s">"GPT-5.5"</span> },
+        <span class="t-p">"xai/grok-4.6"</span>:                { <span class="t-p">"name"</span>: <span class="t-s">"Grok 4.6"</span> },
+        <span class="t-p">"deepseek/deepseek-v4.1-flash"</span>: { <span class="t-p">"name"</span>: <span class="t-s">"DeepSeek V4.1 Flash"</span> }
       }
     }
   },
-  "model": "yantra/anthropic/claude-sonnet-5-5"
-}</pre></div></div>
-            <div class="dx-pane" data-pane="oc2"><div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
-  "$schema": "https://opencode.ai/config.json",
-  "providers": {
-    "yantra": {
-      "name": "Yantra AI",
-      "env": ["YANTRA_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": { "baseURL": "https://api.aitklabs.in/v1" },
-      "models": {
-        "anthropic/claude-sonnet-5-5": { "name": "Claude Sonnet 5.5" },
-        "openai/gpt-5.5":              { "name": "GPT-5.5" },
-        "deepseek/deepseek-v4-flash":  { "name": "DeepSeek V4 Flash" }
+  <span class="t-p">"model"</span>: <span class="t-s">"yantra/anthropic/claude-sonnet-5-5"</span>
+}</code></pre></div><div class="dx-pane" role="tabpanel" id="dxt20-oc2-p" aria-labelledby="dxt20-oc2" data-k="oc2"><p class="dx-nojs">Newer versions</p><pre tabindex="0"><code>{
+  <span class="t-p">"$schema"</span>: <span class="t-s">"https://opencode.ai/config.json"</span>,
+  <span class="t-p">"providers"</span>: {
+    <span class="t-p">"yantra"</span>: {
+      <span class="t-p">"name"</span>: <span class="t-s">"Yantra AI"</span>,
+      <span class="t-p">"env"</span>: [<span class="t-s">"YANTRA_API_KEY"</span>],
+      <span class="t-p">"package"</span>: <span class="t-s">"@opencode/ai/providers/openai-compatible"</span>,
+      <span class="t-p">"settings"</span>: { <span class="t-p">"baseURL"</span>: <span class="t-s">"https://api.aitklabs.in/v1"</span> },
+      <span class="t-p">"models"</span>: {
+        <span class="t-p">"anthropic/claude-sonnet-5-5"</span>: { <span class="t-p">"name"</span>: <span class="t-s">"Claude Sonnet 5.5"</span> },
+        <span class="t-p">"openai/gpt-5.5"</span>:              { <span class="t-p">"name"</span>: <span class="t-s">"GPT-5.5"</span> },
+        <span class="t-p">"deepseek/deepseek-v4.1-flash"</span>: { <span class="t-p">"name"</span>: <span class="t-s">"DeepSeek V4.1 Flash"</span> }
       }
     }
   }
-}</pre></div></div>
-          </div>
-          <ul class="dx-list">
-            <li>A coding agent calls tools all day, so pick a model with tool support. The <a href="models.html">models page</a> shows which models have it.</li>
-            <li>Add any model id from the models page to the <span class="mono">models</span> list. The key on the left must be the exact Yantra model id.</li>
-            <li>OpenCode releases use two config formats. If the first one is not picked up, use the second, and check <a href="https://opencode.ai/docs/providers" target="_blank" rel="noopener">OpenCode's provider docs</a> for your version. The same steps work for any other OpenAI-compatible tool.</li>
-            <li>Long coding sessions use many tokens. Your balance and the cost of each request are visible in the dashboard, and <span class="mono">auto:cheap</span> is a good model to start with.</li>
-          </ul>
-        </section>
+}</code></pre></div></div>
+<ul class="dx-list">
+<li>OpenCode has two config formats. If the first is not picked up, use the second, and check <a href="https://opencode.ai/docs/providers" target="_blank" rel="noopener">OpenCode's provider docs</a> for your version.</li>
+<li>The name on the left of each model must be the exact Yantra model id. Choose models with tool support.</li>
+<li>Coding agents use many tokens. A key with a credit limit keeps the spend under control.</li>
+</ul>
 
-        <div class="dx-divider"><span>Reference</span></div>
-        <section class="dx-sec" id="headers">
-          <h2>Response headers</h2>
-          <p>Chat replies include these headers so you can see where a request went and what it cost.</p>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <tbody>
-              <tr><td class="mono">x-yantra-routed-to</td><td>The final model id</td></tr>
-              <tr><td class="mono">x-yantra-provider</td><td>The provider that served it</td></tr>
-              <tr><td class="mono">x-yantra-cost-paise</td><td>What this request cost, in paise</td></tr>
-              <tr><td class="mono">x-yantra-balance-paise</td><td>Your remaining balance, in paise</td></tr>
-              <tr><td class="mono">x-yantra-fell-back</td><td>true if Yantra switched to another model</td></tr>
-            </tbody>
-          </table></div>
-        </section>
-
-        <section class="dx-sec" id="errors">
-          <h2>Errors</h2>
-          <p>Errors use standard HTTP status codes. You are not charged for a request that fails.</p>
-          <div class="dx-tablewrap" tabindex="0"><table class="dx-table">
-            <tbody>
-              <tr><td class="mono err">400</td><td>The request has a missing or invalid field, or the model is not available on that endpoint</td></tr>
-              <tr><td class="mono err">401</td><td>The API key is missing or invalid</td></tr>
-              <tr><td class="mono err">402</td><td>Not enough credit. Top up with UPI</td></tr>
-              <tr><td class="mono err">404</td><td>Unknown model id</td></tr>
-              <tr><td class="mono err">429</td><td>Rate limited, or a limit was reached. Chat requests are retried for you</td></tr>
-              <tr><td class="mono err">502</td><td>Every provider for that kind of model failed</td></tr>
-              <tr><td class="mono err">503</td><td>The model's provider is unavailable right now. Try again shortly</td></tr>
-            </tbody>
-          </table></div>
-          <p class="dx-note">Stuck? Email <a href="mailto:gettony3000@gmail.com">gettony3000@gmail.com</a> or check the <a href="status.html">status page</a>.</p>
-        </section>
-
-        <section class="dx-sec" id="open-weight">
-          <h2>Open-weight models and hosts</h2>
-          <p class="dx-note" style="margin-top:0">Advanced. You only need this if you want to choose which host serves an open-weight model.</p>
-          <p>Open-weight models such as <span class="mono">openai/gpt-oss-120b</span> or <span class="mono">qwen/qwen3.6-27b</span> have one id, named after the lab that made them. Yantra chooses a host that serves the model, cheapest healthy host first. If that host is down, it tries another host of the <b>same</b> model. The price you pay is the same either way.</p>
-          <p>If you want to pick the hosts yourself, add an optional <span class="mono">provider</span> object. It works like OpenRouter's.</p>
-          <div class="codeblock"><button class="cp" onclick="copyCode(this)">copy</button><pre tabindex="0">{
-  "model": "openai/gpt-oss-120b",
-  "messages": [{"role":"user","content":"Hello"}],
-  "provider": {
-    "order": ["fireworks", "siliconflow"],   // try these first, in this order
-    "only": ["fireworks"],                   // or: use only these hosts
-    "ignore": ["siliconflow"],               // or: never use these
-    "allow_fallbacks": false                 // never switch to a different model
-  }
-}</pre></div>
-          <p class="dx-note"><span class="mono">GET /v1/models</span> lists the hosts of each open-weight model. If none of a model's hosts match your settings, you get a <span class="mono">400 no_matching_provider</span> error. Older ids such as <span class="mono">fireworks/gpt-oss-20b</span> still work.</p>
-        </section>
-
-        <div class="dx-divider"><span>Help</span></div>
-        <section class="dx-sec dx-faq" id="faq">
-          <h2>Frequently asked questions</h2>
-          <details><summary>What is Yantra&#x27;s base URL?</summary><p>The base URL is <span class="mono">https://api.aitklabs.in/v1</span>. Set it as <span class="mono">base_url</span> in the OpenAI Python SDK or <span class="mono">baseURL</span> in the Node SDK, and use your <span class="mono">yk_live_…</span> key as the API key.</p></details><details><summary>Does Yantra work with the OpenAI SDK?</summary><p>Yes. Yantra follows the OpenAI request and response format for chat, images, embeddings, speech and transcription. If your code already works with OpenAI, you only change the base URL and the API key.</p></details><details><summary>How do I pay, and what does it cost to start?</summary><p>You pay in Indian rupees with UPI. Add credit to your wallet from ₹10, and each request is charged against it by what you use: tokens for chat and embeddings, images, characters for speech, minutes for transcription and seconds for video. There is no subscription.</p></details><details><summary>Which models can I use?</summary><p>Hundreds of models from OpenAI, Anthropic, Google, DeepSeek, xAI, Mistral and open-weight labs. The <a href="models.html">models page</a> lists every model with its live price in ₹, and <span class="mono">GET /v1/models</span> returns the same list.</p></details><details><summary>What do the auto modes do?</summary><p>Instead of a model id you can send <span class="mono">auto</span>, <span class="mono">auto:cheap</span>, <span class="mono">auto:fast</span>, <span class="mono">auto:reasoning</span> or <span class="mono">auto:long-context</span>. Yantra then picks a suitable model for you. The reply tells you which model answered.</p></details><details><summary>What happens if a provider is down?</summary><p>For a retryable error (429, 5xx or a timeout), Yantra switches to a similar model of the same kind and sets the header <span class="mono">x-yantra-fell-back: true</span> so you can see it happened.</p></details><details><summary>Am I charged for failed requests?</summary><p>No. A request that fails is not charged. Video is charged only when the finished video is ready.</p></details><details><summary>How can I see what a request cost?</summary><p>Every chat reply has the headers <span class="mono">x-yantra-cost-paise</span> and <span class="mono">x-yantra-balance-paise</span>, and the timing headers <span class="mono">x-yantra-latency-ms</span> (total), <span class="mono">x-yantra-upstream-ms</span> (time inside the provider) and <span class="mono">x-yantra-attempts</span>. The same numbers, plus <span class="mono">overhead_ms</span> and <span class="mono">tokens_per_sec</span>, are in the <span class="mono">yantra</span> object of the JSON reply (streams add <span class="mono">ttfb_ms</span> in the last chunk). Your dashboard shows each request's cost, speed and routing.</p></details><details><summary>Does Yantra store my prompts?</summary><p>No. Prompt and reply content is not logged. Only token counts, cost and latency are recorded for billing.</p></details><details><summary>Can I use Yantra in OpenCode, n8n and other tools?</summary><p>Yes. Any tool that lets you set a custom OpenAI-compatible base URL can use Yantra. See the <a href="#opencode">OpenCode setup</a> above or the <a href="n8n-openai-india.html">n8n guide</a>.</p></details><details><summary>Where do I get help?</summary><p>Email <a href="mailto:gettony3000@gmail.com">gettony3000@gmail.com</a> or check the <a href="status.html">status page</a>.</p></details>
-          <details><summary>Does Yantra support tool calling (function calling)?</summary><p>Yes. Send <span class="mono">tools</span> in <span class="mono">/v1/chat/completions</span> and the reply carries <span class="mono">tool_calls</span> in the standard OpenAI format, with streaming. It works with OpenAI-style models and Claude, and with LangChain and n8n agents. Gemini models do not support tools through Yantra yet. See <a href="#tool-calling">Tool calling</a>.</p></details>
-          <details><summary>Does Yantra support the OpenAI Responses API and JSON output?</summary><p>Yes. <span class="mono">POST /v1/responses</span> works with every chat model, including streaming, function tools and image input. JSON output works through <span class="mono">response_format</span> and <span class="mono">text.format</span>. Responses are not stored, so <span class="mono">previous_response_id</span> is not supported. See <a href="#responses-api">Responses API and JSON output</a>.</p></details>
-          <div class="dx-next"><a href="models.html">Browse all models</a><a href="playground.html">Try the playground</a><a href="llm-api-pricing-india.html">LLM API pricing in India</a><a href="openai-alternative-india.html">OpenAI alternative for India</a><a href="guides.html">All guides</a></div>
-        </section>
-
+</section>
+<section class="dx-sec dx-faq" id="troubleshooting"><h2>Troubleshooting<a class="dx-anchor" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<p>Start with the error message in the response body. These cover the usual cases.</p>
+<details id="fix-401"><summary>I get 401 invalid_api_key</summary><div class="dx-a"><p>Check that you are sending your Yantra key, which starts with <code>yk_live_</code>, and not a key from another provider. Make sure the environment variable is set in the same terminal or server process, with no quotes or spaces inside it.</p></div></details><details id="fix-404"><summary>I get 404 Not Found</summary><div class="dx-a"><p>Check the base URL. OpenAI SDKs need <code>https://api.aitklabs.in/v1</code>, with <code>/v1</code>. Anthropic SDKs and Claude Code need <code>https://api.aitklabs.in</code>, without it.</p></div></details><details id="fix-model"><summary>I get model_not_found</summary><div class="dx-a"><p>Copy the id from the <a href="models.html">Models page</a> or <code>GET /v1/models</code>. Older or retired ids stop working.</p></div></details><details id="fix-402"><summary>I get 402 although I have some balance</summary><div class="dx-a"><p>The request may cost more than what is left, or the key has reached its own limit. Lower <code>max_tokens</code>, choose a cheaper model, or <a href="dashboard.html">top up</a>.</p></div></details><details id="fix-cut"><summary>The answer is cut off or empty</summary><div class="dx-a"><p>Look at <code>finish_reason</code>. If it is <code>length</code>, raise <code>max_tokens</code>: the default is 1024. Reasoning models can use much of that before they write the answer.</p></div></details><details id="fix-slow"><summary>Long requests time out</summary><div class="dx-a"><p>Turn on <a href="#streaming">streaming</a>, and raise the timeout in your HTTP client or proxy.</p></div></details><details id="fix-image"><summary>The model ignores my image</summary><div class="dx-a"><p>Claude and Gemini models do not receive images through Yantra yet. Use a vision model on an OpenAI-compatible provider, such as <code>openai/gpt-4o-mini</code>.</p></div></details><details id="fix-tools"><summary>Tool calling fails</summary><div class="dx-a"><p>Pick a model tagged <code>tools</code> in the model list. Gemini models do not support tools here. For OpenAI reasoning models, add <code>reasoning_effort: "none"</code> or use the <a href="#responses-api">Responses API</a>.</p></div></details><details id="fix-browser"><summary>Can I call the API from my web page?</summary><div class="dx-a"><p>Do not. The key would be visible to every visitor. Call Yantra from your own server and have the page talk to that server.</p></div></details>
+<p>Still stuck? Check the <a href="status.html">status page</a>, or email <a href="mailto:gettony3000@gmail.com">gettony3000@gmail.com</a> with the error message and the time it happened. Never send your key.</p>
+</section>
+<section class="dx-sec dx-faq" id="faq"><h2>Frequently asked questions<a class="dx-anchor" href="#faq" aria-label="Link to Frequently asked questions">#</a></h2>
+<details id="faq-1"><summary>What is Yantra's base URL?</summary><div class="dx-a"><p>The base URL is <code>https://api.aitklabs.in/v1</code>. Set it as <code>base_url</code> in the OpenAI Python SDK or <code>baseURL</code> in the Node SDK, and use your <code>yk_live_…</code> key as the API key.</p></div></details><details id="faq-2"><summary>Does Yantra work with the OpenAI SDK?</summary><div class="dx-a"><p>Yes. Yantra follows the OpenAI format for chat, images, embeddings, speech and transcription. If your code already works with OpenAI, change the base URL and the API key.</p></div></details><details id="faq-3"><summary>How do I pay, and what does it cost to start?</summary><div class="dx-a"><p>You pay in Indian rupees with UPI. Add credit to your wallet from ₹10, and each request is charged by what you use: tokens for chat and embeddings, images, characters for speech, minutes for transcription and seconds for video. There is no subscription.</p></div></details><details id="faq-4"><summary>Which models can I use?</summary><div class="dx-a"><p>Models from OpenAI, Anthropic, Google, DeepSeek, xAI, Mistral and open-weight labs. The <a href="models.html">Models page</a> lists them with live prices in ₹, and <code>GET /v1/models</code> returns the chat models.</p></div></details><details id="faq-5"><summary>What do the auto modes do?</summary><div class="dx-a"><p>Send <code>auto</code>, <code>auto:cheap</code>, <code>auto:fast</code>, <code>auto:reasoning</code> or <code>auto:long-context</code> instead of a model id and Yantra picks one. The reply says which model answered. See <a href="#routing">Automatic routing</a>.</p></div></details><details id="faq-6"><summary>What happens if a provider is down?</summary><div class="dx-a"><p>For a rate limit, server error or timeout, Yantra tries another host of the same model, then a similar model. A switch of model is marked with the header <code>x-yantra-fell-back: 1</code>.</p></div></details><details id="faq-7"><summary>Am I charged for failed requests?</summary><div class="dx-a"><p>No. A request that fails is not charged. Video is charged only when the finished video is ready.</p></div></details><details id="faq-8"><summary>How can I see what a request cost?</summary><div class="dx-a"><p>Non-streaming replies have <code>x-yantra-cost-paise</code> and <code>x-yantra-balance-paise</code> headers and a <code>yantra</code> object. On streams, the object is in the last chunk. Your dashboard shows each request.</p></div></details><details id="faq-9"><summary>Does Yantra store my prompts?</summary><div class="dx-a"><p>No. Prompt and reply content is not stored. Only usage details such as token counts, cost and latency are recorded. See the <a href="legal/privacy.html">privacy policy</a>.</p></div></details><details id="faq-10"><summary>Can I use Yantra in OpenCode, n8n and other tools?</summary><div class="dx-a"><p>Yes. Any tool that accepts a custom OpenAI-compatible base URL can use Yantra. See the <a href="#opencode">OpenCode setup</a> or the <a href="n8n-openai-india.html">n8n guide</a>.</p></div></details><details id="faq-11"><summary>Where do I get help?</summary><div class="dx-a"><p>Email <a href="mailto:gettony3000@gmail.com">gettony3000@gmail.com</a> or check the <a href="status.html">status page</a>.</p></div></details><details id="faq-12"><summary>Does Yantra support tool calling (function calling)?</summary><div class="dx-a"><p>Yes. Send <code>tools</code> to <code>/v1/chat/completions</code> and the reply carries <code>tool_calls</code> in the OpenAI format, with streaming. Gemini models do not support tools through Yantra yet. See <a href="#tool-calling">Tool calling</a>.</p></div></details><details id="faq-13"><summary>Does Yantra support the OpenAI Responses API and JSON output?</summary><div class="dx-a"><p>Yes. <code>POST /v1/responses</code> supports streaming and function tools. JSON output works through <code>response_format</code> and <code>text.format</code>. Responses are not stored, so <code>previous_response_id</code> is not supported.</p></div></details>
+</section>
+        <div class="dx-end">
+          <p>Ready to build?</p>
+          <div><a class="dx-btn" href="dashboard.html">Get your API key</a><a class="dx-btn alt" href="playground.html">Try the Playground</a></div>
+          <div class="dx-more"><a href="models.html">All models</a><a href="llm-api-pricing-india.html">LLM API pricing in India</a><a href="openai-alternative-india.html">OpenAI alternative for India</a><a href="guides.html">All guides</a></div>
+          <p class="dx-meta">Last updated <time datetime="2026-12-26">26 December 2026</time></p>
+        </div>
       </div>
+
+      <aside class="dx-toc" aria-label="On this page">
+        <p class="dx-toc-t" id="dx-toc-t">On this page</p>
+        <ul id="dx-toc-list"></ul>
+      </aside>
     </div>
+    <div class="dx-scrim" id="dx-scrim" hidden></div>
   </div>
 </main>
-<script>
-(function(){
-  document.querySelectorAll('.dx-tabset').forEach(function(set){
-    var tabs=set.querySelectorAll('.dx-tab'),panes=set.querySelectorAll('.dx-pane');
-    tabs.forEach(function(t){t.addEventListener('click',function(){
-      tabs.forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t?'true':'false');});
-      panes.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-pane')===t.getAttribute('data-tab'));});
-    });});
-  });
-  var links=[].slice.call(document.querySelectorAll('#dx-toc a')),map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-  function mark(id){links.forEach(function(a){a.classList.toggle('on',a===map[id]);});
-    var cur=map[id];var box=document.getElementById('dx-toc');
-    if(cur&&box&&box.scrollWidth>box.clientWidth&&window.innerWidth<=900){box.scrollTo({left:Math.max(0,cur.offsetLeft-40),behavior:'smooth'});}}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});},{rootMargin:'-90px 0px -65% 0px'});
-    document.querySelectorAll('.dx-sec').forEach(function(s){io.observe(s);});
-  }
-  mark('quickstart');
-})();
-</script>
 
 <footer style="border-top:1px solid var(--border);padding:34px 20px 100px;text-align:center;font-family:var(--fb)">
   <div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;font-size:13px">
