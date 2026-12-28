@@ -1429,7 +1429,7 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
     var h=document.getElementById('iq'); if(!h) return;
     h.innerHTML=D.map(function(d){
       return '<a class="iq-c" href="'+(PG.indexOf(d[1].replace(/[^a-z0-9]+/gi,'-').toLowerCase().replace('google-gemini-helium','gemini-gemini-helium'))>-1?'models/'+d[1].replace(/[^a-z0-9]+/gi,'-').toLowerCase().replace('google-gemini-helium','gemini-gemini-helium')+'.html':'models.html')+'" title="'+d[0]+': '+d[2]+(d[4]?' (no public API)':'')+'">'
-        +'<span class="iq-b'+(d[4]?' iq-na':'')+'" style="--h:'+Math.round(d[2]/68*100)+'%;--c:'+d[3]+'"><b>'+d[2]+'</b></span><span class="iq-n"><span class="iq-lg">'+(d[1].split('/')[0]==='zai'?'<i class="iq-z">Z</i>':d[1].split('/')[0]==='minimax'?'<i class="iq-z" style="background:#d6336c">M</i>':'<img src="assets/logos/'+d[1].split('/')[0]+'.png" alt="'+LG[d[1].split('/')[0]]+' logo" loading="lazy" onerror="this.remove()">')+'</span>'+d[0]+'</span></a>';
+        +'<span class="iq-b'+(d[4]?' iq-na':'')+'" style="--h:'+Math.round(d[2]/68*100)+'%;--c:'+d[3]+'"><b>'+d[2]+'</b></span><span class="iq-n"><span class="iq-lg">'+(d[1].split('/')[0]==='zai'?'<i class="iq-z">Z</i>':'<img src="assets/logos/'+d[1].split('/')[0]+'.png" alt="'+LG[d[1].split('/')[0]]+' logo" loading="lazy" onerror="this.remove()">')+'</span>'+d[0]+'</span></a>';
     }).join('');
   })();
   </script>
