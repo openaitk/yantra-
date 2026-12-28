@@ -12,7 +12,7 @@ const BLURBS = {
   "openai/gpt-6.2-astra": "OpenAI's top model, priced 20% below GPT-6 Astra.",
   "openai/gpt-6.1-sol": "Near-Astra intelligence at a fifth of the price.",
   "openai/gpt-6-luna": "The cheapest GPT-6.",
-  "anthropic/claude-opus-5-5": "Newest Opus, with 1M context at flat pricing.",
+  "anthropic/claude-opus-5-5": "Opus with 1M context at flat pricing. Claude Opus 5.6 is the newer release.",
   "anthropic/claude-haiku-5-5": "Newest Haiku, very fast, for prompts up to 100K tokens.",
   "google/gemini-4-neon": "Google's newest flagship.",
   "google/gemini-4-hydrogen": "Fast tier with 1M context.",
