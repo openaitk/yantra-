@@ -1027,7 +1027,15 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
   var base='https://api.aitklabs.in';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   /* Maker logo from the files the home page already uses; a letter when we have none. */
-  var LOGOS=[[/claude|anthropic/,'anthropic'],[/gpt|openai/,'openai'],[/gemini|gemma|veo|nano-banana|google/,'google'],[/deepseek/,'deepseek'],[/mistral|codestral|ministral|voxtral|pixtral/,'mistral'],[/grok|xai\/|x-ai/,'xai'],[/kimi|moonshot/,'moonshot'],[/glm|zai|z-ai/,'zai'],[/qwen/,'qwen'],[/nemotron|nvidia/,'nvidia'],[/llama|muse|meta/,'meta']];
+  var LOGOS=[[/claude|anthropic/,'anthropic'],[/gpt|openai/,'openai'],[/gemini|gemma|veo|nano-banana|google/,'google'],[/deepseek/,'deepseek'],[/mistral|codestral|ministral|voxtral|pixtral/,'mistral'],[/grok|xai\/|x-ai/,'xai'],[/kimi|moonshot/,'moonshot'],[/glm|zai|z-ai/,'zai'],[/qwen/,'qwen'],[/nemotron|nvidia/,'nvidia'],[/llama|muse|meta/,'meta'],
+    [/minimax/,'minimax'],[/flux|black-forest/,'bfl'],[/seedream|seedance|bytedance/,'bytedance'],[/(^|\/|-)wan[-.\d]|happywan|^alibaba\//,'alibaba'],
+    [/ltx|lightricks/,'lightricks'],[/whisper|sora|(^|\/)tts-/,'openai'],[/imagen|lyria/,'google'],
+    [/^tencent\/|hunyuan/,'tencent'],[/^amazon\//,'amazon'],[/^aion-labs\//,'aionlabs'],[/^cohere\//,'cohere'],[/^perplexity\//,'perplexity'],
+    [/^inclusionai\//,'inclusionai'],[/xiaomi/,'xiaomi'],[/^sakana\//,'sakana'],[/^stepfun\//,'stepfun'],[/^upstage\//,'upstage'],[/^liquid\//,'liquid'],
+    [/^morph\//,'morph'],[/^fireworks\//,'fireworks'],[/^baidu\//,'baidu'],[/^rekaai\//,'reka'],[/^relace\//,'relace'],[/^microsoft\//,'microsoft'],
+    [/^ibm-granite\//,'ibm'],[/^openrouter\//,'openrouter'],[/^perceptron\//,'perceptron'],[/^reflection\//,'reflection'],
+    [/elevenlabs/,'elevenlabs'],[/^runway/,'runway'],[/(^|\/)kling/,'kling'],[/^luma/,'luma'],[/ideogram/,'ideogram'],[/recraft/,'recraft'],
+    [/stability|stable-diffusion|sdxl/,'stability'],[/^baai\/|(^|\/)bge-/,'baai'],[/voyage/,'voyage'],[/^jina/,'jina']];
   window.mxLogo=function(id,name){
     var x=String(id).toLowerCase(), slugPart=x.slice(x.indexOf('/')+1), k='';
     [slugPart,x].some(function(t){ return LOGOS.some(function(l){ if(l[0].test(t)){ k=l[1]; return true; } return false; }); });
