@@ -259,6 +259,21 @@ main{padding:30px 0 80px}
 .sumbox{margin-top:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
 .sumbox b{font-family:var(--mono)}
 .err{color:var(--red);font-size:13.5px;margin-top:10px;min-height:20px}
+#scrim .modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+#scrim{padding:16px}
+.ginfo.facts{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 34px;margin-bottom:18px;font-size:13.5px;color:var(--mut);line-height:1.6}
+.filters input.inp{width:auto;flex:1;min-width:150px}
+.filters select.inp{min-width:0}
+#f-region{flex:2;min-width:190px}
+.count{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+.more{display:block;margin:14px auto 0}
+.keyhelp{font-size:12.5px;color:var(--mut);margin-top:8px}
+.keyhelp summary{cursor:pointer;color:var(--cyan);font-weight:600;padding:4px 0}
+.keyhelp code{display:block;font-family:var(--mono);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 8px;word-break:break-all;user-select:all}
+.short{margin-top:6px;color:var(--red)}
+.short a{font-weight:700}
+@media(max-width:820px){.topbar .wrap{gap:10px}.nav button{padding:8px 9px}.bal-pill .lbl{display:none}}
+@media(max-width:640px){.filters .inp,#f-region{flex:1 1 100%;width:100%}#f-vram,#f-sort{flex:1 1 40%;width:auto}.filters label{display:none}.view-head .btn{padding:8px 14px}.vbanner{padding:10px 14px;margin-bottom:14px;font-size:13px}.vbanner .ic{display:none}.vbanner .tx{font-size:13px}}
 textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:vertical}
 .hint{font-size:12.5px;color:var(--mut);margin-top:5px}
 @media(max-width:640px){.row.offer{flex-wrap:wrap}.row.offer .grow{flex-basis:100%}}
@@ -292,22 +307,26 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     <div id="main" class="hide">
       <div id="gate" class="vbanner hide"></div>
 
-      <div class="ginfo">
-        <div class="stat"><div class="k">Billed by the minute</div><div class="t">The clock starts when the machine is running, not while it is loading.</div></div>
-        <div class="stat"><div class="k">Stops itself</div><div class="t">It ends when your wallet has under 15 minutes left, or after <span id="maxh">72</span> hours.</div></div>
-        <div class="stat"><div class="k">Disk is erased when it ends</div><div class="t">Copy your files out before you end a machine.</div></div>
-      </div>
+      <ul class="ginfo facts">
+        <li>Billed by the minute, from when the machine is running.</li>
+        <li>It stops by itself when your wallet has under 15 minutes left, or after <span id="maxh">72</span> hours.</li>
+        <li><b>The disk is erased when it ends.</b> Copy your files out first.</li>
+      </ul>
 
-      <div class="card pad sect">
+      <div class="card pad sect hide" id="mine-card">
         <h2>Your machines</h2>
         <div class="list" id="mine"><div class="empty">Loading…</div></div>
       </div>
 
       <div class="card pad sect">
         <h2>Available GPUs</h2>
-        <p class="sub">Machines available right now, newest and biggest first. Each price is what you are billed per hour, shown before you rent. Availability changes minute by minute and depends on the machine's host.</p>
+        <p class="sub">Machines available right now. Each price is what you are billed per hour, shown before you rent. Availability changes minute by minute and depends on the machine's host.</p>
         <div class="filters"><label for="f-region" class="sub" style="margin:0">Location</label>
-          <select id="f-region" class="inp" aria-label="Location"><option value="all">All locations</option><option value="in">India only (every machine)</option><option value="asia">Asia: India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea, Malaysia</option></select></div>
+          <select id="f-region" class="inp" aria-label="Location"><option value="all">All locations</option><option value="in">India only (every machine)</option><option value="asia">Asia: India, Vietnam, Indonesia, Taiwan, Thailand, Japan, South Korea, Malaysia</option></select>
+          <select id="f-vram" class="inp" aria-label="Minimum GPU memory"><option value="0">Any memory</option><option value="12">12 GB and up</option><option value="24">24 GB and up</option><option value="48">48 GB and up</option></select>
+          <select id="f-sort" class="inp" aria-label="Sort by"><option value="">Newest first</option><option value="price">Cheapest first</option><option value="vram">Most memory first</option></select>
+          <input id="f-q" class="inp" type="search" placeholder="Search, e.g. 4090" aria-label="Search GPU name"></div>
+        <p class="count" id="count" role="status"></p>
         <div class="list" id="offers"><div class="empty">Loading machines…</div></div>
       </div>
     </div>
@@ -324,7 +343,12 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" class="inp" type="text" maxlength="40" placeholder="training run 1"></div>
     <div class="field"><label for="f-key">Your SSH public key</label>
       <textarea id="f-key" class="inp" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop"></textarea>
-      <div class="hint">It is how you log in. Paste the one line from your <span class="mono">.pub</span> file that starts with <span class="mono">ssh-ed25519</span> or <span class="mono">ssh-rsa</span>. Never paste a private key.</div></div>
+      <div class="hint">It is how you log in. Paste the one line from your <span class="mono">.pub</span> file that starts with <span class="mono">ssh-ed25519</span> or <span class="mono">ssh-rsa</span>. Never paste a private key.</div>
+      <details class="keyhelp"><summary>I don't have a key yet</summary>
+        1. On your computer, run this and press Enter at each question:<code>ssh-keygen -t ed25519</code>
+        2. Show the public key (Mac or Linux):<code>cat ~/.ssh/id_ed25519.pub</code>
+        On Windows PowerShell:<code>type $env:USERPROFILE\.ssh\id_ed25519.pub</code>
+        3. Copy the whole line into the box above.</details></div>
     <div class="sumbox" id="dsum"></div>
     <div class="err" id="derr" role="alert"></div>
     <div class="modal-actions"><button type="button" class="btn btn-ghost" id="dcancel">Cancel</button><button type="submit" class="btn btn-pri" id="dgo">Rent machine</button></div>
@@ -359,11 +383,13 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     });
   }
 
-  var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null;
+  var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null, BAL_OK = false, SHOW = 12;
 
   function refreshWallet(){
-    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; $('top-balance').textContent=inr(BAL/100); }).catch(function(){});
+    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; BAL_OK=true; $('top-balance').textContent=inr(BAL/100); if(picked) summary(); }).catch(function(){});
   }
+
+  function hours(n){ return n+(Number(n)===1?' hour':' hours'); }
 
   function gateNote(){
     var g=$('gate'); g.classList.add('hide');
@@ -371,16 +397,22 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     g.textContent='';
     g.appendChild(el('span','ic','ℹ️'));
     var tx=el('div','tx'); tx.appendChild(el('b',null,'To rent a GPU: '));
-    tx.appendChild(document.createTextNode('you need at least one real top-up (welcome credit and coupons do not count), a verified email, and a wallet that covers '+STATUS.min_balance_hours+' hours of the machine you pick.'));
+    tx.appendChild(document.createTextNode('you need at least one real top-up (welcome credit and coupons do not count), a verified email, and a wallet that covers '+hours(STATUS.min_balance_hours)+' of the machine you pick.'));
     g.appendChild(tx); g.classList.remove('hide');
   }
 
   function renderOffers(){
-    var box=$('offers'); box.textContent='';
+    var box=$('offers'); box.textContent=''; $('count').textContent='';
     if(!OFFERS.length){ box.appendChild(el('div','empty',$('f-region').value==='in'?'No machines in India right now. Hosts come and go, so try again later or choose Asia or All locations.':$('f-region').value==='asia'?'No machines in those countries right now. Hosts come and go, so try again later or choose All locations.':'No machines match right now. Try again in a minute.')); return; }
+    var vram=Number($('f-vram').value), q=$('f-q').value.trim().toLowerCase().replace(/\s+/g,''), sort=$('f-sort').value;
+    var list=OFFERS.filter(function(o){ return Number(o.gpu_ram_gb)>=vram && (!q || String(o.gpu_name).toLowerCase().replace(/\s+/g,'').indexOf(q)>=0); });
+    if(sort==='price') list.sort(function(a,b){ return a.price_inr_hr-b.price_inr_hr; });
+    if(sort==='vram') list.sort(function(a,b){ return b.gpu_ram_gb-a.gpu_ram_gb || a.price_inr_hr-b.price_inr_hr; });
+    if(!list.length){ box.appendChild(el('div','empty','No machine matches. Choose less GPU memory or clear the search.')); return; }
+    $('count').textContent=list.length+(list.length===1?' machine':' machines');
     var lastTier=null;
-    OFFERS.forEach(function(o){
-      if(o.tier_label && o.tier_label!==lastTier){ lastTier=o.tier_label; box.appendChild(el('div','grp',o.tier_label)); }
+    list.slice(0,SHOW).forEach(function(o){
+      if(!sort && o.tier_label && o.tier_label!==lastTier){ lastTier=o.tier_label; box.appendChild(el('div','grp',o.tier_label)); }
       var r=el('div','row offer'); var g=el('div','grow');
       var t1=el('div','t1',(o.num_gpus>1?o.num_gpus+'× ':'')+o.gpu_name+' ');
       if(o.preferred_region) t1.appendChild(el('span','tag green',o.country_name||o.country));
@@ -391,6 +423,11 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
       var btn=el('button','btn btn-pri btn-sm','Rent'); btn.type='button'; btn.addEventListener('click',function(){ openDialog(o); }); r.appendChild(btn);
       box.appendChild(r);
     });
+    if(list.length>SHOW){
+      var more=el('button','btn btn-ghost more','Show all '+list.length+' machines'); more.type='button';
+      more.addEventListener('click',function(){ SHOW=Infinity; renderOffers(); });
+      box.appendChild(more);
+    }
   }
 
   function reasonText(r){
@@ -398,7 +435,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   }
 
   function renderMine(){
-    var box=$('mine'); box.textContent='';
+    var box=$('mine'); box.textContent=''; $('mine-card').classList.toggle('hide',!MINE.length);
     if(!MINE.length){ box.appendChild(el('div','empty','You have no machines yet. Pick a GPU below.')); return; }
     MINE.forEach(function(m){
       var live=['running','loading','creating','stopping'].indexOf(m.status)>=0;
@@ -426,7 +463,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     return api('/app/compute/instances').then(function(d){ MINE=d.instances||[]; renderMine();
       var live=MINE.some(function(m){return ['running','loading','creating','stopping'].indexOf(m.status)>=0;});
       clearTimeout(pollT); pollT=setTimeout(function(){ loadMine().then(refreshWallet); }, live?15000:60000);
-    }).catch(function(e){ $('mine').textContent=''; $('mine').appendChild(el('div','empty',e.message)); });
+    }).catch(function(e){ $('mine-card').classList.remove('hide'); $('mine').textContent=''; $('mine').appendChild(el('div','empty',e.message)); });
   }
 
   function loadOffers(){
@@ -444,7 +481,12 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     s.appendChild(el('b',null,inr(picked.price_inr_hr)+' per hour'));
     s.appendChild(document.createTextNode(' for '+picked.gpu_name+' with a '+disk+' GB disk. Your wallet must hold at least '));
     s.appendChild(el('b',null,inr(need)));
-    s.appendChild(document.createTextNode(' ('+STATUS.min_balance_hours+' hours) to start. You have '+inr(BAL/100)+'.'));
+    s.appendChild(document.createTextNode(' ('+hours(STATUS.min_balance_hours)+') to start.'+(BAL_OK?' You have '+inr(BAL/100)+'.':'')));
+    var lack=BAL_OK && BAL/100<need;
+    if(lack){
+      var m=el('div','short','Your wallet is '+inr(need-BAL/100)+' short. '); var a=el('a',null,'Add credits'); a.href='dashboard.html#billing'; m.appendChild(a); s.appendChild(m);
+    }
+    if($('dgo').textContent!=='Starting…') $('dgo').disabled=lack;
   }
   function openDialog(o){
     picked=o; $('derr').textContent='';
@@ -461,7 +503,9 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   $('scrim').addEventListener('click',function(e){ if(e.target===$('scrim')) closeDialog(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('scrim').classList.contains('on')) closeDialog(); });
   $('f-disk').addEventListener('input',summary);
-  $('f-region').addEventListener('change',function(){ var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty','Loading machines…')); loadOffers(); });
+  ['f-vram','f-sort'].forEach(function(id){ $(id).addEventListener('change',function(){ SHOW=12; renderOffers(); }); });
+  $('f-q').addEventListener('input',function(){ SHOW=12; renderOffers(); });
+  $('f-region').addEventListener('change',function(){ SHOW=12; $('count').textContent=''; var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty','Loading machines…')); loadOffers(); });
   $('dlg').addEventListener('submit',function(e){
     e.preventDefault(); if(!picked) return;
     var key=$('f-key').value.trim();
