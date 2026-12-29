@@ -310,6 +310,15 @@ for (const [id, m] of all) {
 }
 console.log(`wrote ${n} model pages to frontend/models/`);
 
+// A 'google/x' page left over from an earlier catalogue must not compete with the live 'gemini/x' page.
+const written = new Set(all.map(([id]) => slug(id) + '.html'));
+for (const f of written) {
+  const old = 'google-' + f.slice('gemini-'.length);
+  const p = path.join(OUT, old);
+  if (!f.startsWith('gemini-') || written.has(old) || !fs.existsSync(p)) continue;
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').split(`/models/${old}`).join(`/models/${f}`));
+}
+
 // Sitemap entries, ready to paste
 const urls = all.map(([id]) =>
   `  <url>\n    <loc>${SITE}/models/${slug(id)}.html</loc>\n` +
