@@ -374,13 +374,26 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     var headers = {'Content-Type':'application/json'};
     var tk = store.get('yantra.jwt'); if(tk) headers['Authorization']='Bearer '+tk;
     var team = store.get('yantra.team'); if(team) headers['X-Yantra-Team']=team;
-    return fetch(BASE+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined}).then(function(res){
+    var method = opts.method||'GET', began = Date.now(), body = opts.body?JSON.stringify(opts.body):undefined;
+    function send(){ return fetch(BASE+path,{method:method,headers:headers,body:body}); }
+    function read(res){
       return res.text().then(function(t){
         var d; try{d=t?JSON.parse(t):{};}catch(e){d={};}
         if(!res.ok){ var e=new Error((d.error&&d.error.message)||('Request failed ('+res.status+')')); e.status=res.status; e.type=d.error&&d.error.type; throw e; }
         return d;
       });
-    });
+    }
+    // No reply at all (the browser only says "Failed to fetch"): retry reads once, never retry a rent or stop.
+    function lost(){
+      var secs=Math.round((Date.now()-began)/1000), what=path.replace('/app/','').split('?')[0];
+      var e=new Error(method==='GET'
+        ? 'Could not reach the server ('+what+', '+secs+'s). Refresh the page to try again.'
+        : 'No reply from the server ('+what+', '+secs+'s). Refresh and check your machines before trying again.');
+      e.network=true; throw e;
+    }
+    var first = send();
+    if(method==='GET') first = first.catch(function(){ return new Promise(function(ok){ setTimeout(ok,2000); }).then(send); });
+    return first.then(read, lost);
   }
 
   var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null, BAL_OK = false, SHOW = 12;
@@ -538,7 +551,11 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
       refreshWallet(); loadMine(); loadOffers();
     }).catch(function(e){
       if(e.status===401){ $('signin').classList.remove('hide'); }
-      else { $('closed').classList.remove('hide'); }
+      else {
+        var box=$('closed').querySelector('.tx');   // a failed request is not the same as "not open yet"
+        box.textContent=''; box.appendChild(el('b',null,'GPU compute did not load. ')); box.appendChild(document.createTextNode(e.message));
+        $('closed').classList.remove('hide');
+      }
     });
   }
   boot();
