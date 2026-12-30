@@ -939,6 +939,18 @@ client = OpenAI(
 <li><b>Reset period:</b> the limit can renew daily, weekly (Mondays) or monthly, all in UTC.</li>
 </ul>
 <p>A separate key per project, each with its own limit, keeps one bug from draining your wallet. If a key leaks, revoke it in the dashboard and create a new one.</p>
+<h3 id="terminal-key">Get a key from your terminal<a class="dx-anchor" href="#terminal-key" aria-label="Link to Get a key from your terminal">#</a></h3>
+<p>Run this inside your project folder. Your browser opens, you press <b>Approve</b>, and the key is saved to <code>.env</code> as <code>YANTRA_API_KEY</code>. Needs Node.js 18 or newer.</p>
+<div class="dx-code "><div class="dx-bar"><span class="dx-label">macOS or Linux</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>curl -O https://apikeys.in/yantra-login.mjs
+node yantra-login.mjs</code></pre></div>
+<div class="dx-code "><div class="dx-bar"><span class="dx-label">Windows PowerShell</span><button type="button" class="dx-copy" aria-label="Copy code">Copy</button></div><pre tabindex="0"><code>curl.exe -O https://apikeys.in/yantra-login.mjs
+node yantra-login.mjs</code></pre></div>
+<ul class="dx-list">
+<li>You choose the spending limit (₹10 to ₹5,000, default ₹100) and expiry (7, 30 or 90 days, default 30) before approving.</li>
+<li>The key is never printed, and <code>.env</code> is added to <code>.gitignore</code>.</li>
+<li>The browser must be on the same computer as the terminal, so it does not work on a remote server over SSH.</li>
+<li>Your code still has to load <code>.env</code>, for example with <code>node --env-file=.env app.js</code> or python-dotenv.</li>
+</ul>
 <h3 id="auth-errors">Authentication errors<a class="dx-anchor" href="#auth-errors" aria-label="Link to Authentication errors">#</a></h3>
 <div class="dx-tw"><table class="dx-table "><caption class="dx-sr">Authentication errors</caption><thead><tr><th scope="col">Status</th><th scope="col">Error type</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>missing_api_key</code></td><td data-l="Meaning">No key was sent.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>invalid_api_key</code></td><td data-l="Meaning">The key is wrong or was revoked.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>account_not_found</code></td><td data-l="Meaning">The account behind the key no longer exists.</td></tr><tr><td data-l="Status"><code>401</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">The key has expired.</td></tr><tr><td data-l="Status"><code>402</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">The key's credit limit is used up.</td></tr><tr><td data-l="Status"><code>403</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">This key is not allowed to use that model (team keys).</td></tr><tr><td data-l="Status"><code>429</code></td><td data-l="Error type"><code>key_restricted</code></td><td data-l="Meaning">This key's requests-per-minute limit is reached (team keys).</td></tr></tbody></table></div>
 <p>The model lists (<code>GET /v1/models</code> and the media model lists) are public and need no key.</p>
