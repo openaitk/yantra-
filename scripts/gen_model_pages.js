@@ -99,22 +99,25 @@ function page(id, m, all) {
   const twin = canonicalTwinOf(id, m, all);
   const url = `${SITE}/models/${s}.html`;
   const canonical = twin ? `${SITE}/models/${slug(twin)}.html` : url;
-  // Keep titles under ~62 characters so search results do not cut them off.
-  let title = `${m.label} API Price in India (₹) — Pay with UPI | Yantra AI`;
-  for (const alt of [`${m.label} API Price in India (₹) | Yantra AI`, `${m.label} API Price (₹) | Yantra AI`, `${m.label} Price (₹) | Yantra AI`]) {
-    if (title.length <= 62) break;
-    title = alt;
-  }
+  // People search "<model> price in india", so the title leads with the rupee price.
+  // Kept to 60 characters so search results do not cut it off.
+  const priced = m.inr.in > 0;
+  const title = [
+    priced && `${m.label} API Price in India: ${inr(m.inr.in)} per 1M Input Tokens`,
+    priced && `${m.label} API Price in India: ${inr(m.inr.in)}/1M Input`,
+    `${m.label} API Price in India (₹) | Yantra AI`,
+    `${m.label} API Price (₹) | Yantra AI`,
+  ].find((t) => t && t.length <= 60) || `${m.label} Price (₹) | Yantra AI`;
   const words = wordsPerTenRupees(m.inr.out);
   const { cheaper, stronger } = pick(all, id, m);
 
   // Search results show about 155-160 characters, so try the full sentence first
   // and drop the tail until it fits.
-  const descHead = `${m.label}: ${inr(m.inr.in)} per 1M input, ${inr(m.inr.out)} per 1M output tokens. ${fmtCtx(m.ctx)} context. `;
+  const descHead = `${m.label} API price in India: ${inr(m.inr.in)} per 1M input, ${inr(m.inr.out)} per 1M output tokens. `;
   const desc = [
-    descHead + 'Pay in rupees with UPI from ₹10, no foreign card needed.',
-    descHead + 'Pay in rupees with UPI from ₹10.',
-    descHead + 'Pay with UPI.',
+    descHead + `${fmtCtx(m.ctx)} context. No subscription: pay by UPI from ₹10, no foreign card.`,
+    descHead + 'No subscription: pay by UPI from ₹10, no foreign card.',
+    descHead + 'No subscription, pay by UPI.',
   ].find((d) => d.length <= 158) || descHead.trim();
 
   const product = {
