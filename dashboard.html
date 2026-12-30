@@ -414,6 +414,13 @@ main{padding:30px 0 80px}
         <div class="t1" style="font-weight:600;margin-bottom:10px">Test a request</div>
         <div class="codebox" id="curl-code"><button class="btn btn-ghost btn-sm copy-ic" onclick="copyEl('curl-pre')">Copy</button><span id="curl-pre"></span></div>
       </div>
+      <div class="card pad" style="margin-top:18px">
+        <div class="t1" style="font-weight:600;margin-bottom:6px">Get a key from your terminal</div>
+        <div class="field-hint" style="margin:0 0 10px">Run these in your project folder, then press Approve in the browser. The key is saved to <code>.env</code> with a spending limit. Needs Node.js 18 or newer. <a href="docs.html#terminal-key">How it works</a></div>
+        <div class="codebox" style="padding-right:80px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere"><button class="btn btn-ghost btn-sm copy-ic" aria-label="Copy download command" onclick="copyEl('tl-get')">Copy</button><span id="tl-get">curl -O https://apikeys.in/yantra-login.mjs</span></div>
+        <div class="codebox" style="padding-right:80px"><button class="btn btn-ghost btn-sm copy-ic" aria-label="Copy sign-in command" onclick="copyEl('tl-run')">Copy</button><span id="tl-run">node yantra-login.mjs</span></div>
+        <div class="field-hint">In Windows PowerShell, type <code>curl.exe</code> instead of <code>curl</code>.</div>
+      </div>
     </section>
 
     <!-- BILLING -->
