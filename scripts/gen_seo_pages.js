@@ -273,7 +273,7 @@ write({
   title: 'OpenAI API Alternative for India (UPI, ₹) | Yantra AI',
   desc: 'Looking for an OpenAI API alternative in India? Yantra AI is an OpenAI-compatible gateway: UPI billing in rupees, GPT, Claude, Gemini and more with one API key.',
   lead: 'You may not want to leave OpenAI’s models. The usual blocker for developers in India is payment and billing, not quality. Yantra keeps the OpenAI-style API and fixes the payment and multi-model parts.',
-  body: `<h2>What changes, and what does not</h2><div class="scroll" tabindex="0"><table><thead><tr><th></th><th>Direct from OpenAI</th><th>Through Yantra AI</th></tr></thead><tbody>
+  body: `<h2>What changes, and what does not</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Compare</th><th>Direct from OpenAI</th><th>Through Yantra AI</th></tr></thead><tbody>
 <tr><td>Payment</td><td>International card</td><td>UPI</td></tr>
 <tr><td>Currency</td><td>US dollars</td><td>Indian rupees</td></tr>
 <tr><td>Minimum to start</td><td>Set by the provider</td><td>₹10</td></tr>
@@ -292,7 +292,7 @@ write({
   title: 'OpenRouter Alternative for India — UPI, ₹ Pricing | Yantra AI',
   desc: 'An OpenRouter-style multi-model API built for India: pay with UPI in rupees, one OpenAI-compatible key, 500+ models and automatic failover.',
   lead: 'Multi-model gateways like OpenRouter are useful: one key, many models. For developers in India the sticking points are usually dollar billing and international payment. Yantra offers the same idea with UPI and rupee pricing.',
-  body: `<h2>Same idea, built for India</h2><div class="scroll" tabindex="0"><table><thead><tr><th></th><th>Typical global gateway</th><th>Yantra AI</th></tr></thead><tbody>
+  body: `<h2>Same idea, built for India</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Compare</th><th>Typical global gateway</th><th>Yantra AI</th></tr></thead><tbody>
 <tr><td>Billing currency</td><td>US dollars</td><td>Indian rupees</td></tr>
 <tr><td>Payment</td><td>Card (or crypto)</td><td>UPI, from ₹10</td></tr>
 <tr><td>API</td><td>OpenAI-compatible</td><td>OpenAI-compatible</td></tr>
@@ -577,7 +577,7 @@ ${changes}
 // ── Can you pay for AI APIs with UPI? (dated, sourced facts; update when providers change) ──
 write({
   file: 'pay-for-ai-api-with-upi-india.html', h1: 'Can you pay for OpenAI, Claude or Gemini APIs with UPI in India?',
-  title: 'Pay for OpenAI, Claude and Gemini APIs with UPI in India (checked Dec 2026)',
+  title: 'Pay for OpenAI, Claude or Gemini APIs with UPI in India?',
   desc: 'What we found when we checked in December 2026: which AI providers accept rupees or UPI for API credits, which only for apps, and what a small gateway top-up costs.',
   lead: 'Short answer, as of December 2026: for the OpenAI and Anthropic APIs, not directly. Rupee and UPI options exist for their consumer apps, but their API credits are still billed in US dollars. Google Cloud is the main exception. Details and sources are below, so you can check them yourself.',
   body: `<h2>What each provider says</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Provider</th><th>API credits from India</th><th>Source</th></tr></thead><tbody>

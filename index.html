@@ -2830,7 +2830,7 @@ function ykGetKey(){ window.location.href = 'dashboard.html'; }
   function chip(item,x,i){
     var nm=item[0], low=nm.toLowerCase(), cands=[];
     [low.replace(/[^a-z0-9]/g,''), low.split(/[^a-z0-9]+/)[0], low.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')].forEach(function(n){ if(n) ['png','svg','webp','jpg','jpeg'].forEach(function(e){ var f=n+'.'+e; if(cands.indexOf(f)<0) cands.push(f); }); });
-    if(low==='hermes') ['hermesagent.png','hermesagent.svg','hermesagent.webp'].forEach(function(f){ cands.push(f); });
+    if(low==='hermes') cands=['hermesagent.png'];
     var d=document.createElement('div'); d.className='dg-tool'; d.title=nm+' works with Yantra';
     d.style.left=(x/W*100)+'%'; d.style.top=(item[1]/H*100)+'%'; d.style.setProperty('--d','-'+(i*1.3).toFixed(1)+'s');
     d.innerHTML='<span class="tb" aria-hidden="true"><img alt=""></span><span class="nm"></span>';
