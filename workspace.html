@@ -1939,6 +1939,11 @@ function setSending(on){
   $('ai-clear').disabled = on;
 }
 
+/* DeepSeek, Kimi, Qwen, GLM and MiniMax can think for thousands of tokens before the first line of the answer.
+   Thinking and answer share one output limit, so they need a much bigger one than other models. */
+var OUTPUT_TOKENS = 8000, THINKING_OUTPUT_TOKENS = 24000;
+function thinksLong(model){ return /deepseek|kimi|moonshot|qwen|glm|zai|minimax/i.test(model); }
+
 function sendAiTurn(){
   if(aiAbort) return;                       // a turn is already running
   var text = $('ai-text').value.trim();
@@ -2006,11 +2011,18 @@ function sendAiTurn(){
     if(fileDiffs.length && isMobile() && document.body.dataset.mview !== 'ai') toast('Changes ready', 'Open the AI tab to review them.');
   }
 
-  fetch(gatewayBase() + '/v1/chat/completions', {
+  var limit = OUTPUT_TOKENS;
+  if(thinksLong(model)){
+    limit = THINKING_OUTPUT_TOKENS;
+    messages[0].content += '\n\nKeep your thinking short, then write the answer.';
+  }
+  var controller = aiAbort;
+  function ask(maxTokens){
+    return fetch(gatewayBase() + '/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type':'application/json', 'Authorization':'Bearer '+key },
-    body: JSON.stringify({ model: model, messages: messages, max_tokens: 8000, stream: true }),
-    signal: aiAbort.signal
+    body: JSON.stringify({ model: model, messages: messages, max_tokens: maxTokens, stream: true }),
+    signal: controller.signal
   })
   .then(function(r){
     var ct = r.headers.get('content-type') || '';
@@ -2026,6 +2038,15 @@ function sendAiTurn(){
       });
     }
     return readSse(r.body, acc, schedule);
+  });
+  }
+  ask(limit)
+  .then(function(){
+    // Some hosts refuse a large limit. If it failed before writing anything, try once with the normal one.
+    if(limit > OUTPUT_TOKENS && acc.error && !acc.content && !acc.reasoning && /max_?(completion_)?tokens|context|too (large|long)/i.test(acc.error)){
+      acc.error = null;
+      return ask(OUTPUT_TOKENS);
+    }
   })
   .then(function(){ finish(acc.error); }, function(e){
     if(e && e.name === 'AbortError'){ stopped = true; finish(null); }
