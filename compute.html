@@ -350,6 +350,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
         On Windows PowerShell:<code>type $env:USERPROFILE\.ssh\id_ed25519.pub</code>
         3. Copy the whole line into the box above.</details></div>
     <div class="sumbox" id="dsum"></div>
+    <p class="hide" id="dsame" style="font-size:13px;margin:10px 0">If someone takes this machine first, we start the same GPU in the same country at the same price or lower, when one is free.</p>
     <div class="err" id="derr" role="alert"></div>
     <div class="modal-actions"><button type="button" class="btn btn-ghost" id="dcancel">Cancel</button><button type="submit" class="btn btn-pri" id="dgo">Rent machine</button></div>
   </form>
@@ -367,7 +368,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
   function inr(n){ return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('on');},4500); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('on');},Math.max(4500,String(msg).length*75)); }
 
   function api(path, opts){
     opts = opts||{};
@@ -444,7 +445,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   }
 
   function reasonText(r){
-    return ({user:'Ended by you',low_balance:'Ended: wallet ran low',max_runtime:'Ended: maximum run time',start_timeout:'Could not start (not charged)',start_failed:'Could not start (not charged)',provider_ended:'The host ended it',launch_failed:'Could not start (not charged)',launch_lost:'Could not start (not charged)'})[r]||'';
+    return ({user:'Ended by you',low_balance:'Ended: wallet ran low',max_runtime:'Ended: maximum run time',start_timeout:'Could not start (not charged)',start_failed:'Could not start (not charged)',provider_ended:'The host ended it',launch_failed:'Could not start (not charged)',launch_lost:'Could not start (not charged)',offer_taken:'Taken by someone else (not charged)'})[r]||'';
   }
 
   function renderMine(){
@@ -509,6 +510,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     $('f-disk').value=STATUS.default_disk_gb; $('f-disk').max=STATUS.max_disk_gb;
     $('f-key').value=store.get('yantra.sshpub')||'';
     $('dgo').disabled=false; $('dgo').textContent='Rent machine';
+    $('dsame').classList.toggle('hide',!(STATUS&&STATUS.substitutes));
     summary(); $('scrim').classList.add('on'); $('f-key').focus();
   }
   function closeDialog(){ $('scrim').classList.remove('on'); picked=null; }
@@ -527,10 +529,10 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     var go=$('dgo'); go.disabled=true; go.textContent='Starting…'; $('derr').textContent='';
     store.set('yantra.sshpub',key);
     api('/app/compute/instances',{method:'POST',body:{offer_id:picked.offer_id,image:$('f-image').value,disk_gb:parseInt($('f-disk').value,10)||STATUS.default_disk_gb,label:$('f-label').value,ssh_key:key}})
-      .then(function(){ closeDialog(); toast('Machine requested. It shows in Your machines once it starts.'); loadMine(); refreshWallet(); })
+      .then(function(d){ closeDialog(); toast(d.instance&&d.instance.substituted?'That one was just taken, so we requested the same GPU instead. See Your machines.':'Machine requested. It shows in Your machines once it starts.'); loadMine(); refreshWallet(); })
       .catch(function(err){
         go.disabled=false; go.textContent='Rent machine'; $('derr').textContent=err.message;
-        if(err.type==='offer_gone') loadOffers();
+        if(err.type==='offer_gone'){ closeDialog(); toast(err.message); loadOffers(); loadMine(); }   // never leave a taken machine open to press again
       });
   });
 
