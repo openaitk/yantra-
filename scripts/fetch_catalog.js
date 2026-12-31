@@ -22,8 +22,9 @@ async function get(p) {
   const app = await get('/app/models');
   if (!app || !Array.isArray(app.models) || app.models.length < 30) { console.error('Catalogue missing or too small, refusing to continue.'); process.exit(1); }
   const images = await get('/v1/images/models');
+  const videos = await get('/v1/videos/models');
   const curated = app.models.filter((m) => m.curated === true || (m.curated === undefined && !(m.tags || []).includes('community') && m.baseInr));
   if (curated.length < 20) { console.error(`Only ${curated.length} curated models found, refusing to continue.`); process.exit(1); }
-  fs.writeFileSync(path.join(__dirname, 'catalog.json'), JSON.stringify({ fetchedAt: new Date().toISOString(), providers: app.providers || [], models: app.models, images: (images && images.data) || [] }));
-  console.log(`catalogue: ${app.models.length} models (${curated.length} curated), ${((images && images.data) || []).length} image models`);
+  fs.writeFileSync(path.join(__dirname, 'catalog.json'), JSON.stringify({ fetchedAt: new Date().toISOString(), providers: app.providers || [], models: app.models, images: (images && images.data) || [], videos: (videos && videos.data) || [] }));
+  console.log(`catalogue: ${app.models.length} models (${curated.length} curated), ${((images && images.data) || []).length} image models, ${((videos && videos.data) || []).length} video models`);
 })();
