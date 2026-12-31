@@ -599,6 +599,50 @@ select.pg-sel:focus-visible,.pg-input:focus-visible,.pg-send:focus-visible,.pg-c
 .pg-main.pgm-on .pg-bar,.pg-main.pgm-on .pg-price,.pg-main.pgm-on .pg-settings,.pg-main.pgm-on .pg-msgs,.pg-main.pgm-on .pg-chips,.pg-main.pgm-on .pg-input-row{display:none!important}
 .pg-cols.pgm-wide{grid-template-columns:minmax(0,1fr)}
 .pg-cols.pgm-wide .pg-side{display:none}
+/* ════ playground: arena modes ════ */
+.ar-modes{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:0 0 10px;flex-shrink:0;flex-wrap:wrap}
+.ar-seg{display:inline-flex;background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:3px;gap:2px}
+.ar-seg button{border:0;background:none;color:var(--text2);font:600 13px var(--fb);padding:7px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ar-seg button.on{background:var(--text);color:#fff}
+.ar-seg button:disabled{cursor:wait;opacity:.6}
+.ar-votesbtn,.ar-link{border:0;background:none;color:var(--cyan);font:600 13px var(--fb);cursor:pointer;text-decoration:underline;padding:6px 2px}
+.ar-votesbtn,#pg-model-b,.ar-blind,.ar-info,.ar-msgs{display:none}
+.pg-main.ar-side #pg-model-b{display:block}
+.pg-main.ar-battle .pg-bar{justify-content:space-between}
+.pg-main.ar-battle #pg-model,.pg-main.ar-battle #pg-community-btn{display:none}
+.pg-main.ar-battle .ar-blind{display:block;font:700 14px var(--fb);color:var(--text);padding:8px 2px}
+.pg-main.ar-battle .ar-votesbtn{display:block}
+.pg-main.ar-on #pg-msgs,.pg-main.ar-on .pg-price{display:none}
+.pg-main.ar-on .ar-info{display:block;font-size:12.5px;color:var(--text2);line-height:1.5;padding:0 2px 8px}
+.pg-main.ar-on .ar-msgs{display:flex}
+.ar-msgs>*{flex-shrink:0;scroll-margin-top:90px}
+.ar-msgs>.ar-empty{flex:1 0 auto}
+.pg-cols.ar-wide{grid-template-columns:minmax(0,1fr)}
+.pg-cols.ar-wide .pg-side{display:none}
+.ar-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.ar-ans{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;min-width:0}
+.ar-ans.won{border:2px solid var(--green);padding:11px 13px}
+.ar-ans.warn{border-color:var(--amber)}
+.ar-ans.bad{color:#c2185b;font-size:13px}
+.ar-name{font:700 12.5px var(--fb);color:var(--text2);padding-bottom:7px;margin-bottom:9px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.ar-text{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ar-ans .meta{margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-family:var(--fm);font-size:10.5px;color:var(--text3);display:flex;gap:12px;flex-wrap:wrap}
+.ar-vote{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ar-vote button{background:var(--card);border:1.5px solid var(--border2);border-radius:999px;padding:10px 18px;min-height:44px;font:700 13px var(--fb);color:var(--text);cursor:pointer}
+.ar-vote button:hover{border-color:var(--cyan);color:var(--cyan)}
+.ar-note{font-size:12.5px;color:var(--text2);text-align:center;margin:0;padding:4px 0}
+.ar-board{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 14px;margin-bottom:10px;max-height:200px;overflow:auto;flex-shrink:0}
+.ar-board[hidden]{display:none}
+.ar-board table{width:100%;border-collapse:collapse;font-size:13px}
+.ar-board th,.ar-board td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--border)}
+.ar-board th+th,.ar-board td+td{text-align:right;width:48px}
+.ar-seg button:focus-visible,.ar-vote button:focus-visible,.ar-votesbtn:focus-visible,.ar-link:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.pg-main.pgm-on .ar-modes,.pg-main.pgm-on .ar-info,.pg-main.pgm-on .ar-board,.pg-main.pgm-on .ar-msgs,.pg-main.pgm-on #pg-model-b{display:none!important}
+.pg-shell.ar-tall{height:auto}
+.pg-shell.ar-tall .ar-msgs{flex:none;overflow:visible;max-height:none;min-height:240px}
+.pg-shell.ar-tall .pg-input-row{position:sticky;bottom:0;z-index:5;background:var(--bg);padding-bottom:8px}
+@media(max-width:860px){.pg-shell.ar-tall .pg-input-row{bottom:60px}}
+@media(max-width:700px){.ar-pair{grid-template-columns:minmax(0,1fr)}.pg-main.ar-side .pg-bar{flex-wrap:wrap}.pg-main.ar-side .pg-bar select.pg-sel{flex:1 1 100%;width:100%}.ar-seg button{padding:8px 11px}}
 .pgm-intro{font-size:13px;color:var(--text2);line-height:1.55;margin:0 0 14px}
 .pgm-intro b{color:var(--text)}
 .pgm .fld{margin-bottom:12px;background:none;border:0;box-shadow:none;padding:0;border-radius:0}
@@ -726,17 +770,25 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
 <!-- ═══════ PLAYGROUND ═══════ -->
 <main class="page on" id="page-playground">
   <div class="wrap">
-    <div class="page-head"><h1 class="s-title">Playground</h1><div class="s-sub">Send real requests through the gateway and watch the route light up.</div></div>
+    <div class="page-head"><h1 class="s-title">Playground</h1><div class="s-sub">Send real requests through the gateway, or make two models answer the same prompt.</div></div>
     <div class="pg-shell">
       <div class="pg-cols">
         <div class="pg-main">
           <div class="pgm-tabs" id="pgm-tabs" role="tablist" aria-label="Playground mode"><button class="pgm-tab on" data-t="chat" role="tab" aria-selected="true" onclick="pgmTab('chat')">Chat</button><button class="pgm-tab" data-t="speech" role="tab" aria-selected="false" onclick="pgmTab('speech')">Speech</button><button class="pgm-tab" data-t="stt" role="tab" aria-selected="false" onclick="pgmTab('stt')">Transcribe</button><button class="pgm-tab" data-t="image" role="tab" aria-selected="false" onclick="pgmTab('image')">Image</button><button class="pgm-tab" data-t="video" role="tab" aria-selected="false" onclick="pgmTab('video')">Video</button><button class="pgm-tab" data-t="emb" role="tab" aria-selected="false" onclick="pgmTab('emb')">Embeddings</button></div>
+          <div class="ar-modes" id="ar-modes">
+            <div class="ar-seg" role="group" aria-label="Chat mode"><button type="button" data-m="direct" class="on" aria-pressed="true">Direct</button><button type="button" data-m="side" aria-pressed="false">Side by side</button><button type="button" data-m="battle" aria-pressed="false">Battle</button></div>
+            <button type="button" class="ar-votesbtn" id="ar-votesbtn" aria-expanded="false" aria-controls="ar-board">My votes</button>
+          </div>
           <div class="pg-bar">
+            <span class="ar-blind" id="ar-blind">Model A vs Model B, names hidden</span>
             <select class="pg-sel" id="pg-model" aria-label="Model" onchange="onPgModelChange()"></select>
+            <select class="pg-sel" id="pg-model-b" aria-label="Second model"></select>
             <button class="pg-iconbtn" id="pg-community-btn" onclick="openCommunitySearch()" title="Browse 300+ community models via OpenRouter">+</button>
             <button class="pg-iconbtn" id="pg-settings-btn" onclick="togglePgSettings()" title="Settings">⚙</button>
           </div>
           <div class="pg-price" id="pg-price" aria-live="polite"></div>
+          <div class="ar-info" id="ar-info" aria-live="polite"></div>
+          <div class="ar-board" id="ar-board" hidden></div>
           <div class="pg-settings" id="pg-settings">
             <div class="fld"><label class="fld-label">API key <span class="dim">(create one in your <a href="dashboard.html" style="color:inherit;text-decoration:underline">Dashboard</a>)</span></label><input class="pg-input" id="pg-key" placeholder="yk_live_…  (uses your generated key)"></div>
             <div class="g2">
@@ -755,6 +807,9 @@ html[data-auth="out"] button.btn-getkey{display:inline-flex}
                 <button class="pg-start" onclick="usePrompt(this)">Solve: 17 × 23 step by step<small>Reasoning</small></button>
                 <button class="pg-start" onclick="usePrompt(this)">Summarise the routing diagram<small>Long answer</small></button>
               </div></div></div>
+          </div>
+          <div class="pg-msgs ar-msgs" id="ar-msgs">
+            <div class="pg-empty ar-empty"><div class="pg-empty-inner"><h2 id="ar-empty-h"></h2><p id="ar-empty-p"></p></div></div>
           </div>
           <div class="pg-chips" id="pg-suggest">
             <button class="pg-chip" onclick="usePrompt(this)">Explain UPI to a 5-year-old</button>
@@ -1105,6 +1160,7 @@ function selectCommunityModel(id){
   }
   sel.value = id;
   onPgModelChange();
+  sel.dispatchEvent(new Event('change'));
   closeModals();
   toast('Model selected', (m.label||id).replace(' (OpenRouter)',''));
 }
@@ -1360,9 +1416,11 @@ async function realChat(o){
   }
 
   var r=res.r, data=res.data;
-  if(!r.ok){
+  // Long replies are sent as 200 before they finish, so a late failure arrives inside the body.
+  if(!r.ok || (data&&data.error)){
+    var status=r.ok?502:r.status;
     var msg=(data&&data.error&&(data.error.message||data.error))||('HTTP '+r.status);
-    throw new Error(friendlyError(msg, r.status));
+    var err=new Error(friendlyError(msg, status)); err.status=status; throw err;
   }
   var y=data.yantra||{};
   var ch=(data.choices&&data.choices[0])||{}, msg=ch.message||{};
@@ -1389,8 +1447,8 @@ async function realChat(o){
   var provider=y.provider||hdr('x-yantra-provider')||((getModel(resolve(o.model))||{}).provider);
   var inTok=usage.prompt_tokens||estimateTokens(o.text);
   var outTok=usage.completion_tokens||estimateTokens(content);
-  var hCost=hdr('x-yantra-cost-paise'); var cp = hCost!=null ? parseInt(hCost,10) : costPaise(routedAs,inTok,outTok);
-  var hBal=hdr('x-yantra-balance-paise'); var bal = hBal!=null ? parseInt(hBal,10) : null;
+  var hCost=hdr('x-yantra-cost-paise'); var cp = y.cost_paise!=null ? Number(y.cost_paise) : (hCost!=null ? parseInt(hCost,10) : costPaise(routedAs,inTok,outTok));
+  var hBal=hdr('x-yantra-balance-paise'); var bal = y.balance_paise!=null ? Number(y.balance_paise) : (hBal!=null ? parseInt(hBal,10) : null);
   var fellBack=(y.fell_back===true)||hdr('x-yantra-fell-back')==='1'||hdr('x-yantra-fell-back')==='true';
   return { content:content, retryTokens:retryTokens, thinking:thinking, wasEmpty:!(msg.content), meta:{ routedAs:routedAs, requested:o.model, provider:provider, inTok:inTok, outTok:outTok, costPaise:cp, balancePaise:bal, fellBack:fellBack } };
 }
@@ -1429,6 +1487,218 @@ window.sendChat=async function(){
     sendBtn.disabled=false; sendBtn.textContent='Send ▷';
   }
 };
+/* ════════════ arena: side by side, and blind battle ════════════
+   Both modes send one prompt to two models. Battle hides the names until the visitor votes.
+   Votes stay in this browser; there is no shared leaderboard. */
+var BATTLE_POOL=['openai/gpt-6-luna','openai/gpt-4o-mini','openai/gpt-5.6-luna','anthropic/claude-haiku-5-5',
+  'google/gemini-2.5-flash','google/gemini-3.6-flash','deepseek/deepseek-v4.1-flash','deepseek/deepseek-v4-pro',
+  'mistral/mistral-large-4','mistral/mistral-small','qwen/qwen3.8-flash','minimax/minimax-m3.1-flash',
+  'moonshot/kimi-k2.6','zai/glm-5.3'];
+var VOTES='yantra.arena.votes';
+var arMode='direct', arBusy=false;
+var directSend=window.sendChat;
+
+function el(tag, cls, text){ var d=document.createElement(tag); if(cls) d.className=cls; if(text!=null) d.textContent=text; return d; }
+function modelName(id){ var m=getModel(id); return m?m.label:id; }
+function maxTok(){ return parseInt($('pg-maxtok').value,10)||1024; }
+
+function lockModes(on){ var b=document.querySelectorAll('#ar-modes .ar-seg button'); for(var i=0;i<b.length;i++) b[i].disabled=on; }
+
+function arInfo(){
+  var box=$('ar-info'); if(!box) return;
+  if(arMode==='battle'){
+    // worst case: the two dearest models in the pool, each using every allowed token plus thinking room
+    var costs=BATTLE_POOL.filter(function(id){ return MODELS[id]; }).map(function(id){ return costPaise(id,200,maxTok()+2048); }).sort(function(a,b){ return b-a; });
+    box.textContent='You pay for both replies, usually under '+rupee((costs[0]||0)+(costs[1]||0))+' together at '+maxTok()+' max tokens. Each prompt starts a new chat.';
+  } else if(arMode==='side'){
+    var line=['pg-model','pg-model-b'].map(function(sid,i){ var r=resolve($(sid).value), m=(r&&getModel(r))||getModel($(sid).value);
+      return (i?'B':'A')+': '+(m?'₹'+m.inr.in+' in, ₹'+m.inr.out+' out per 1M':'price shown after the reply'); });
+    box.textContent=line.join(' · ')+'. You pay for both replies.';
+  } else box.textContent='';
+}
+
+function fillSecondSelect(){
+  var a=$('pg-model'), b=$('pg-model-b'), keep=b.value;
+  b.innerHTML=a.innerHTML;
+  if(keep && b.querySelector('option[value="'+keep+'"]')) b.value=keep;
+  else b.value=(a.value==='deepseek/deepseek-v4.1-flash')?'openai/gpt-6-luna':'deepseek/deepseek-v4.1-flash';
+}
+
+function setMode(mode){
+  if(arBusy) return;
+  arMode=mode;
+  var main=document.querySelector('.pg-main'), cols=document.querySelector('.pg-cols');
+  main.classList.toggle('ar-on', mode!=='direct');
+  main.classList.toggle('ar-side', mode==='side');
+  main.classList.toggle('ar-battle', mode==='battle');
+  cols.classList.toggle('ar-wide', mode!=='direct');
+  document.querySelector('.pg-shell').classList.toggle('ar-tall', mode!=='direct');
+  var b=document.querySelectorAll('#ar-modes .ar-seg button');
+  for(var i=0;i<b.length;i++){ var on=b[i].getAttribute('data-m')===mode; b[i].classList.toggle('on',on); b[i].setAttribute('aria-pressed',on?'true':'false'); }
+  $('pg-model').setAttribute('aria-label', mode==='side'?'First model':'Model');
+  if(mode==='side') fillSecondSelect();
+  if(mode!=='direct'){
+    $('ar-empty-h') && ($('ar-empty-h').textContent=mode==='battle'?'Which answer is better?':'Two models, one prompt');
+    $('ar-empty-p') && ($('ar-empty-p').textContent=mode==='battle'
+      ?'Send a prompt. Two hidden models answer it. Pick the better one, then see which models they were and what each reply cost.'
+      :'Choose two models above and send a prompt. Compare the answers, the speed and the ₹ cost.');
+  }
+  if(mode!=='battle') showBoard(false);
+  arInfo();
+  try{ history.replaceState(null,'', mode==='direct'?location.pathname+location.search:'#'+mode); }catch(e){}
+}
+
+/* ── votes ── */
+function addVote(a, b, pick){
+  if(a===b) return false;   // failover sent both sides to one model: nothing to compare
+  var v=jget(VOTES,{});
+  [a,b].forEach(function(id){ if(!v[id]) v[id]={w:0,l:0,t:0}; });
+  if(pick==='a'){ v[a].w++; v[b].l++; }
+  else if(pick==='b'){ v[b].w++; v[a].l++; }
+  else if(pick==='tie'){ v[a].t++; v[b].t++; }
+  else { v[a].l++; v[b].l++; }
+  jset(VOTES,v); return true;
+}
+function showBoard(open){
+  var box=$('ar-board'), btn=$('ar-votesbtn');
+  box.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false');
+  if(!open) return;
+  box.textContent='';
+  var v=jget(VOTES,{}), ids=Object.keys(v);
+  if(!ids.length){ box.appendChild(el('p','ar-note','No votes yet. Vote on a battle and your results show up here.')); return; }
+  var rate=function(x){ return (x.w+x.t/2)/((x.w+x.l+x.t)||1); };
+  ids.sort(function(a,b){ return rate(v[b])-rate(v[a]) || v[b].w-v[a].w; });
+  var t=el('table'), head=t.insertRow();
+  ['Model','Won','Lost','Tied'].forEach(function(h){ head.appendChild(el('th',null,h)); });
+  ids.forEach(function(id){ var row=t.insertRow(); [modelName(id),v[id].w,v[id].l,v[id].t].forEach(function(c){ row.insertCell().textContent=c; }); });
+  box.appendChild(t);
+  var foot=el('p','ar-note','Only your own votes, saved in this browser. ');
+  var clr=el('button','ar-link','Clear'); clr.type='button'; clr.onclick=function(){ store.del(VOTES); showBoard(true); };
+  foot.appendChild(clr); box.appendChild(foot);
+}
+
+/* ── one round ── */
+function addCard(pair, letter, title){
+  var c=el('div','ar-ans'); var h=el('div','ar-name',title); var t=el('div','ar-text');
+  t.innerHTML='<div class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span> waiting…</div>';
+  c.appendChild(h); c.appendChild(t); c.setAttribute('data-side',letter); pair.appendChild(c);
+  return { card:c, name:h, text:t };
+}
+// Ask one model. In a battle a model that fails is swapped for another, since the visitor did not choose it.
+async function askOne(id, base, spare){
+  var swaps=0;
+  for(;;){
+    var t0=Date.now();
+    try{
+      var o={}; for(var k in base) o[k]=base[k]; o.model=id;
+      var res=await realChat(o);
+      return { id:id, res:res, secs:((Date.now()-t0)/1000).toFixed(1) };
+    }catch(e){
+      var st=e.status;
+      if(!st || [401,402,429].indexOf(st)>=0 || swaps>=2 || !spare.length) return { id:id, error:e.message||'Request failed' };
+      id=spare.shift(); swaps++;
+    }
+  }
+}
+function count(res){
+  var m=res.meta;
+  session.reqs++; session.inTok+=m.inTok; session.outTok+=m.outTok; session.costPaise+=m.costPaise; if(m.fellBack) session.fb++;
+  renderSession();
+  if(m.balancePaise!=null && $('nav-balance')) $('nav-balance').textContent=rupee(m.balancePaise);
+}
+function metaLine(card, r){
+  var m=r.res.meta, d=el('div','meta');
+  [m.inTok+'→'+m.outTok+' tok', rupee4(m.costPaise), r.secs+' s'].concat(m.fellBack?['failover']:[]).forEach(function(x){ d.appendChild(el('span',null,x)); });
+  card.appendChild(d);
+}
+function fillCard(box, r){
+  box.text.textContent='';
+  if(r.error){ box.card.classList.add('bad'); box.text.textContent='⚠ '+r.error; return; }
+  box.text.textContent=r.res.content;
+  if(r.res.wasEmpty) box.card.classList.add('warn');
+}
+function reveal(boxes, results){
+  results.forEach(function(r,i){
+    var id=r.res?r.res.meta.routedAs:r.id;
+    boxes[i].name.textContent='Model '+(i?'B':'A')+': '+modelName(id);
+    if(r.res) metaLine(boxes[i].card, r);
+  });
+}
+function voteBar(boxes, results){
+  var bar=el('div','ar-vote');
+  [['a','A is better'],['b','B is better'],['tie','Tie'],['bad','Both bad']].forEach(function(p){
+    var btn=el('button',null,p[1]); btn.type='button';
+    btn.onclick=function(){
+      var counted=addVote(results[0].res.meta.routedAs, results[1].res.meta.routedAs, p[0]);
+      reveal(boxes, results);
+      if(p[0]==='a') boxes[0].card.classList.add('won');
+      if(p[0]==='b') boxes[1].card.classList.add('won');
+      bar.textContent='';
+      bar.appendChild(el('span','ar-note', counted?'Vote saved. Send another prompt for a new pair.':'Both replies came from the same model, so this vote was not counted.'));
+      if(!$('ar-board').hidden) showBoard(true);
+    };
+    bar.appendChild(btn);
+  });
+  return bar;
+}
+async function arenaSend(){
+  var input=$('pg-text'), text=(input.value||'').trim(); if(!text) return;
+  if(!($('pg-key').value||'').trim()){
+    $('pg-settings').classList.add('on'); $('pg-key').focus();
+    toast('API key needed', 'Paste your yk_live_ key in settings, or create one in your Dashboard.');
+    return;
+  }
+  var battle=arMode==='battle', ids, spare=[];
+  if(battle){
+    var pool=BATTLE_POOL.filter(function(id){ return MODELS[id]; });
+    for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=pool[i]; pool[i]=pool[j]; pool[j]=x; }
+    ids=pool.slice(0,2); spare=pool.slice(2);
+  } else ids=[$('pg-model').value, $('pg-model-b').value];
+  var tempRaw=($('pg-temp').value||'').trim();
+  var base={ text:text, temp: tempRaw===''?undefined:parseFloat(tempRaw), maxtok:maxTok(), system:($('pg-system').value||'').trim() };
+
+  var wrap=$('ar-msgs'), empty=wrap.querySelector('.ar-empty'); if(empty) empty.style.display='none';
+  var ask=el('div','bubble user',text); wrap.appendChild(ask);
+  var pair=el('div','ar-pair'); wrap.appendChild(pair);
+  var boxes=ids.map(function(id,i){ return addCard(pair, i?'b':'a', 'Model '+(i?'B':'A')+(battle?'':': '+modelName(id))); });
+  if(ask.scrollIntoView) ask.scrollIntoView({block:'start'});
+  input.value='';
+  var send=$('pg-send'); arBusy=true; lockModes(true); send.disabled=true; send.textContent='Waiting…';
+  try{
+    var results=await Promise.all(ids.map(function(id,i){
+      return askOne(id, base, spare).then(function(r){ fillCard(boxes[i], r); if(r.res) count(r.res); return r; });
+    }));
+    var both=results[0].res && results[1].res;
+    if(!battle){
+      results.forEach(function(r,i){ if(r.res){ if(r.res.meta.routedAs!==ids[i]) boxes[i].name.textContent='Model '+(i?'B':'A')+': '+modelName(r.res.meta.routedAs); metaLine(boxes[i].card, r); } });
+    } else if(both){
+      var bar=voteBar(boxes, results); wrap.appendChild(bar);
+    } else {
+      reveal(boxes, results);
+      wrap.appendChild(el('div','ar-note','One side failed, so there is nothing to vote on. Send the prompt again.'));
+    }
+  } finally {
+    arBusy=false; lockModes(false); send.disabled=false; send.textContent='Send ▷';
+  }
+}
+window.sendChat=async function(){
+  if(arBusy) return;
+  if(arMode!=='direct') return arenaSend();
+  if(!($('pg-text').value||'').trim()) return;
+  arBusy=true; lockModes(true);
+  try{ await directSend(); } finally { arBusy=false; lockModes(false); }
+};
+(function(){
+  var b=document.querySelectorAll('#ar-modes .ar-seg button');
+  for(var i=0;i<b.length;i++) b[i].onclick=function(){ setMode(this.getAttribute('data-m')); };
+  $('ar-votesbtn').onclick=function(){ showBoard($('ar-board').hidden); };
+  $('pg-model').addEventListener('change', arInfo);
+  $('pg-model-b').addEventListener('change', arInfo);
+  $('pg-maxtok').addEventListener('input', arInfo);
+  var h=(location.hash||'').replace('#','');
+  if(h==='side'||h==='battle') setTimeout(function(){ setMode(h); },0);
+})();
+
 /* ════════════ nav balance ════════════
    Real balance only: set from the gateway's response header after each request, and from /app/me when signed in (block at the end of the page). */
 function refreshBalance(){}
@@ -1839,6 +2109,8 @@ function ykGetKey(){ window.location.href = 'dashboard.html'; }
 
   window.pgmTab=async function(t){
     cur=t; var media=t!=='chat';
+    var shell=document.querySelector('.pg-shell'), seg=document.querySelector('#ar-modes .ar-seg button.on');
+    if(shell) shell.classList.toggle('ar-tall', !media && !!seg && seg.getAttribute('data-m')!=='direct');
     var main=document.querySelector('.pg-main'), cols=document.querySelector('.pg-cols');
     if(main) main.classList.toggle('pgm-on',media);
     if(cols) cols.classList.toggle('pgm-wide',media);
