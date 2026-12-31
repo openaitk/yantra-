@@ -37,10 +37,10 @@ jobs:
         env:
           SITE_DIR: ${{ github.workspace }}
           REGISTRY_MODULE: ${{ github.workspace }}/scripts/registry_shim.js
-          IMAGE_MODULE: ${{ github.workspace }}/scripts/imagemodels_shim.js
         run: |
           node scripts/gen_model_pages.js
           node scripts/gen_seo_pages.js
+          node scripts/gen_media_pages.js
           node scripts/build_sitemap.js .
 
       - name: Commit changes

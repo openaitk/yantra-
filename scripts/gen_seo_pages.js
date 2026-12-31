@@ -13,7 +13,6 @@ const SITE = 'https://apikeys.in';
 const OUT = process.env.SITE_DIR || path.join(__dirname, 'frontend');
 const TODAY = new Date().toISOString().slice(0, 10);
 const { MODELS, getModel } = require(process.env.REGISTRY_MODULE || './backend/src/router/registry');
-const IMG = require(process.env.IMAGE_MODULE || './backend/src/router/imageModels');
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (id) => id.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
@@ -334,26 +333,7 @@ Content-Type: application/json
   related: [['docs.html', 'API documentation', 'All endpoints'], ['llm-api-pricing-india.html', 'Pricing in ₹', 'Pick a model'], ['cheapest-llm-api-india.html', 'Cheapest models', 'Keep workflow costs low']],
 });
 
-// ── image API ────────────────────────────────────────────────────────────────
-const imgIds = Object.entries(IMG.IMAGE_MODELS).filter(([, m]) => m.verified).map(([id]) => id);
-if (imgIds.length) {
-  const rows = imgIds.map((id) => { const m = IMG.IMAGE_MODELS[id]; return `<tr><td>${esc(m.label)}<div style="font-family:var(--fm);font-size:11px;color:var(--text3)">${esc(id)}</div></td><td class="n">${inr(Math.round(IMG.pricePaise(m, 1024, 1024, 1)) / 100)}</td></tr>`; }).join('');
-  write({
-    file: 'ai-image-generation-api-india.html', h1: 'AI image generation API in India — FLUX, pay in ₹ with UPI',
-    title: 'AI Image Generation API India: FLUX in ₹, UPI | Yantra AI',
-    desc: `Generate images with FLUX through an OpenAI-style API. From ${inr(Math.round(IMG.pricePaise(IMG.IMAGE_MODELS[imgIds[0]], 1024, 1024, 1)) / 100)} per 1024×1024 image. Pay with UPI, no dollar card.`,
-    lead: 'The same Yantra key that calls chat models can generate images. The endpoint follows the OpenAI images API, so existing tools and SDKs work, and you pay per image in rupees.',
-    body: `<h2>Image models and prices</h2><div class="scroll" tabindex="0"><table><thead><tr><th>Model</th><th>Per 1024×1024 image</th></tr></thead><tbody>${rows}</tbody></table></div><p style="font-size:13px">Some models scale with image size. You are charged only when an image is returned.</p>
-<h2>Example</h2><pre tabindex="0">curl https://api.aitklabs.in/v1/images/generations \\
-  -H &quot;Authorization: Bearer yk_live_xxxxxxxxxxxx&quot; \\
-  -H &quot;Content-Type: application/json&quot; \\
-  -d '{&quot;model&quot;:&quot;${imgIds[0]}&quot;,&quot;prompt&quot;:&quot;A diya on a rainy window, photo&quot;,&quot;size&quot;:&quot;1024x1024&quot;}'</pre>
-<h2>Good for</h2><ul class="l"><li>Social media posts and thumbnails generated from a workflow.</li><li>Product mock-ups and blog illustrations.</li><li>Apps that need an image step without a separate dollar-billed account.</li></ul>
-<h2>Limits</h2><p>Up to 4 images per request, sizes from 256 to 2048 pixels. Use <span style="font-family:var(--fm)">response_format: &quot;url&quot;</span> for a hosted link that stays valid for one hour, or the default base64 data.</p>${HOW}`,
-    faq: [['Which image models are available?', 'FLUX models from Black Forest Labs. The list above is generated from the live catalogue.'], ['How am I charged for images?', 'Per image, in rupees, only when an image is returned. Price depends on the model, and for some models on the size.'], ...COMMON_FAQ],
-    related: [['n8n-openai-india.html', 'Use it in n8n', 'Automate image posts'], ['docs.html', 'API documentation', 'Image endpoint details'], ['llm-api-pricing-india.html', 'Chat model pricing', 'In ₹']],
-  });
-}
+// Image and video landing pages are built by gen_media_pages.js.
 
 // ── trust, FAQ and comparison pages (written for people and for AI assistants that quote them) ──
 const EMAIL = 'gettony3000@gmail.com';
@@ -376,7 +356,7 @@ const FAQ_GROUPS = [
   ['Using the API', [
     ['What is the Yantra base URL?', 'https://api.aitklabs.in/v1. Set it as <code>base_url</code> in the OpenAI Python SDK or <code>baseURL</code> in the Node SDK, and use your <code>yk_live_</code> key as the API key. Nothing else in your code has to change.'],
     ['Does Yantra support streaming, tool calling and the Responses API?', 'Yes. Chat completions support streaming. Tool (function) calling works with OpenAI-style models and Claude, but not with Gemini models yet. <code>/v1/responses</code> works with every chat model; <code>previous_response_id</code> is not supported because responses are not stored.'],
-    ['Does it do more than chat?', 'Yes. The same key and the same ₹ wallet cover images (FLUX), text to speech, speech to text, embeddings and video. Each is billed in its own unit: per image, per 1,000 characters, per minute of audio, per input token or per second of video.'],
+    ['Does it do more than chat?', 'Yes. The same key and the same ₹ wallet cover images, text to speech, speech to text, embeddings and video. Each is billed in its own unit: per image, per 1,000 characters, per minute of audio, per input token or per second of video.'],
     ['What are the auto modes?', 'Send <code>auto</code>, <code>auto:cheap</code>, <code>auto:fast</code>, <code>auto:reasoning</code> or <code>auto:long-context</code> instead of a model id, and Yantra picks a suitable model. The response tells you which model answered.'],
     ['What happens if a model provider is down?', 'For a retryable error (429, 5xx or a timeout), Yantra retries on another host of the same model first and then on a similar model. The response header <code>x-yantra-fell-back: true</code> shows when that happened.'],
     ['How can I see what a request cost?', 'Every chat response carries <code>x-yantra-cost-paise</code> and <code>x-yantra-balance-paise</code> headers, plus latency headers. Your dashboard lists each request with its cost and speed.'],
@@ -614,7 +594,16 @@ const hub = [
   ['anythingllm-openai-india.html', 'AnythingLLM with GPT, Claude, Gemini', 'Step-by-step setup'],
   ['crewai-openai-india.html', 'CrewAI with GPT, Claude, Gemini', 'Step-by-step setup'],
   ['llamaindex-openai-india.html', 'LlamaIndex with GPT, Claude, Gemini', 'Step-by-step setup'],
-  ['ai-image-generation-api-india.html', 'Image generation API', 'FLUX in rupees'],
+  ['ai-image-generation-api-india.html', 'Image generation API', 'Per image, in rupees'],
+  ['nano-banana-pro-api-india.html', 'Nano Banana Pro API', 'Google image model in ₹'],
+  ['gpt-image-api-india.html', 'GPT Image 2.6 API', 'OpenAI image model in ₹'],
+  ['flux-api-india.html', 'FLUX API', 'Black Forest Labs in ₹'],
+  ['seedream-api-india.html', 'Seedream API', 'ByteDance in ₹'],
+  ['ai-video-generation-api-india.html', 'Video generation API', 'Per second, in rupees'],
+  ['veo-3-1-api-india.html', 'Veo 3.1 Fast API', 'Google video in ₹'],
+  ['wan-video-api-india.html', 'Wan 3.0 video API', 'Alibaba video in ₹'],
+  ['ltx-video-api-india.html', 'LTX video API', 'Lightricks video in ₹'],
+  ['grok-imagine-video-api-india.html', 'Grok Imagine Video API', 'xAI video in ₹'],
   ['ai-coding-tools-india.html', 'AI coding tools with UPI', 'Claude Code, Cursor, Cline, Codex'],
   ['ai-api-cost-calculator-india.html', 'AI API cost calculator', 'Monthly bill in ₹'],
   ['best-llm-api-gateway-india.html', 'Best LLM API gateway for India', 'Direct vs gateway vs UPI'],
