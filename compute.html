@@ -166,7 +166,7 @@ main{padding:30px 0 80px}
 .pack .sub{font-size:11px;color:var(--dim);margin-top:4px}
 
 /* ---------- modal ---------- */
-.overlay{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.42);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:22px}
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.42);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:22px}
 .overlay.on{display:flex}
 .modal{width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 60px rgba(15,23,42,.25)}
 .modal h3{font-family:var(--disp);font-size:20px;font-weight:700;margin-bottom:6px}
@@ -253,6 +253,7 @@ main{padding:30px 0 80px}
 .row .price{font-family:var(--mono);font-weight:700;font-size:15px;white-space:nowrap}
 .row .price small{font-weight:500;color:var(--dim);font-size:12px}
 .row.wrapr{flex-wrap:wrap}
+  .nbnote{font-size:12.5px;color:var(--text2);flex:1;min-width:180px}
 .sshline{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;width:100%}
 .sshline code{font-family:var(--mono);font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;word-break:break-all;flex:1;min-width:220px}
 .tag.amber{background:rgba(217,154,0,.13);color:#9a6a00}
@@ -298,7 +299,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   </header>
 
   <main class="wrap">
-    <div class="view-head"><div><h1>GPU compute</h1><p>Rent a machine with one or more GPUs by the hour and log in over SSH. Billed by the minute from your wallet.</p></div>
+    <div class="view-head"><div><h1>GPU compute</h1><p id="lead">Rent a machine with one or more GPUs by the hour and log in over SSH. Billed by the minute from your wallet.</p></div>
       <a class="btn btn-saf" href="dashboard.html#billing">+ Add credits</a></div>
 
     <div id="signin" class="vbanner hide"><span class="ic">🔒</span><div class="tx"><b>Sign in first.</b> This page uses your Yantra account. <a href="dashboard.html">Open the dashboard</a>, sign in, then come back.</div></div>
@@ -338,12 +339,12 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     <h3 id="dtitle">Rent this machine</h3>
     <div class="sub" id="dsub"></div>
     <div class="field"><label for="f-image">Software</label><select id="f-image" class="inp"></select>
-      <div class="hint">What the machine starts with. You can install anything else over SSH.</div></div>
+      <div class="hint" id="h-image">What the machine starts with. You can install anything else over SSH.</div></div>
     <div class="field"><label for="f-disk">Disk (GB)</label><input id="f-disk" class="inp" type="number" min="10" step="5" inputmode="numeric"></div>
     <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" class="inp" type="text" maxlength="40" placeholder="training run 1"></div>
-    <div class="field"><label for="f-key">Your SSH public key</label>
+    <div class="field"><label for="f-key" id="l-key">Your SSH public key</label>
       <textarea id="f-key" class="inp" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop"></textarea>
-      <div class="hint">It is how you log in. Paste the one line from your <span class="mono">.pub</span> file that starts with <span class="mono">ssh-ed25519</span> or <span class="mono">ssh-rsa</span>. Never paste a private key.</div>
+      <div class="hint" id="h-key">It is how you log in. Paste the one line from your <span class="mono">.pub</span> file that starts with <span class="mono">ssh-ed25519</span> or <span class="mono">ssh-rsa</span>. Never paste a private key.</div>
       <details class="keyhelp"><summary>I don't have a key yet</summary>
         1. On your computer, run this and press Enter at each question:<code>ssh-keygen -t ed25519</code>
         2. Show the public key (Mac or Linux):<code>cat ~/.ssh/id_ed25519.pub</code>
@@ -463,6 +464,14 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
       if(m.status==='loading'||m.status==='creating') info+=' · starting up, usually 1 to 5 minutes, not billed until running';
       g.appendChild(el('div','t2',info)); r.appendChild(g);
       if(live){ var end=el('button','btn btn-danger btn-sm','End machine'); end.type='button'; end.addEventListener('click',function(){ endMachine(m); }); r.appendChild(end); }
+      if(m.status==='running' && m.notebook){
+        var nb=el('div','sshline');
+        if(/^https:\/\//.test(m.notebook_url||'')){
+          var open=el('a','btn btn-pri btn-sm','Open notebook'); open.href=m.notebook_url; open.target='_blank'; open.rel='noopener noreferrer';
+          nb.appendChild(open); nb.appendChild(el('span','nbnote','Jupyter in your browser. If it does not open, wait a minute and try again. Do not share this link.'));
+        } else nb.appendChild(el('span','nbnote','Preparing your notebook link, usually about a minute.'));
+        r.appendChild(nb);
+      }
       if(m.ssh){
         var line=el('div','sshline'); line.appendChild(el('code',null,m.ssh.command));
         var cp=el('button','btn btn-ghost btn-sm','Copy'); cp.type='button';
@@ -511,7 +520,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     $('f-key').value=store.get('yantra.sshpub')||'';
     $('dgo').disabled=false; $('dgo').textContent='Rent machine';
     $('dsame').classList.toggle('hide',!(STATUS&&STATUS.substitutes));
-    summary(); $('scrim').classList.add('on'); $('f-key').focus();
+    summary(); $('scrim').classList.add('on'); $(STATUS.notebook?'f-image':'f-key').focus();
   }
   function closeDialog(){ $('scrim').classList.remove('on'); picked=null; }
   $('dcancel').addEventListener('click',closeDialog);
@@ -525,9 +534,9 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     e.preventDefault(); if(!picked) return;
     var key=$('f-key').value.trim();
     if(/PRIVATE KEY/i.test(key)){ $('derr').textContent='That looks like a private key. Never paste it. Paste the public key (the .pub file).'; return; }
-    if(!/^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp\d+) /.test(key)){ $('derr').textContent='Paste the whole line from your .pub file. It starts with ssh-ed25519 or ssh-rsa (not SHA256:...).'; return; }
+    if((key||!STATUS.notebook) && !/^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp\d+) /.test(key)){ $('derr').textContent='Paste the whole line from your .pub file. It starts with ssh-ed25519 or ssh-rsa (not SHA256:...).'; return; }
     var go=$('dgo'); go.disabled=true; go.textContent='Starting…'; $('derr').textContent='';
-    store.set('yantra.sshpub',key);
+    if(key) store.set('yantra.sshpub',key);
     api('/app/compute/instances',{method:'POST',body:{offer_id:picked.offer_id,image:$('f-image').value,disk_gb:parseInt($('f-disk').value,10)||STATUS.default_disk_gb,label:$('f-label').value,ssh_key:key}})
       .then(function(d){ closeDialog(); toast(d.instance&&d.instance.substituted?'That one was just taken, so we requested the same GPU instead. See Your machines.':'Machine requested. It shows in Your machines once it starts.'); loadMine(); refreshWallet(); })
       .catch(function(err){
@@ -543,12 +552,20 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
       .catch(function(e){ toast(e.message); });
   }
 
+  function notebookWords(){
+    $('lead').textContent='Rent a machine with one or more GPUs by the hour and use it in your browser as a Jupyter notebook. Billed by the minute from your wallet.';
+    $('h-image').textContent='What the machine starts with. You can install anything else from the notebook.';
+    $('l-key').textContent='SSH public key (optional)';
+    $('h-key').textContent='Leave this empty to use the notebook in your browser. Add a key only if you also want to log in over SSH. Never paste a private key.';
+  }
+
   /* ---- boot ---- */
   function boot(){
     if(!store.get('yantra.jwt')){ $('signin').classList.remove('hide'); return; }
     api('/app/compute/status').then(function(s){
       STATUS=s;
       if(!s.enabled){ $('closed').classList.remove('hide'); return; }
+      if(s.notebook) notebookWords();
       $('maxh').textContent=s.max_hours; $('main').classList.remove('hide'); gateNote();
       refreshWallet(); loadMine(); loadOffers();
     }).catch(function(e){
