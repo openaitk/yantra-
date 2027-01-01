@@ -278,6 +278,23 @@ main{padding:30px 0 80px}
 textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:vertical}
 .hint{font-size:12.5px;color:var(--mut);margin-top:5px}
 @media(max-width:640px){.row.offer{flex-wrap:wrap}.row.offer .grow{flex-basis:100%}}
+.quick{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-color:rgba(11,108,255,.35)}
+.quick .grow{flex:1;min-width:240px}
+.quick h2{font-family:var(--disp);font-size:18px;font-weight:700}
+.quick .q-gpu{font-weight:600;margin-top:6px}
+.quick .q-sub{font-size:13px;color:var(--mut);margin-top:3px}
+.quick .q-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.quick .price{font-family:var(--mono);font-weight:700;font-size:20px;white-space:nowrap}
+.quick .price small{font-size:12px;font-weight:500;color:var(--dim)}
+#mine-card{scroll-margin-top:16px}
+.steps{display:flex;gap:6px;list-style:none;width:100%;margin-top:12px}
+.steps li{flex:1;font-size:12px;color:var(--dim);border-top:4px solid var(--line);padding-top:6px}
+.steps li.done{border-top-color:var(--green);color:var(--mut)}
+.steps li.now{border-top-color:var(--saffron);color:var(--ink);font-weight:600}
+.more-opts{margin-bottom:12px}
+.more-opts>summary{cursor:pointer;color:var(--cyan);font-weight:600;font-size:13.5px;padding:6px 0}
+.more-opts[open]>summary{margin-bottom:10px}
+@media(max-width:640px){.quick .q-act{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -308,16 +325,28 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     <div id="main" class="hide">
       <div id="gate" class="vbanner hide"></div>
 
+      <div class="card pad sect hide" id="mine-card">
+        <h2>Your machines</h2>
+        <div class="list" id="mine"><div class="empty">Loading…</div></div>
+      </div>
+
+      <div class="card pad sect quick hide" id="quick">
+        <div class="grow">
+          <h2>Quick start</h2>
+          <p class="q-gpu" id="q-gpu"></p>
+          <p class="q-sub" id="q-how"></p>
+          <p class="q-sub" id="q-need"></p>
+        </div>
+        <div class="q-act"><div class="price" id="q-price"></div>
+          <button type="button" class="btn btn-pri" id="q-go">Rent this GPU</button>
+          <a class="btn btn-saf hide" id="q-add" href="dashboard.html#billing">Add credits to start</a></div>
+      </div>
+
       <ul class="ginfo facts">
         <li>Billed by the minute, from when the machine is running.</li>
         <li>It stops by itself when your wallet has under 15 minutes left, or after <span id="maxh">72</span> hours.</li>
         <li><b>The disk is erased when it ends.</b> Copy your files out first.</li>
       </ul>
-
-      <div class="card pad sect hide" id="mine-card">
-        <h2>Your machines</h2>
-        <div class="list" id="mine"><div class="empty">Loading…</div></div>
-      </div>
 
       <div class="card pad sect">
         <h2>Available GPUs</h2>
@@ -340,9 +369,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     <div class="sub" id="dsub"></div>
     <div class="field"><label for="f-image">Software</label><select id="f-image" class="inp"></select>
       <div class="hint" id="h-image">What the machine starts with. You can install anything else over SSH.</div></div>
-    <div class="field"><label for="f-disk">Disk (GB)</label><input id="f-disk" class="inp" type="number" min="10" step="5" inputmode="numeric"></div>
-    <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" class="inp" type="text" maxlength="40" placeholder="training run 1"></div>
-    <div class="field"><label for="f-key" id="l-key">Your SSH public key</label>
+    <div class="field" id="key-field"><label for="f-key" id="l-key">Your SSH public key</label>
       <textarea id="f-key" class="inp" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop"></textarea>
       <div class="hint" id="h-key">It is how you log in. Paste the one line from your <span class="mono">.pub</span> file that starts with <span class="mono">ssh-ed25519</span> or <span class="mono">ssh-rsa</span>. Never paste a private key.</div>
       <details class="keyhelp"><summary>I don't have a key yet</summary>
@@ -350,6 +377,10 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
         2. Show the public key (Mac or Linux):<code>cat ~/.ssh/id_ed25519.pub</code>
         On Windows PowerShell:<code>type $env:USERPROFILE\.ssh\id_ed25519.pub</code>
         3. Copy the whole line into the box above.</details></div>
+    <details class="more-opts" id="more-opts"><summary id="more-sum">More options</summary>
+    <div class="field"><label for="f-disk">Disk (GB)</label><input id="f-disk" class="inp" type="number" min="10" step="5" inputmode="numeric"></div>
+    <div class="field"><label for="f-label">Name (optional)</label><input id="f-label" class="inp" type="text" maxlength="40" placeholder="training run 1"></div>
+    </details>
     <div class="sumbox" id="dsum"></div>
     <p class="hide" id="dsame" style="font-size:13px;margin:10px 0">If someone takes this machine first, we start the same GPU in the same country at the same price or lower, when one is free.</p>
     <div class="err" id="derr" role="alert"></div>
@@ -398,10 +429,12 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     return first.then(read, lost);
   }
 
-  var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null, BAL_OK = false, SHOW = 12;
+  var STATUS = null, OFFERS = [], MINE = [], BAL = 0, picked = null, pollT = null, BAL_OK = false, SHOW = 12, MINE_OK = false, quickPick = null;
+  var LIVE = ['running','loading','creating','stopping'];
+  function hasLive(){ return MINE.some(function(m){ return LIVE.indexOf(m.status)>=0; }); }
 
   function refreshWallet(){
-    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; BAL_OK=true; $('top-balance').textContent=inr(BAL/100); if(picked) summary(); }).catch(function(){});
+    return api('/app/me').then(function(d){ BAL=(d.account&&d.account.balance_paise)||0; BAL_OK=true; $('top-balance').textContent=inr(BAL/100); if(picked) summary(); renderQuick(); }).catch(function(){});
   }
 
   function hours(n){ return n+(Number(n)===1?' hour':' hours'); }
@@ -416,7 +449,25 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     g.appendChild(tx); g.classList.remove('hide');
   }
 
+  /* One card for the person who just wants a GPU: the cheapest useful one. It still opens the confirm window. */
+  function renderQuick(){
+    var card=$('quick');
+    var pool=OFFERS.filter(function(o){ return Number(o.gpu_ram_gb)>=12; }), big=pool.length>0;
+    if(!big) pool=OFFERS.slice();
+    pool.sort(function(a,b){ return a.price_inr_hr-b.price_inr_hr; });
+    quickPick=pool[0]||null;
+    if(!STATUS || !MINE_OK || hasLive() || !quickPick){ card.classList.add('hide'); return; }
+    var o=quickPick, need=o.price_inr_hr*STATUS.min_balance_hours, lack=BAL_OK && BAL/100<need;
+    $('q-gpu').textContent=(o.num_gpus>1?o.num_gpus+'× ':'')+o.gpu_name+' · '+o.gpu_ram_gb+' GB VRAM'+(o.preferred_region?' · '+(o.country_name||o.country):'');
+    $('q-how').textContent=(big?'Cheapest with 12 GB or more. ':'Cheapest right now. ')+(STATUS.notebook?'Rent it, wait 1 to 5 minutes, then press Open notebook.':'Rent it, wait 1 to 5 minutes, then log in with SSH.');
+    $('q-need').textContent='Your wallet needs '+inr(need)+' ('+hours(STATUS.min_balance_hours)+') to start.'+(lack?' You have '+inr(BAL/100)+'.':'');
+    var p=$('q-price'); p.textContent=inr(o.price_inr_hr); p.appendChild(el('small',null,' /hr'));
+    $('q-go').classList.toggle('hide',lack); $('q-add').classList.toggle('hide',!lack);
+    card.classList.remove('hide');
+  }
+
   function renderOffers(){
+    renderQuick();
     var box=$('offers'); box.textContent=''; $('count').textContent='';
     if(!OFFERS.length){ box.appendChild(el('div','empty',$('f-region').value==='in'?'No machines in India right now. Hosts come and go, so try again later or choose Asia or All locations.':$('f-region').value==='asia'?'No machines in those countries right now. Hosts come and go, so try again later or choose All locations.':'No machines match right now. Try again in a minute.')); return; }
     var vram=Number($('f-vram').value), q=$('f-q').value.trim().toLowerCase().replace(/\s+/g,''), sort=$('f-sort').value;
@@ -449,11 +500,23 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     return ({user:'Ended by you',low_balance:'Ended: wallet ran low',max_runtime:'Ended: maximum run time',start_timeout:'Could not start (not charged)',start_failed:'Could not start (not charged)',provider_ended:'The host ended it',launch_failed:'Could not start (not charged)',launch_lost:'Could not start (not charged)',offer_taken:'Taken by someone else (not charged)'})[r]||'';
   }
 
+  function loadingSteps(m){
+    var wrap=el('div','sshline'), at=m.status==='creating'?0:1;
+    var ol=el('ol','steps'); ol.setAttribute('aria-label','Starting progress');
+    ['Requested','Loading software','Running'].forEach(function(name,i){
+      var li=el('li',i<at?'done':i===at?'now':'',name); if(i===at) li.setAttribute('aria-current','step'); ol.appendChild(li);
+    });
+    wrap.appendChild(ol);
+    var mins=m.created_at?Math.floor((Date.now()-m.created_at)/60000):0;
+    wrap.appendChild(el('span','nbnote',(mins>0&&mins<180?'Waiting '+mins+' min. ':'')+'This usually takes 1 to 5 minutes. You can leave this page and come back.'));
+    return wrap;
+  }
+
   function renderMine(){
     var box=$('mine'); box.textContent=''; $('mine-card').classList.toggle('hide',!MINE.length);
     if(!MINE.length){ box.appendChild(el('div','empty','You have no machines yet. Pick a GPU below.')); return; }
     MINE.forEach(function(m){
-      var live=['running','loading','creating','stopping'].indexOf(m.status)>=0;
+      var live=LIVE.indexOf(m.status)>=0;
       var r=el('div','row wrapr'); var g=el('div','grow');
       var t1=el('div','t1',m.gpu_name+(m.label?' · '+m.label:'')+' ');
       var cls={running:'green',loading:'amber',creating:'amber',stopping:'amber',ended:'dim',failed:'dim'}[m.status]||'dim';
@@ -461,9 +524,11 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
       t1.appendChild(el('span','tag '+cls,word)); g.appendChild(t1);
       var info=inr(m.price_inr_hr)+'/hr · '+m.uptime_min+' min · billed '+inr(m.billed_inr);
       if(!live && m.end_reason) info+=' · '+reasonText(m.end_reason);
-      if(m.status==='loading'||m.status==='creating') info+=' · starting up, usually 1 to 5 minutes, not billed until running';
+      var starting=m.status==='loading'||m.status==='creating';
+      if(starting) info=inr(m.price_inr_hr)+'/hr · not billed until it is running';
       g.appendChild(el('div','t2',info)); r.appendChild(g);
       if(live){ var end=el('button','btn btn-danger btn-sm','End machine'); end.type='button'; end.addEventListener('click',function(){ endMachine(m); }); r.appendChild(end); }
+      if(starting) r.appendChild(loadingSteps(m));
       if(m.status==='running' && m.notebook){
         var nb=el('div','sshline');
         if(/^https:\/\//.test(m.notebook_url||'')){
@@ -483,15 +548,15 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
   }
 
   function loadMine(){
-    return api('/app/compute/instances').then(function(d){ MINE=d.instances||[]; renderMine();
-      var live=MINE.some(function(m){return ['running','loading','creating','stopping'].indexOf(m.status)>=0;});
+    return api('/app/compute/instances').then(function(d){ MINE=d.instances||[]; MINE_OK=true; renderMine(); renderQuick();
+      var live=hasLive();
       clearTimeout(pollT); pollT=setTimeout(function(){ loadMine().then(refreshWallet); }, live?15000:60000);
     }).catch(function(e){ $('mine-card').classList.remove('hide'); $('mine').textContent=''; $('mine').appendChild(el('div','empty',e.message)); });
   }
 
   function loadOffers(){
     return api('/app/compute/offers?region='+($('f-region').value==='asia'||$('f-region').value==='in'?$('f-region').value:'all')).then(function(d){ OFFERS=d.offers||[]; renderOffers(); })
-      .catch(function(e){ var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty',e.message)); });
+      .catch(function(e){ OFFERS=[]; renderQuick(); $('count').textContent=''; var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty',e.message)); });
   }
 
   /* ---- launch dialog ---- */
@@ -519,34 +584,45 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     $('f-disk').value=STATUS.default_disk_gb; $('f-disk').max=STATUS.max_disk_gb;
     $('f-key').value=store.get('yantra.sshpub')||'';
     $('dgo').disabled=false; $('dgo').textContent='Rent machine';
+    $('f-label').value=''; $('more-opts').open=false;
+    $('more-sum').textContent=STATUS.notebook?'More options: disk size, name, SSH key'+($('f-key').value?' (your saved key will be added)':''):'More options: disk size, name';
     $('dsame').classList.toggle('hide',!(STATUS&&STATUS.substitutes));
     summary(); $('scrim').classList.add('on'); $(STATUS.notebook?'f-image':'f-key').focus();
   }
   function closeDialog(){ $('scrim').classList.remove('on'); picked=null; }
+  $('q-go').addEventListener('click',function(){ if(quickPick) openDialog(quickPick); });
+  // a field the browser refuses must be visible, or the Rent button would seem to do nothing
+  $('dlg').addEventListener('invalid',function(e){ if($('more-opts').contains(e.target)) $('more-opts').open=true; },true);
   $('dcancel').addEventListener('click',closeDialog);
   $('scrim').addEventListener('click',function(e){ if(e.target===$('scrim')) closeDialog(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('scrim').classList.contains('on')) closeDialog(); });
   $('f-disk').addEventListener('input',summary);
   ['f-vram','f-sort'].forEach(function(id){ $(id).addEventListener('change',function(){ SHOW=12; renderOffers(); }); });
   $('f-q').addEventListener('input',function(){ SHOW=12; renderOffers(); });
-  $('f-region').addEventListener('change',function(){ SHOW=12; $('count').textContent=''; var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty','Loading machines…')); loadOffers(); });
+  $('f-region').addEventListener('change',function(){ SHOW=12; $('count').textContent=''; var b=$('offers'); b.textContent=''; b.appendChild(el('div','empty','Loading machines…')); OFFERS=[]; renderQuick(); loadOffers(); });
   $('dlg').addEventListener('submit',function(e){
     e.preventDefault(); if(!picked) return;
     var key=$('f-key').value.trim();
-    if(/PRIVATE KEY/i.test(key)){ $('derr').textContent='That looks like a private key. Never paste it. Paste the public key (the .pub file).'; return; }
-    if((key||!STATUS.notebook) && !/^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp\d+) /.test(key)){ $('derr').textContent='Paste the whole line from your .pub file. It starts with ssh-ed25519 or ssh-rsa (not SHA256:...).'; return; }
+    var showKey=function(){ if($('more-opts').contains($('f-key'))) $('more-opts').open=true; };
+    if(/PRIVATE KEY/i.test(key)){ showKey(); $('derr').textContent='That looks like a private key. Never paste it. Paste the public key (the .pub file).'; return; }
+    if((key||!STATUS.notebook) && !/^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp\d+) /.test(key)){ showKey(); $('derr').textContent='Paste the whole line from your .pub file. It starts with ssh-ed25519 or ssh-rsa (not SHA256:...).'; return; }
     var go=$('dgo'); go.disabled=true; go.textContent='Starting…'; $('derr').textContent='';
     if(key) store.set('yantra.sshpub',key);
     api('/app/compute/instances',{method:'POST',body:{offer_id:picked.offer_id,image:$('f-image').value,disk_gb:parseInt($('f-disk').value,10)||STATUS.default_disk_gb,label:$('f-label').value,ssh_key:key}})
-      .then(function(d){ closeDialog(); toast(d.instance&&d.instance.substituted?'That one was just taken, so we requested the same GPU instead. See Your machines.':'Machine requested. It shows in Your machines once it starts.'); loadMine(); refreshWallet(); })
+      .then(function(d){ closeDialog(); toast(d.instance&&d.instance.substituted?'That one was just taken, so we requested the same GPU instead. See Your machines.':'Machine requested. Follow its progress under Your machines.'); loadMine().then(showMine); refreshWallet(); })
       .catch(function(err){
         go.disabled=false; go.textContent='Rent machine'; $('derr').textContent=err.message;
         if(err.type==='offer_gone'){ closeDialog(); toast(err.message); loadOffers(); loadMine(); }   // never leave a taken machine open to press again
       });
   });
 
+  function showMine(){
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('mine-card').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+  }
+
   function endMachine(m){
-    if(!window.confirm('End this machine? Its disk is erased and billing stops.')) return;
+    if(!window.confirm('End this machine? Download your files first: the disk is erased. Billing stops.')) return;
     api('/app/compute/instances/'+encodeURIComponent(m.id)+'/terminate',{method:'POST',body:{}})
       .then(function(){ toast('Machine ended.'); loadMine(); refreshWallet(); })
       .catch(function(e){ toast(e.message); });
@@ -557,6 +633,7 @@ textarea.inp{font-family:var(--mono);font-size:12.5px;min-height:84px;resize:ver
     $('h-image').textContent='What the machine starts with. You can install anything else from the notebook.';
     $('l-key').textContent='SSH public key (optional)';
     $('h-key').textContent='Leave this empty to use the notebook in your browser. Add a key only if you also want to log in over SSH. Never paste a private key.';
+    $('more-opts').appendChild($('key-field'));   // no key needed for a notebook
   }
 
   /* ---- boot ---- */
